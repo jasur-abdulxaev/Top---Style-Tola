@@ -5,6 +5,11 @@ Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (
 
 ## Kompyuterda ishga tushirish (Windows / macOS / Linux)
 
+**Windows'da eng oson yo'l:** loyiha papkasidagi `ishga-tushirish.bat` faylini ikki marta bosing — u Node.js borligini tekshiradi,
+birinchi marta kutubxonalarni o'rnatadi, serverni ishga tushiradi va brauzerda saytni ochadi.
+
+Qo'lda:
+
 1. **Node.js 22 LTS** o'rnating: https://nodejs.org (o'rnatishda hamma narsani standart qoldiring).
 2. Loyihani yuklab oling (`git clone https://github.com/jasur-abdulxaev/Top---Style-Tola.git` yoki GitHub'dan ZIP) va loyiha papkasida terminal oching (Windows: papkada bo'sh joyga o'ng tugma → «Открыть в терминале»).
 3. Buyruqlar:
