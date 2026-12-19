@@ -55,6 +55,10 @@ copy .env.example .env
   ro'yan qizil `#b4343f`. Animatsiyalar: sarlavha qatorlarining chiqishi, rasmlarning «parda» bilan ochilishi,
   parallaks, mato nomlari yuguruvchi qatori, ishlab chiqarish bosqichlari (sticky), mahsulotlar karuseli.
   `prefers-reduced-motion` yoqilgan bo'lsa barcha animatsiyalar o'chadi.
+- **Milliy ruh (me'yorida):** atlas/adrasdagi **abr (ikat)** naqshi — bo'lim ajratgichlari va futer chegarasida;
+  **suzani** gul-rozetkasi — logotip, favicon, iqtibos bloki va fonda sekin aylanuvchi bezak; **paxta guli** —
+  ikonkalar (ishlab chiqarish bosqichlari, HoReCa ro'yxati, yuguruvchi qator). Naqshlar SVG (`public/img/orn/`),
+  CSS mask orqali ranglanadi — kunduzgi va tungi rejimda avtomatik moslashadi.
 
 ## Telegram-botni ulash (5 daqiqa)
 

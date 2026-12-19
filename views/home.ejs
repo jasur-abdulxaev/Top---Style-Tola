@@ -18,6 +18,7 @@
       </dl>
     </div>
     <div class="hero-media">
+      <span class="suzani suzani-hero" aria-hidden="true"></span>
       <figure class="hero-main reveal-img is-in"><img src="<%= href('/img/hero-cotton.jpg') %>" alt="<%= t('home.heroTitle') %>" width="1100" height="1400" fetchpriority="high"></figure>
       <figure class="hero-small" data-parallax="-0.08"><img src="<%= href('/img/linen-roll.jpg') %>" alt="" width="700" height="520"></figure>
     </div>
@@ -27,9 +28,10 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <% const words = [...Object.values(catalogMeta.fabrics).map((f) => t.pick(f.name)), ...t('home.marqueeExtra')]; %>
-    <% for (let k = 0; k < 2; k++) { %><span class="marquee-group"><% for (const w of words) { %><span><%= w %></span><svg viewBox="0 0 12 12"><path d="M6 0 12 6 6 12 0 6Z"/></svg><% } %></span><% } %>
+    <% for (let k = 0; k < 2; k++) { %><span class="marquee-group"><% for (const w of words) { %><span><%= w %></span><i class="cotton"></i><% } %></span><% } %>
   </div>
 </div>
+<div class="ikat ikat-move" aria-hidden="true"></div>
 
 <section class="sec">
   <div class="wrap">
@@ -77,6 +79,7 @@
 <section class="quote">
   <figure class="quote-bg" data-parallax="0.12"><img src="<%= href('/img/cotton-field.jpg') %>" alt="" loading="lazy" width="2200" height="1460"></figure>
   <div class="wrap quote-in" data-reveal>
+    <span class="quote-mark" aria-hidden="true"></span>
     <blockquote><%= t('home.storyQuote') %></blockquote>
     <p class="quote-cap"><%= t('home.storyCaption') %></p>
   </div>
