@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumbs"><a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span><span><%= t('catalog.title') %></span></nav>
+    <h1><%= t('catalog.title') %></h1>
+    <p><%= t('catalog.intro') %></p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap catalog">
+    <button class="btn btn-ghost filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters"><%= t('catalog.showFilters') %></button>
+    <form class="filters" id="filters" data-selected-category="<%= selectedCategory %>" aria-label="<%= t('catalog.filters') %>">
+      <fieldset>
+        <legend><%= t('catalog.category') %></legend>
+        <label class="radio"><input type="radio" name="category" value=""<% if (!selectedCategory) { %> checked<% } %>> <%= t('catalog.all') %></label>
+        <% for (const k of facets.category) { %><label class="radio"><input type="radio" name="category" value="<%= k %>"<% if (selectedCategory === k) { %> checked<% } %>> <%= t.meta('categories', k) %></label><% } %>
+      </fieldset>
+      <fieldset>
+        <legend><%= t('catalog.fabric') %></legend>
+        <div class="chips"><% for (const k of facets.fabric) { %><label class="chip"><input type="checkbox" name="fabric" value="<%= k %>"><span><%= t.meta('fabrics', k) %></span></label><% } %></div>
+      </fieldset>
+      <fieldset>
+        <legend><%= t('catalog.composition') %></legend>
+        <% for (const k of facets.composition) { %><label class="check"><input type="checkbox" name="composition" value="<%= k %>"> <%= t.meta('compositions', k) %></label><% } %>
+      </fieldset>
+      <fieldset>
+        <legend><%= t('catalog.density') %></legend>
+        <div class="range">
+          <input type="number" name="dmin" inputmode="numeric" min="0" max="1000" placeholder="<%= t('catalog.from') %> 100" aria-label="<%= t('catalog.density') %> <%= t('catalog.from') %>">
+          <span>—</span>
+          <input type="number" name="dmax" inputmode="numeric" min="0" max="1000" placeholder="<%= t('catalog.to') %> 600" aria-label="<%= t('catalog.density') %> <%= t('catalog.to') %>">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><%= t('catalog.size') %></legend>
+        <div class="chips"><% for (const k of facets.size) { %><label class="chip"><input type="checkbox" name="size" value="<%= k %>"><span><%= k %></span></label><% } %></div>
+      </fieldset>
+      <fieldset>
+        <legend><%= t('catalog.color') %></legend>
+        <div class="colors"><% for (const k of facets.color) { %><label class="color" title="<%= t.meta('colors', k) %>"><input type="checkbox" name="color" value="<%= k %>" aria-label="<%= t.meta('colors', k) %>"><i style="background:<%= catalogMeta.colors[k].hex %>"></i></label><% } %></div>
+      </fieldset>
+      <button class="btn btn-ghost btn-sm" type="reset"><%= t('catalog.reset') %></button>
+    </form>
+    <div>
+      <p class="found" id="found" data-tpl="<%= t('catalog.found') %>" aria-live="polite"><%= t('catalog.found', { n: products.length }) %></p>
+      <div class="grid grid-3" id="grid">
+        <% for (const p of products) { %><%- include('partials/product-card', { p }) %><% } %>
+      </div>
+      <p class="empty" id="empty" hidden><%= t('catalog.empty') %></p>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

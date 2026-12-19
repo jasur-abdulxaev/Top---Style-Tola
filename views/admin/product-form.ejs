@@ -1,0 +1,62 @@
+<%- include('_top', { pageTitle: p ? 'Товар' : 'Новый товар' }) %>
+<% const v = p || { name: {}, desc: {}, sizes: [], colors: [], images: [], active: true }; %>
+<div class="a-head">
+  <h1><%= p && p.id ? 'Редактирование товара' : 'Новый товар' %></h1>
+  <a class="a-btn a-btn-ghost" href="/admin/products">← К списку</a>
+</div>
+<% if (error) { %><p class="a-err"><%= error %></p><% } %>
+<form method="post" action="/admin/products/save" class="a-form">
+  <input type="hidden" name="id" value="<%= v.id || '' %>">
+  <fieldset>
+    <legend>Название и описание</legend>
+    <% for (const [l, label] of [['ru', 'Русский *'], ['uz', 'O\'zbekcha'], ['en', 'English']]) { %>
+    <div class="a-lang">
+      <label>Название — <%= label %><input id="name_<%= l %>" name="name_<%= l %>" value="<%= v.name[l] || '' %>" maxlength="160"<% if (l === 'ru') { %> required<% } %>></label>
+      <label>Описание — <%= label %><textarea id="desc_<%= l %>" name="desc_<%= l %>" rows="3" maxlength="1500"><%= v.desc[l] || '' %></textarea></label>
+    </div>
+    <% } %>
+    <label>Адрес страницы (латиницей; пусто — из английского названия)<input id="slug" name="slug" value="<%= v.slug || '' %>" pattern="[a-z0-9-]*" maxlength="80"></label>
+  </fieldset>
+  <fieldset class="a-grid">
+    <legend>Характеристики (для фильтров каталога)</legend>
+    <label>Категория<select id="category" name="category"><% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><option value="<%= k %>"<% if (v.category === k) { %> selected<% } %>><%= c.name.ru %></option><% } %></select></label>
+    <label>Ткань<select id="fabric" name="fabric"><% for (const [k, c] of Object.entries(catalogMeta.fabrics)) { %><option value="<%= k %>"<% if (v.fabric === k) { %> selected<% } %>><%= c.name.ru %></option><% } %></select></label>
+    <label>Состав<select id="composition" name="composition"><% for (const [k, c] of Object.entries(catalogMeta.compositions)) { %><option value="<%= k %>"<% if (v.composition === k) { %> selected<% } %>><%= c.name.ru %></option><% } %></select></label>
+    <label>Плотность, г/м²<input id="density" name="density" type="number" min="0" max="2000" value="<%= v.density ?? '' %>"></label>
+    <label>Ширина полотна, см<input id="width" name="width" type="number" min="0" max="500" value="<%= v.width ?? '' %>"></label>
+    <label>Размеры (через запятую)<input id="sizes" name="sizes" value="<%= v.sizes.join(', ') %>" placeholder="1.5, 2, euro"></label>
+    <label>Единица<select id="unit" name="unit"><% for (const [k, c] of Object.entries(catalogMeta.units)) { %><option value="<%= k %>"<% if (v.unit === k) { %> selected<% } %>><%= c.name.ru %></option><% } %></select></label>
+    <label>Мин. заказ<input id="minOrder" name="minOrder" type="number" min="1" value="<%= v.minOrder ?? '' %>" required></label>
+    <label>Цена от, сум<input id="priceFrom" name="priceFrom" type="number" min="0" step="100" value="<%= v.priceFrom ?? '' %>" required></label>
+  </fieldset>
+  <fieldset>
+    <legend>Цвета</legend>
+    <div class="a-colors">
+      <% for (const [k, c] of Object.entries(catalogMeta.colors)) { %>
+      <label><input type="checkbox" name="colors" value="<%= k %>"<% if (v.colors.includes(k)) { %> checked<% } %>><i style="background:<%= c.hex %>"></i><%= c.name.ru %></label>
+      <% } %>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Фото (первое — обложка). Файлы — в папке public/img</legend>
+    <div class="a-images">
+      <% for (const img of images) { %>
+      <label><input type="checkbox" name="images" value="<%= img %>"<% if (v.images.includes(img)) { %> checked<% } %>><img src="/img/<%= img %>" alt="" loading="lazy"><span><%= img %></span></label>
+      <% } %>
+    </div>
+  </fieldset>
+  <fieldset class="a-inline">
+    <label><input type="checkbox" name="active"<% if (v.active) { %> checked<% } %>> Показывать на сайте</label>
+    <label><input type="checkbox" name="featured"<% if (v.featured) { %> checked<% } %>> Показывать на главной</label>
+  </fieldset>
+  <div class="a-actions">
+    <button class="a-btn">Сохранить</button>
+    <% if (p && p.id) { %><a class="a-btn a-btn-ghost" href="/ru/product/<%= v.slug %>" target="_blank" rel="noopener">Открыть на сайте ↗</a><% } %>
+  </div>
+</form>
+<% if (p && p.id) { %>
+<form method="post" action="/admin/products/<%= p.id %>/delete" class="a-delete" onsubmit="return confirm('Удалить товар?')">
+  <button class="a-btn a-btn-danger">Удалить товар</button>
+</form>
+<% } %>
+<%- include('_bottom') %>

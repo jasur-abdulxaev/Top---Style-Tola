@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+
+process.env.DATA_DIR = await fs.mkdtemp(path.join(os.tmpdir(), 'tola-test-'));
+process.env.ADMIN_PASSWORD = 'test-pass';
+process.env.TELEGRAM_BOT_TOKEN = '';
+process.env.GOOGLE_SHEETS_WEBHOOK_URL = '';
+
+const { createApp } = await import('../src/app.js');
+const { initStore, db } = await import('../src/store.js');
+
+let server; let base;
+before(async () => {
+  await initStore();
+  server = createApp().listen(0);
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(() => server.close());
+
+const get = (p, opts) => fetch(base + p, { redirect: 'manual', ...opts });
+
+test('главная на трёх языках с hreflang и Schema.org', async () => {
+  for (const l of ['ru', 'uz', 'en']) {
+    const res = await get(`/${l}`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.match(html, new RegExp(`<html lang="${l}">`));
+    assert.match(html, /hreflang="uz"/);
+    assert.match(html, /"@type":"FAQPage"/);
+  }
+});
+
+test('корень редиректит на язык', async () => {
+  const res = await get('/', { headers: { 'accept-language': 'en' } });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), '/en');
+});
+
+test('каталог и карточка товара', async () => {
+  const cat = await (await get('/ru/catalog')).text();
+  assert.equal((cat.match(/class="card"/g) || []).length, db.products.all().filter((p) => p.active).length);
+  const p = db.products.all()[0];
+  const res = await get(`/uz/product/${p.slug}`);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /"@type":"Product"/);
+  assert.ok(html.includes(p.name.uz.replace(/'/g, '&#39;')));
+});
+
+test('404 для неизвестного товара и языка', async () => {
+  assert.equal((await get('/ru/product/nope')).status, 404);
+  assert.equal((await get('/de')).status, 404);
+});
+
+test('sitemap, robots, llms.txt', async () => {
+  const sm = await (await get('/sitemap.xml')).text();
+  assert.match(sm, /<urlset/);
+  assert.match(sm, /hreflang="x-default"/);
+  const robots = await (await get('/robots.txt')).text();
+  assert.match(robots, /User-agent: GPTBot/);
+  assert.match(robots, /Disallow: \/admin/);
+  const llms = await (await get('/llms.txt')).text();
+  assert.match(llms, /^# TOLA Textile/);
+});
+
+test('заявка: валидация и сохранение', async () => {
+  const post = (body) => get('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  assert.equal((await post({ name: 'A', phone: '1' })).status, 400);
+  const res = await post({ name: 'Иван', phone: '+998 90 123-45-67', product: 'Сатин', lang: 'ru' });
+  assert.equal(res.status, 201);
+  const lead = db.leads.all().at(-1);
+  assert.equal(lead.status, 'new');
+  assert.equal(lead.name, 'Иван');
+});
+
+test('админка: без входа редирект, с паролем — доступ, смена статуса', async () => {
+  assert.equal((await get('/admin')).status, 302);
+  const bad = await get('/admin/login', { method: 'POST', body: new URLSearchParams({ password: 'x' }) });
+  assert.equal(bad.status, 401);
+  const login = await get('/admin/login', { method: 'POST', body: new URLSearchParams({ password: 'test-pass' }) });
+  assert.equal(login.status, 302);
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const page = await get('/admin', { headers: { cookie } });
+  assert.equal(page.status, 200);
+  const lead = db.leads.all().at(-1);
+  await get(`/admin/leads/${lead.id}/status`, { method: 'POST', headers: { cookie }, body: new URLSearchParams({ status: 'in_work' }) });
+  assert.equal(db.leads.byId(lead.id).status, 'in_work');
+  const csrf = await get(`/admin/leads/${lead.id}/status`, { method: 'POST', headers: { cookie, origin: 'https://evil.example' }, body: new URLSearchParams({ status: 'closed' }) });
+  assert.equal(csrf.status, 403);
+});

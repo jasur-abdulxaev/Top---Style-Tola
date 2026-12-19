@@ -1,0 +1,119 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-in">
+      <h1><%= t('home.heroTitle') %></h1>
+      <p class="lead"><%= t('home.heroText') %></p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="<%= href('/' + lang + '#request') %>"><%= t('home.heroCta') %></a>
+        <a class="btn btn-ghost" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.heroCta2') %></a>
+      </div>
+      <ul class="facts">
+        <% for (const f of t('home.facts')) { %><li><b><%= f.value %></b><span><%= f.label %></span></li><% } %>
+      </ul>
+    </div>
+  </div>
+  <figure class="hero-img"><img src="<%= href('/img/hero.jpg') %>" alt="<%= t('home.heroTitle') %>" width="1400" height="1000" fetchpriority="high"></figure>
+</section>
+<div class="ikat" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><%= t('home.categoriesTitle') %></h2>
+      <p><%= t('home.categoriesText') %></p>
+    </div>
+    <div class="cats">
+      <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %>
+      <a class="cat" href="<%= href('/' + lang + '/catalog?category=' + k) %>">
+        <img src="<%= href('/img/' + c.image) %>" alt="" loading="lazy" width="500" height="600">
+        <span><%= t.pick(c.name) %></span>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="production">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><%= t('home.productionTitle') %></h2>
+      <p><%= t('home.productionText') %></p>
+    </div>
+    <ol class="steps">
+      <% t('home.steps').forEach((s, i) => { %>
+      <li class="step">
+        <img src="<%= href('/img/' + s.image) %>" alt="<%= s.title %>" loading="lazy" width="500" height="340">
+        <div><span class="step-n"><%= i + 1 %></span><h3><%= s.title %></h3><p><%= s.text %></p></div>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head sec-head-row">
+      <h2><%= t('home.featuredTitle') %></h2>
+      <a class="link-more" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.allProducts') %> →</a>
+    </div>
+    <div class="grid">
+      <% for (const p of featured) { %><%- include('partials/product-card', { p }) %><% } %>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="horeca">
+  <div class="wrap band-in">
+    <div>
+      <h2><%= t('home.horecaTitle') %></h2>
+      <p><%= t('home.horecaText') %></p>
+      <ul class="checks"><% for (const x of t('home.horecaPoints')) { %><li><%= x %></li><% } %></ul>
+      <a class="btn btn-accent" href="<%= href('/' + lang + '#request') %>"><%= t('home.horecaCta') %></a>
+    </div>
+    <div class="band-imgs">
+      <img src="<%= href('/img/bedding-4.jpg') %>" alt="" loading="lazy" width="600" height="700">
+      <img src="<%= href('/img/towels-robe.jpg') %>" alt="" loading="lazy" width="600" height="700">
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2><%= t('home.termsTitle') %></h2></div>
+    <div class="terms">
+      <% for (const x of t('home.terms')) { %><div class="term"><h3><%= x.title %></h3><p><%= x.text %></p></div><% } %>
+    </div>
+    <p class="note"><%= t('home.sampleNote') %></p>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="faq">
+  <div class="wrap faq-wrap">
+    <h2><%= t('faq.title') %></h2>
+    <div class="faq">
+      <% t('faq.items').forEach((x, i) => { %>
+      <details<% if (i === 0) { %> open<% } %>><summary><%= x.q %></summary><p><%= x.a %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="sec request" id="request">
+  <div class="wrap request-in">
+    <div class="request-copy">
+      <h2><%= t('form.title') %></h2>
+      <p><%= t('form.text') %></p>
+      <ul class="contact-list">
+        <li><span><%= t('contacts.phone') %></span><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></li>
+        <li><span><%= t('contacts.telegram') %></span><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></li>
+        <li><span><%= t('contacts.hours') %></span><b><%= t('company.hours') %></b></li>
+      </ul>
+    </div>
+    <%- include('partials/lead-form', { formId: 'home' }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

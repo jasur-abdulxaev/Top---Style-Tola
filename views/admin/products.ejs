@@ -1,0 +1,23 @@
+<%- include('_top', { pageTitle: 'Товары' }) %>
+<div class="a-head">
+  <h1>Товары <small><%= products.length %></small></h1>
+  <a class="a-btn" href="/admin/products/new">+ Добавить товар</a>
+</div>
+<div class="a-table-wrap">
+<table class="a-table">
+  <thead><tr><th>Фото</th><th>Название</th><th>Категория</th><th>Цена от</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  <% for (const p of products) { %>
+  <tr>
+    <td data-l="Фото"><img class="a-thumb" src="/img/<%= p.images[0] %>" alt=""></td>
+    <td data-l="Название"><a href="/admin/products/<%= p.id %>"><b><%= p.name.ru %></b></a><br><small>/<%= p.slug %></small></td>
+    <td data-l="Категория"><%= t.meta('categories', p.category) %></td>
+    <td data-l="Цена от"><%= fmt(p.priceFrom) %> сум / <%= t.meta('units', p.unit) %></td>
+    <td data-l="Статус"><%= p.active ? 'На сайте' : 'Скрыт' %><%= p.featured ? ' · ★ на главной' : '' %></td>
+    <td data-l=""><a class="a-btn a-btn-ghost" href="/admin/products/<%= p.id %>">Изменить</a></td>
+  </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<%- include('_bottom') %>

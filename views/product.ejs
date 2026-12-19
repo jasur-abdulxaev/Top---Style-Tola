@@ -1,0 +1,63 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const p = product; const unit = t.meta('units', p.unit); %>
+<section class="sec sec-top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumbs">
+      <a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span>
+      <a href="<%= href('/' + lang + '/catalog') %>"><%= t('catalog.title') %></a><span>/</span>
+      <a href="<%= href('/' + lang + '/catalog?category=' + p.category) %>"><%= t.meta('categories', p.category) %></a>
+    </nav>
+    <div class="pd">
+      <div class="gallery" data-gallery>
+        <div class="gallery-track" tabindex="0" aria-label="<%= t.pick(p.name) %>">
+          <% p.images.forEach((img, i) => { %><img src="<%= href('/img/' + img) %>" alt="<%= t.pick(p.name) %> — <%= t('product.photo', { n: i + 1 }) %>" width="1000" height="800"<% if (i) { %> loading="lazy"<% } %>><% }) %>
+        </div>
+        <% if (p.images.length > 1) { %>
+        <button class="g-btn g-prev" type="button" aria-label="<%= t('product.prev') %>">‹</button>
+        <button class="g-btn g-next" type="button" aria-label="<%= t('product.next') %>">›</button>
+        <div class="thumbs"><% p.images.forEach((img, i) => { %><button type="button" data-i="<%= i %>" aria-label="<%= t('product.photo', { n: i + 1 }) %>"><img src="<%= href('/img/' + img) %>" alt="" loading="lazy"></button><% }) %></div>
+        <% } %>
+      </div>
+      <div class="pd-info">
+        <span class="tag tag-static"><%= t.meta('categories', p.category) %></span>
+        <h1><%= t.pick(p.name) %></h1>
+        <p class="lead-dark"><%= t.pick(p.desc) %></p>
+        <div class="price-box">
+          <span><%= t('product.price') %></span>
+          <strong><%= t('catalog.priceFrom', { price: fmt(p.priceFrom), unit }) %></strong>
+          <small><%= t('product.priceNote') %></small>
+          <a class="btn btn-accent" href="#wholesale"><%= t('product.request') %></a>
+        </div>
+        <h2 class="h3"><%= t('product.specs') %></h2>
+        <dl class="spec-list">
+          <div><dt><%= t('product.fabric') %></dt><dd><%= t.meta('fabrics', p.fabric) %></dd></div>
+          <div><dt><%= t('product.composition') %></dt><dd><%= t.meta('compositions', p.composition) %></dd></div>
+          <% if (p.density) { %><div><dt><%= t('product.density') %></dt><dd><%= p.density %> <%= t('product.gsm') %></dd></div><% } %>
+          <% if (p.width) { %><div><dt><%= t('product.width') %></dt><dd><%= p.width %> <%= t('product.cm') %></dd></div><% } %>
+          <div><dt><%= t('product.sizes') %></dt><dd class="size-list"><% for (const s of p.sizes) { %><span><%= s %></span><% } %></dd></div>
+          <div><dt><%= t('product.colors') %></dt><dd class="swatches swatches-lg"><% for (const c of p.colors) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %><span><%= p.colors.map((c) => t.meta('colors', c)).join(', ') %></span></dd></div>
+          <div><dt><%= t('product.minOrder') %></dt><dd><%= fmt(p.minOrder) %> <%= unit %></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec request" id="wholesale">
+  <div class="wrap request-in">
+    <div class="request-copy">
+      <h2><%= t('form.wholesaleTitle') %></h2>
+      <p><%= t('form.text') %></p>
+    </div>
+    <%- include('partials/lead-form', { formId: 'pd', formType: 'wholesale', productName: t.pick(p.name) }) %>
+  </div>
+</section>
+<% if (related.length) { %>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2><%= t('product.related') %></h2></div>
+    <div class="grid"><% for (const r of related) { %><%- include('partials/product-card', { p: r }) %><% } %></div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/footer') %>

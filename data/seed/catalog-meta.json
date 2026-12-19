@@ -1,0 +1,46 @@
+{
+  "categories": {
+    "bedding":  { "image": "bedding-1.jpg",  "name": { "ru": "Постельное бельё", "uz": "Choyshab to'plamlari", "en": "Bed linen" } },
+    "towels":   { "image": "towels-1.jpg",   "name": { "ru": "Махровые полотенца", "uz": "Maxra sochiqlar", "en": "Terry towels" } },
+    "bathrobes":{ "image": "towels-robe.jpg",       "name": { "ru": "Халаты", "uz": "Xalatlar", "en": "Bathrobes" } },
+    "horeca":   { "image": "hotel-1.jpg",    "name": { "ru": "Текстиль для гостиниц", "uz": "Mehmonxonalar uchun tekstil", "en": "Hotel textile (HoReCa)" } },
+    "fabrics":  { "image": "rolls-1.jpg",    "name": { "ru": "Хлопковые ткани", "uz": "Paxta matolari", "en": "Cotton fabrics" } },
+    "knit":     { "image": "knit-1.jpg",     "name": { "ru": "Трикотажное полотно", "uz": "Trikotaj mato", "en": "Knitted fabric" } },
+    "pillows":  { "image": "pillows.jpg",    "name": { "ru": "Подушки и одеяла", "uz": "Yostiq va ko'rpalar", "en": "Pillows & duvets" } },
+    "yarn":     { "image": "yarn-1.jpg",     "name": { "ru": "Хлопковая пряжа", "uz": "Paxta ipi", "en": "Cotton yarn" } }
+  },
+  "fabrics": {
+    "satin":   { "name": { "ru": "Сатин", "uz": "Satin", "en": "Sateen" } },
+    "calico":  { "name": { "ru": "Бязь", "uz": "Byaz", "en": "Calico" } },
+    "poplin":  { "name": { "ru": "Поплин", "uz": "Poplin", "en": "Poplin" } },
+    "percale": { "name": { "ru": "Перкаль", "uz": "Perkal", "en": "Percale" } },
+    "terry":   { "name": { "ru": "Махра", "uz": "Maxra", "en": "Terry" } },
+    "jersey":  { "name": { "ru": "Кулирка", "uz": "Kulirka", "en": "Single jersey" } },
+    "fleece":  { "name": { "ru": "Футер 3-нитка", "uz": "Futer (3 ipli)", "en": "3-thread fleece" } },
+    "ticking": { "name": { "ru": "Тик", "uz": "Tik", "en": "Ticking" } },
+    "yarn":    { "name": { "ru": "Пряжа", "uz": "Ip", "en": "Yarn" } }
+  },
+  "compositions": {
+    "cotton100":       { "name": { "ru": "100% хлопок", "uz": "100% paxta", "en": "100% cotton" } },
+    "cotton80poly20":  { "name": { "ru": "80% хлопок, 20% полиэстер", "uz": "80% paxta, 20% poliester", "en": "80% cotton, 20% polyester" } },
+    "cotton50poly50":  { "name": { "ru": "50% хлопок, 50% полиэстер", "uz": "50% paxta, 50% poliester", "en": "50% cotton, 50% polyester" } }
+  },
+  "colors": {
+    "white":  { "hex": "#ffffff", "name": { "ru": "Белый", "uz": "Oq", "en": "White" } },
+    "ivory":  { "hex": "#f3ead8", "name": { "ru": "Молочный", "uz": "Sutrang", "en": "Ivory" } },
+    "beige":  { "hex": "#d9c3a5", "name": { "ru": "Бежевый", "uz": "Bej", "en": "Beige" } },
+    "gray":   { "hex": "#9aa0a8", "name": { "ru": "Серый", "uz": "Kulrang", "en": "Gray" } },
+    "indigo": { "hex": "#2b3a8c", "name": { "ru": "Индиго", "uz": "Indigo", "en": "Indigo" } },
+    "blue":   { "hex": "#7fa7d9", "name": { "ru": "Голубой", "uz": "Havorang", "en": "Light blue" } },
+    "red":    { "hex": "#b8323f", "name": { "ru": "Гранатовый", "uz": "Anorrang", "en": "Pomegranate" } },
+    "green":  { "hex": "#5f8a6b", "name": { "ru": "Оливковый", "uz": "Zaytunrang", "en": "Olive" } },
+    "black":  { "hex": "#222222", "name": { "ru": "Чёрный", "uz": "Qora", "en": "Black" } },
+    "print":  { "hex": "linear-gradient(135deg,#2b3a8c 0 33%,#b8323f 33% 66%,#f3ead8 66%)", "name": { "ru": "Принт", "uz": "Naqshli", "en": "Print" } }
+  },
+  "units": {
+    "set": { "name": { "ru": "комплект", "uz": "to'plam", "en": "set" } },
+    "pcs": { "name": { "ru": "шт.", "uz": "dona", "en": "pcs" } },
+    "m":   { "name": { "ru": "м", "uz": "m", "en": "m" } },
+    "kg":  { "name": { "ru": "кг", "uz": "kg", "en": "kg" } }
+  }
+}

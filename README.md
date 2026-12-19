@@ -1,1 +1,107 @@
-# Top---Style-Tola
+# TOLA Textile — to'qimachilik kompaniyasi sayti (demo-versiya)
+
+Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 3 til, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
+Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (buyurtmachining haqiqiy ma'lumotlari bilan almashtiriladi).
+
+## Kompyuterda ishga tushirish (Windows / macOS / Linux)
+
+1. **Node.js 22 LTS** o'rnating: https://nodejs.org (o'rnatishda hamma narsani standart qoldiring).
+2. Arxivni oching, `tola-textile` papkasida terminal oching (Windows: papkada bo'sh joyga o'ng tugma → «Открыть в терминале»).
+3. Buyruqlar:
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+4. Brauzerda oching: **http://localhost:3000** — sayt, **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
+
+Kod o'zgarganda avtomatik qayta yuklash uchun `npm start` o'rniga `npm run dev`.
+
+Sozlamalar (parol, Telegram, analitika): `.env.example` faylidan nusxa olib `.env` deb nomlang va to'ldiring.
+Windows'da:
+
+```bash
+copy .env.example .env
+```
+
+## TZ (prays-list) bo'yicha nima qilingan
+
+| Bosqich | Saytda |
+|---|---|
+| **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **RU / UZ / EN** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
+| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (3 til, alternate havolalar bilan) · `/robots.txt` · kategoriya va mahsulot sahifalari SEO-matnlar uchun tayyor |
+| **3. AI-qidiruv (GEO)** | `/llms.txt` — neyrotarmoqlar uchun kompaniya faktlari (ishlab chiqarish, min. buyurtma, muddat, sertifikatlar, mahsulotlar) · robots.txt'da GPTBot, ClaudeBot, PerplexityBot, Google-Extended, YandexBot uchun aniq ruxsat · «Savol — javob» bloki + FAQPage belgilash |
+| **4. Telegram-bot** | Saytdagi har bir ariza darhol menejer/guruhga keladi · **«Принято / В работе / Закрыто»** tugmalari saytdagi statusni o'zgartiradi · **30 daqiqa** javobsiz qolgan ariza haqida eslatma · **kunlik hisobot** (soati `.env` da) · Google-jadvalga yozish (Apps Script webhook) · admin-paneldan CSV eksport |
+
+## Telegram-botni ulash (5 daqiqa)
+
+1. Telegram'da **@BotFather** → `/newbot` → bot tokenini oling.
+2. `.env` ga yozing: `TELEGRAM_BOT_TOKEN=...` va saytni qayta ishga tushiring (`npm start`).
+3. Botga (yoki bot qo'shilgan ishchi guruhga) `/start` yozing — bot **chat ID** ni yuboradi.
+4. `.env` ga `TELEGRAM_CHAT_ID=...` yozing va qayta ishga tushiring. Endi saytdagi arizalar shu chatga keladi.
+   Botdagi `/report` buyrug'i hisobotni hoziroq yuboradi.
+
+Bot long polling orqali ishlaydi — lokal kompyuterda ham ishlaydi, ochiq domen kerak emas.
+
+## Google-jadvalni ulash (ixtiyoriy)
+
+1. Yangi Google-jadval → «Расширения» → «Apps Script», quyidagi kodni joylang:
+
+```js
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sh.getLastRow() === 0) sh.appendRow(['ID','Sana','Status','Turi','Ism','Telefon','Kompaniya','Mahsulot','Hajm','Izoh','Til','Sahifa']);
+  sh.appendRow([d.id, d.createdAt, d.status, d.type, d.name, d.phone, d.company, d.product, d.quantity, d.message, d.lang, d.page]);
+  return ContentService.createTextOutput('ok');
+}
+```
+
+2. «Начать развертывание» → «Веб-приложение», kirish: «Все» → URL'ni `.env` dagi `GOOGLE_SHEETS_WEBHOOK_URL` ga yozing.
+
+## Loyiha tuzilishi
+
+```
+src/
+  server.js, app.js        Express server, xavfsizlik headerlari
+  routes/site.js           sahifalar (RU/UZ/EN), sitemap, robots, llms.txt
+  routes/api.js            POST /api/leads — ariza qabul qilish (validatsiya, honeypot, rate limit)
+  routes/admin.js          admin-panel: arizalar, statuslar, CSV, mahsulotlar CRUD
+  services/telegram.js     Telegram-bot (tugmalar, eslatma, kunlik hisobot)
+  services/sheets.js       Google-jadval
+  seo.js                   Schema.org, sitemap, robots, llms.txt
+  locales/{ru,uz,en}.json  sayt matnlari
+views/                     EJS shablonlar (server-render — SEO uchun)
+public/                    CSS, JS, rasmlar (public/img)
+data/seed/                 boshlang'ich katalog; ish vaqtida data/*.json yaratiladi
+scripts/fetch-images.mjs   rasmlarni Pexels'dan qayta yuklash (npm run images)
+scripts/export-static.mjs  serversiz statik nusxa dist/ (npm run export)
+test/                      testlar (npm test)
+```
+
+## Rasmlar
+
+Barcha fotolar — **Pexels** (bepul litsenziya, tijoriy foydalanish mumkin: https://www.pexels.com/license/), ro'yxati `scripts/fetch-images.mjs` da.
+Haqiqiy sayt uchun buyurtmachining o'z mahsulot fotolari bilan almashtiring: faylni `public/img` ga qo'ying va admin-panelda mahsulotga belgilang.
+
+## Production'ga chiqarishdan oldin
+
+- `.env`: `NODE_ENV=production`, kuchli `ADMIN_PASSWORD` va tasodifiy `SESSION_SECRET` (aks holda server ishga tushmaydi), `SITE_URL=https://domen.uz`.
+- Hosting **Node.js**ni qo'llab-quvvatlashi kerak (cPanel'da «Setup Node.js App» yoki VPS + PM2/Docker + Caddy/Nginx, HTTPS). Shared hostingda Node.js bo'lmasa — oldindan tekshiring.
+- Demo'da ma'lumotlar JSON fayllarda (`data/`). Ko'p arizalar va bir nechta menejer uchun — PostgreSQL/SQLite'ga o'tkazish (store interfeysi o'zgarmaydi).
+- Admin-panelga rasm yuklash, SEO-matnlar (10 kategoriya), haqiqiy kontaktlar va xarita koordinatalari (`src/site.js`).
+- Search Console va Yandex.Webmaster'ga `sitemap.xml` ni qo'shish.
+
+## Buyruqlar
+
+| Buyruq | Vazifasi |
+|---|---|
+| `npm start` | saytni ishga tushirish |
+| `npm run dev` | o'zgarishlarda avtomatik qayta yuklash |
+| `npm test` | testlar (sahifalar, SEO-fayllar, arizalar, admin, Telegram-bot) |
+| `npm run images` | rasmlarni qayta yuklash |
+| `npm run export` | statik nusxa `dist/` ga |

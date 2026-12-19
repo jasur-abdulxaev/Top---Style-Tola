@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Вход — TOLA Textile</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="a-login">
+<form method="post" action="/admin/login" class="a-card">
+  <div class="a-logo">TOLA<b>admin</b></div>
+  <h1>Вход в админ-панель</h1>
+  <label>Пароль<input id="password" type="password" name="password" required autofocus autocomplete="current-password"></label>
+  <% if (error) { %><p class="a-err"><%= error %></p><% } %>
+  <button class="a-btn">Войти</button>
+</form>
+</body>
+</html>

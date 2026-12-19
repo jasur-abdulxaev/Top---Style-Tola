@@ -1,0 +1,50 @@
+<%- include('_top', { pageTitle: 'Заявки' }) %>
+<div class="a-head">
+  <h1>Заявки <small><%= total %></small></h1>
+  <a class="a-btn a-btn-ghost" href="/admin/leads.csv">Скачать CSV</a>
+</div>
+<% if (!integrations.telegram) { %>
+<div class="a-note">
+  <b>Telegram не подключён.</b> Заявки сохраняются здесь. Чтобы они приходили менеджеру: создайте бота у @BotFather,
+  укажите <code>TELEGRAM_BOT_TOKEN</code> в <code>.env</code>, перезапустите сайт, напишите боту <code>/start</code> —
+  он пришлёт ID чата для <code>TELEGRAM_CHAT_ID</code>.
+</div>
+<% } %>
+<div class="a-stats">
+  <a href="/admin" class="<%= !status ? 'active' : '' %>"><b><%= total %></b>Все</a>
+  <% for (const s of STATUSES) { %><a href="/admin?status=<%= s %>" class="st-<%= s %> <%= status === s ? 'active' : '' %>"><b><%= counts[s] %></b><%= STATUS_LABELS[s] %></a><% } %>
+</div>
+<form class="a-search" method="get" action="/admin">
+  <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+  <input id="q" name="q" value="<%= q %>" placeholder="Поиск: имя, телефон, компания, товар" aria-label="Поиск">
+  <button class="a-btn">Найти</button>
+</form>
+<% if (!leads.length) { %>
+<p class="a-empty">Заявок пока нет. Отправьте форму на сайте — она появится здесь.</p>
+<% } else { %>
+<div class="a-table-wrap">
+<table class="a-table">
+  <thead><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Запрос</th><th>Статус</th></tr></thead>
+  <tbody>
+  <% for (const l of leads) { %>
+  <tr>
+    <td data-l="№"><b><%= l.number %></b><br><small><%= l.type === 'wholesale' ? 'опт' : 'заявка' %> · <%= l.lang.toUpperCase() %></small></td>
+    <td data-l="Дата"><%= new Date(l.createdAt).toLocaleString('ru-RU', { timeZone: 'Asia/Tashkent', dateStyle: 'short', timeStyle: 'short' }) %></td>
+    <td data-l="Клиент"><b><%= l.name %></b><br><a href="tel:<%= l.phone.replace(/[^\d+]/g, '') %>"><%= l.phone %></a><% if (l.company) { %><br><small><%= l.company %></small><% } %></td>
+    <td data-l="Запрос"><% if (l.product) { %><b><%= l.product %></b><br><% } %><% if (l.quantity) { %><%= l.quantity %><br><% } %><small><%= l.message %></small></td>
+    <td data-l="Статус">
+      <form method="post" action="/admin/leads/<%= l.id %>/status" class="a-status">
+        <select name="status" class="st-<%= l.status %>" onchange="this.form.submit()" aria-label="Статус заявки <%= l.number %>">
+          <% for (const s of STATUSES) { %><option value="<%= s %>"<% if (s === l.status) { %> selected<% } %>><%= STATUS_LABELS[s] %></option><% } %>
+        </select>
+        <noscript><button class="a-btn">OK</button></noscript>
+      </form>
+      <small class="a-hist"><%= (l.history || []).slice(-1).map((h) => h.by).join('') %></small>
+    </td>
+  </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('_bottom') %>

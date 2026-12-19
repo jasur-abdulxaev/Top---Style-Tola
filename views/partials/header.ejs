@@ -1,0 +1,24 @@
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="<%= href('/' + lang) %>" aria-label="<%= t('company.name') %>">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#26338f"/><path d="M8 14h24M8 20h24M8 26h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 8v24M26 8v24" stroke="#d23c4f" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>
+      <span>TOLA<b>textile</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="<%= t('nav.menu') %>">
+      <a href="<%= href('/' + lang + '/catalog') %>"<% if (page === 'catalog') { %> aria-current="page"<% } %>><%= t('nav.catalog') %></a>
+      <a href="<%= href('/' + lang + '#production') %>"><%= t('nav.production') %></a>
+      <a href="<%= href('/' + lang + '#horeca') %>"><%= t('nav.horeca') %></a>
+      <a href="<%= href('/' + lang + '#faq') %>"><%= t('nav.faq') %></a>
+      <a href="<%= href('/' + lang + '#contacts') %>"><%= t('nav.contacts') %></a>
+    </nav>
+    <div class="top-act">
+      <div class="langs" role="group" aria-label="Language">
+        <% for (const l of LANGS) { %><a href="<%= href('/' + l + (restPath === '/' ? '' : restPath)) %>" hreflang="<%= l %>" lang="<%= l %>"<% if (l === lang) { %> aria-current="true"<% } %>><%= l.toUpperCase() %></a><% } %>
+      </div>
+      <a class="phone" href="tel:<%= site.phoneHref %>"><%= site.phone %></a>
+      <a class="btn btn-sm" href="<%= href('/' + lang + '#request') %>"><%= t('nav.request') %></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="<%= t('nav.menu') %>"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<% if (description) { %><meta name="description" content="<%= description %>"><% } %>
+<% if (locals.noindex) { %><meta name="robots" content="noindex"><% } else { %>
+<link rel="canonical" href="<%= canonical %>">
+<% for (const l of LANGS) { %><link rel="alternate" hreflang="<%= l %>" href="<%= config.siteUrl %>/<%= l %><%= restPath === '/' ? '' : restPath %>">
+<% } %><link rel="alternate" hreflang="x-default" href="<%= config.siteUrl %>/ru<%= restPath === '/' ? '' : restPath %>">
+<% } %>
+<meta property="og:type" content="<%= page === 'product' ? 'product' : 'website' %>">
+<meta property="og:site_name" content="<%= t('company.name') %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= config.siteUrl %><%= locals.ogImage || '/img/hero.jpg' %>">
+<meta property="og:locale" content="<%= { ru: 'ru_RU', uz: 'uz_UZ', en: 'en_US' }[lang] %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#26338f">
+<link rel="icon" href="<%= href('/favicon.svg') %>" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="<%= href('/css/site.css') %>">
+<% for (const ld of jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+<% } %>
+<% if (config.gaId && !exportMode) { %>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= config.gaId %>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= config.gaId %>');</script>
+<% } %>
+<% if (config.ymId && !exportMode) { %>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(<%= Number(config.ymId) %>,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<% } %>
+</head>
+<body data-lang="<%= lang %>" data-page="<%= page %>"<% if (config.ymId) { %> data-ym="<%= config.ymId %>"<% } %><% if (exportMode) { %> data-static="1"<% } %>>
+<a class="skip" href="#main">↓ <%= t('nav.home') %></a>

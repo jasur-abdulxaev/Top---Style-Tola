@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><%= locals.pageTitle || 'Админ-панель' %> — TOLA Textile</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="a-top">
+  <a class="a-logo" href="/admin">TOLA<b>admin</b></a>
+  <nav>
+    <a href="/admin"<% if (section === 'leads') { %> aria-current="page"<% } %>>Заявки</a>
+    <a href="/admin/products"<% if (section === 'products') { %> aria-current="page"<% } %>>Товары</a>
+    <a href="/ru" target="_blank" rel="noopener">Сайт ↗</a>
+  </nav>
+  <div class="a-int">
+    <span class="dot <%= integrations.telegram ? 'on' : (integrations.telegramToken ? 'warn' : 'off') %>"></span>Telegram
+    <span class="dot <%= integrations.sheets ? 'on' : 'off' %>"></span>Google-таблица
+  </div>
+  <form method="post" action="/admin/logout"><button class="a-btn a-btn-ghost">Выйти</button></form>
+</header>
+<main class="a-main">
