@@ -1,12 +1,12 @@
 # TOLA Textile — to'qimachilik kompaniyasi sayti (demo-versiya)
 
-Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 3 til, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
+Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 2 til (o'zbek va rus), kunduzgi/tungi rejim, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
 Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (buyurtmachining haqiqiy ma'lumotlari bilan almashtiriladi).
 
 ## Kompyuterda ishga tushirish (Windows / macOS / Linux)
 
 1. **Node.js 22 LTS** o'rnating: https://nodejs.org (o'rnatishda hamma narsani standart qoldiring).
-2. Arxivni oching, `tola-textile` papkasida terminal oching (Windows: papkada bo'sh joyga o'ng tugma → «Открыть в терминале»).
+2. Loyihani yuklab oling (`git clone https://github.com/jasur-abdulxaev/Top---Style-Tola.git` yoki GitHub'dan ZIP) va loyiha papkasida terminal oching (Windows: papkada bo'sh joyga o'ng tugma → «Открыть в терминале»).
 3. Buyruqlar:
 
 ```bash
@@ -17,7 +17,7 @@ npm install
 npm start
 ```
 
-4. Brauzerda oching: **http://localhost:3000** — sayt, **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
+4. Brauzerda oching: **http://localhost:3000** — sayt (o'zbekcha `/uz`, ruscha `/ru`), **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
 
 Kod o'zgarganda avtomatik qayta yuklash uchun `npm start` o'rniga `npm run dev`.
 
@@ -32,10 +32,24 @@ copy .env.example .env
 
 | Bosqich | Saytda |
 |---|---|
-| **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **RU / UZ / EN** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
-| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (3 til, alternate havolalar bilan) · `/robots.txt` · kategoriya va mahsulot sahifalari SEO-matnlar uchun tayyor |
+| **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **2 til: o'zbekcha (asosiy) va ruscha** · **kunduzgi / tungi rejim** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
+| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (uz + ru, alternate havolalar bilan) · `/robots.txt` · kategoriya va mahsulot sahifalari SEO-matnlar uchun tayyor |
 | **3. AI-qidiruv (GEO)** | `/llms.txt` — neyrotarmoqlar uchun kompaniya faktlari (ishlab chiqarish, min. buyurtma, muddat, sertifikatlar, mahsulotlar) · robots.txt'da GPTBot, ClaudeBot, PerplexityBot, Google-Extended, YandexBot uchun aniq ruxsat · «Savol — javob» bloki + FAQPage belgilash |
 | **4. Telegram-bot** | Saytdagi har bir ariza darhol menejer/guruhga keladi · **«Принято / В работе / Закрыто»** tugmalari saytdagi statusni o'zgartiradi · **30 daqiqa** javobsiz qolgan ariza haqida eslatma · **kunlik hisobot** (soati `.env` da) · Google-jadvalga yozish (Apps Script webhook) · admin-paneldan CSV eksport |
+
+## Tillar va dizayn
+
+- **Tillar:** faqat **o'zbekcha** (asosiy, `/uz`) va **ruscha** (`/ru`). `/` brauzer tiliga qarab yo'naltiradi
+  (rus tilidagi brauzer → `/ru`, qolganlari → `/uz`). Har bir sahifada `hreflang="uz"`, `hreflang="ru"` va
+  `x-default` (→ `/uz`). Matnlar: `src/locales/uz.json`, `src/locales/ru.json`; mahsulotlar — `{ uz, ru }`
+  (admin-panelda ikkala nom ham majburiy).
+- **Kunduzgi / tungi rejim:** sarlavhadagi oy/quyosh tugmasi. Birinchi kirishda tizim sozlamasiga
+  (`prefers-color-scheme`) moslashadi, tanlov `localStorage` da saqlanadi. Mavzu sahifa chizilishidan oldin
+  qo'llanadi — oq «miltillash» bo'lmaydi.
+- **Uslub:** muharrirlik (editorial) uslubi — Cormorant (sarlavhalar) + Onest (matn), oq / indigo `#1f2a6b` /
+  ro'yan qizil `#b4343f`. Animatsiyalar: sarlavha qatorlarining chiqishi, rasmlarning «parda» bilan ochilishi,
+  parallaks, mato nomlari yuguruvchi qatori, ishlab chiqarish bosqichlari (sticky), mahsulotlar karuseli.
+  `prefers-reduced-motion` yoqilgan bo'lsa barcha animatsiyalar o'chadi.
 
 ## Telegram-botni ulash (5 daqiqa)
 
@@ -68,13 +82,13 @@ function doPost(e) {
 ```
 src/
   server.js, app.js        Express server, xavfsizlik headerlari
-  routes/site.js           sahifalar (RU/UZ/EN), sitemap, robots, llms.txt
+  routes/site.js           sahifalar (/uz, /ru), sitemap, robots, llms.txt
   routes/api.js            POST /api/leads — ariza qabul qilish (validatsiya, honeypot, rate limit)
   routes/admin.js          admin-panel: arizalar, statuslar, CSV, mahsulotlar CRUD
   services/telegram.js     Telegram-bot (tugmalar, eslatma, kunlik hisobot)
   services/sheets.js       Google-jadval
   seo.js                   Schema.org, sitemap, robots, llms.txt
-  locales/{ru,uz,en}.json  sayt matnlari
+  locales/{uz,ru}.json     sayt matnlari
 views/                     EJS shablonlar (server-render — SEO uchun)
 public/                    CSS, JS, rasmlar (public/img)
 data/seed/                 boshlang'ich katalog; ish vaqtida data/*.json yaratiladi

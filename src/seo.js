@@ -4,8 +4,8 @@ import { site } from './site.js';
 import { db } from './store.js';
 
 const abs = (p) => `${config.siteUrl}${p}`;
-const LOCALE = { ru: 'ru_RU', uz: 'uz_UZ', en: 'en_US' };
-export const hreflang = { ru: 'ru', uz: 'uz', en: 'en' };
+const LOCALE = { ru: 'ru_RU', uz: 'uz_UZ' };
+export const hreflang = { ru: 'ru', uz: 'uz' };
 
 export function organizationLd(lang) {
   const t = translator(lang);
@@ -88,7 +88,7 @@ export function sitemapXml() {
       const alts = config.languages
         .map((l) => `<xhtml:link rel="alternate" hreflang="${hreflang[l]}" href="${abs(`/${l}${pg.path}`)}"/>`)
         .join('');
-      return `<url><loc>${abs(`/${lang}${pg.path}`)}</loc>${pg.lastmod ? `<lastmod>${pg.lastmod.slice(0, 10)}</lastmod>` : ''}<priority>${pg.priority}</priority>${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(`/ru${pg.path}`)}"/></url>`;
+      return `<url><loc>${abs(`/${lang}${pg.path}`)}</loc>${pg.lastmod ? `<lastmod>${pg.lastmod.slice(0, 10)}</lastmod>` : ''}<priority>${pg.priority}</priority>${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(`/${config.defaultLang}${pg.path}`)}"/></url>`;
     }),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
@@ -107,7 +107,7 @@ export function robotsTxt() {
 /** llms.txt — краткие проверяемые факты о компании для нейросетей (https://llmstxt.org) */
 export function llmsTxt() {
   const t = translator('ru');
-  const te = translator('en');
+  const tu = translator('uz');
   const products = db.products.all().filter((p) => p.active);
   const cat = (lang) => Object.entries(catalogMeta.categories)
     .map(([k, c]) => `- [${c.name[lang]}](${abs(`/${lang}/catalog?category=${k}`)})`).join('\n');
@@ -124,7 +124,7 @@ export function llmsTxt() {
 - Сертификаты: O'zstandart, OEKO-TEX Standard 100, сертификат происхождения СТ-1
 - Контакты: ${site.phone}, Telegram @${site.telegram}, ${site.email}
 - Адрес: ${t('company.address')}
-- Языки сайта: русский, узбекский, английский
+- Языки сайта: узбекский, русский
 
 ## Каталог
 ${cat('ru')}
@@ -132,10 +132,11 @@ ${cat('ru')}
 ## Товары
 ${products.map((p) => `- [${p.name.ru}](${abs(`/ru/product/${p.slug}`)}): ${t.meta('fabrics', p.fabric)}, ${t.meta('compositions', p.composition)}${p.density ? `, ${p.density} г/м²` : ''}; мин. заказ ${p.minOrder} ${t.meta('units', p.unit)}; цена от ${p.priceFrom} сум`).join('\n')}
 
-## English
-- [Home](${abs('/en')}) — ${te('company.tagline')}
-- [Catalog](${abs('/en/catalog')})
-- [FAQ](${abs('/en#faq')})
+## O'zbekcha
+- [Bosh sahifa](${abs('/uz')}) — ${tu('company.tagline')}
+- [Katalog](${abs('/uz/catalog')})
+${products.map((p) => `- [${p.name.uz}](${abs(`/uz/product/${p.slug}`)})`).join('\n')}
+- [Savol-javoblar](${abs('/uz#faq')})
 
 ## Optional
 - [Sitemap](${abs('/sitemap.xml')})

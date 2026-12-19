@@ -2,108 +2,159 @@
 <%- include('partials/header') %>
 
 <section class="hero">
-  <div class="hero-text">
-    <div class="hero-in">
-      <h1><%= t('home.heroTitle') %></h1>
-      <p class="lead"><%= t('home.heroText') %></p>
-      <div class="cta-row">
-        <a class="btn btn-accent" href="<%= href('/' + lang + '#request') %>"><%= t('home.heroCta') %></a>
-        <a class="btn btn-ghost" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.heroCta2') %></a>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="label hero-anim" style="--i:0"><%= t('home.heroLabel') %></p>
+      <h1 class="hero-title">
+        <% t('home.heroLines').forEach((line, i) => { %><span class="line"><span style="--i:<%= i + 1 %>"<% if (i === 2) { %> class="it"<% } %>><%= line %></span></span><% }) %>
+      </h1>
+      <p class="lead hero-anim" style="--i:4"><%= t('home.heroText') %></p>
+      <div class="cta-row hero-anim" style="--i:5">
+        <a class="btn" href="<%= href('/' + lang + '#request') %>"><span><%= t('home.heroCta') %></span></a>
+        <a class="link-arrow" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.heroCta2') %></a>
       </div>
-      <ul class="facts">
-        <% for (const f of t('home.facts')) { %><li><b><%= f.value %></b><span><%= f.label %></span></li><% } %>
-      </ul>
+      <dl class="facts hero-anim" style="--i:6">
+        <% for (const f of t('home.facts')) { %><div><dt><%= f.value %></dt><dd><%= f.label %></dd></div><% } %>
+      </dl>
+    </div>
+    <div class="hero-media">
+      <figure class="hero-main reveal-img is-in"><img src="<%= href('/img/hero-cotton.jpg') %>" alt="<%= t('home.heroTitle') %>" width="1100" height="1400" fetchpriority="high"></figure>
+      <figure class="hero-small" data-parallax="-0.08"><img src="<%= href('/img/linen-roll.jpg') %>" alt="" width="700" height="520"></figure>
     </div>
   </div>
-  <figure class="hero-img"><img src="<%= href('/img/hero.jpg') %>" alt="<%= t('home.heroTitle') %>" width="1400" height="1000" fetchpriority="high"></figure>
 </section>
-<div class="ikat" aria-hidden="true"></div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <% const words = [...Object.values(catalogMeta.fabrics).map((f) => t.pick(f.name)), ...t('home.marqueeExtra')]; %>
+    <% for (let k = 0; k < 2; k++) { %><span class="marquee-group"><% for (const w of words) { %><span><%= w %></span><svg viewBox="0 0 12 12"><path d="M6 0 12 6 6 12 0 6Z"/></svg><% } %></span><% } %>
+  </div>
+</div>
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head">
-      <h2><%= t('home.categoriesTitle') %></h2>
-      <p><%= t('home.categoriesText') %></p>
+    <div class="sec-head sec-head-row" data-reveal>
+      <div>
+        <p class="label"><%= t('nav.catalog') %></p>
+        <h2><%= t('home.categoriesTitle') %></h2>
+      </div>
+      <p class="sec-sub"><%= t('home.categoriesText') %></p>
     </div>
     <div class="cats">
-      <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %>
-      <a class="cat" href="<%= href('/' + lang + '/catalog?category=' + k) %>">
-        <img src="<%= href('/img/' + c.image) %>" alt="" loading="lazy" width="500" height="600">
-        <span><%= t.pick(c.name) %></span>
+      <% Object.entries(catalogMeta.categories).forEach(([k, c], i) => { %>
+      <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog?category=' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
+        <span class="cat-img"><img src="<%= href('/img/' + c.image) %>" alt="" loading="lazy" width="700" height="800"></span>
+        <span class="cat-name"><%= t.pick(c.name) %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <% } %>
+      <% }) %>
     </div>
   </div>
 </section>
 
-<section class="sec sec-tint" id="production">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2><%= t('home.productionTitle') %></h2>
-      <p><%= t('home.productionText') %></p>
+<section class="story" id="production">
+  <div class="wrap story-in">
+    <div class="story-aside">
+      <div class="story-sticky">
+        <p class="label"><%= t('nav.production') %></p>
+        <h2><%= t('home.productionTitle') %></h2>
+        <p class="sec-sub"><%= t('home.productionText') %></p>
+        <ol class="story-index">
+          <% t('home.steps').forEach((s, i) => { %><li data-step-link="<%= i %>"<% if (!i) { %> class="active"<% } %>><%= s.title %></li><% }) %>
+        </ol>
+      </div>
     </div>
-    <ol class="steps">
+    <div class="story-steps">
       <% t('home.steps').forEach((s, i) => { %>
-      <li class="step">
-        <img src="<%= href('/img/' + s.image) %>" alt="<%= s.title %>" loading="lazy" width="500" height="340">
-        <div><span class="step-n"><%= i + 1 %></span><h3><%= s.title %></h3><p><%= s.text %></p></div>
-      </li>
+      <article class="story-step" data-step="<%= i %>">
+        <figure class="reveal-img" data-reveal><img src="<%= href('/img/' + s.image) %>" alt="<%= s.title %>" loading="lazy" width="900" height="640"></figure>
+        <div data-reveal><h3><%= s.title %></h3><p><%= s.text %></p></div>
+      </article>
       <% }) %>
-    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <figure class="quote-bg" data-parallax="0.12"><img src="<%= href('/img/cotton-field.jpg') %>" alt="" loading="lazy" width="2200" height="1460"></figure>
+  <div class="wrap quote-in" data-reveal>
+    <blockquote><%= t('home.storyQuote') %></blockquote>
+    <p class="quote-cap"><%= t('home.storyCaption') %></p>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head sec-head-row">
-      <h2><%= t('home.featuredTitle') %></h2>
-      <a class="link-more" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.allProducts') %> →</a>
+    <div class="sec-head sec-head-row" data-reveal>
+      <div>
+        <p class="label"><%= t('nav.catalog') %></p>
+        <h2><%= t('home.featuredTitle') %></h2>
+      </div>
+      <div class="rail-ctrl">
+        <button class="rail-btn" type="button" data-rail-prev aria-label="<%= t('home.prev') %>"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="rail-btn" type="button" data-rail-next aria-label="<%= t('home.next') %>"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="link-arrow" href="<%= href('/' + lang + '/catalog') %>"><%= t('home.allProducts') %></a>
+      </div>
     </div>
-    <div class="grid">
-      <% for (const p of featured) { %><%- include('partials/product-card', { p }) %><% } %>
-    </div>
+  </div>
+  <div class="rail" data-rail tabindex="0" aria-label="<%= t('home.featuredTitle') %>">
+    <% for (const p of featured) { %><%- include('partials/product-card', { p }) %><% } %>
   </div>
 </section>
 
-<section class="band" id="horeca">
-  <div class="wrap band-in">
-    <div>
+<section class="horeca" id="horeca">
+  <div class="wrap horeca-in">
+    <div class="horeca-copy" data-reveal>
+      <p class="label label-light">HoReCa</p>
       <h2><%= t('home.horecaTitle') %></h2>
       <p><%= t('home.horecaText') %></p>
-      <ul class="checks"><% for (const x of t('home.horecaPoints')) { %><li><%= x %></li><% } %></ul>
-      <a class="btn btn-accent" href="<%= href('/' + lang + '#request') %>"><%= t('home.horecaCta') %></a>
+      <ul class="horeca-list"><% for (const x of t('home.horecaPoints')) { %><li><%= x %></li><% } %></ul>
+      <a class="btn btn-light" href="<%= href('/' + lang + '#request') %>"><span><%= t('home.horecaCta') %></span></a>
     </div>
-    <div class="band-imgs">
-      <img src="<%= href('/img/bedding-4.jpg') %>" alt="" loading="lazy" width="600" height="700">
-      <img src="<%= href('/img/towels-robe.jpg') %>" alt="" loading="lazy" width="600" height="700">
+    <div class="horeca-media">
+      <figure class="reveal-img" data-reveal><img src="<%= href('/img/bedding-4.jpg') %>" alt="" loading="lazy" width="800" height="1000"></figure>
+      <figure class="reveal-img" data-reveal style="--d:120ms" data-parallax="-0.06"><img src="<%= href('/img/towels-robe.jpg') %>" alt="" loading="lazy" width="600" height="760"></figure>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2><%= t('home.termsTitle') %></h2></div>
+    <div class="sec-head" data-reveal>
+      <p class="label"><%= t('nav.request') %></p>
+      <h2><%= t('home.termsTitle') %></h2>
+    </div>
     <div class="terms">
-      <% for (const x of t('home.terms')) { %><div class="term"><h3><%= x.title %></h3><p><%= x.text %></p></div><% } %>
+      <% t('home.terms').forEach((x, i) => { %>
+      <div class="term" data-reveal style="--d:<%= i * 90 %>ms">
+        <span class="term-fig"><%= t('home.termFigures')[i] %></span>
+        <h3><%= x.title %></h3>
+        <p><%= x.text %></p>
+      </div>
+      <% }) %>
     </div>
     <p class="note"><%= t('home.sampleNote') %></p>
   </div>
 </section>
 
-<section class="sec sec-tint" id="faq">
+<section class="sec sec-paper" id="faq">
   <div class="wrap faq-wrap">
-    <h2><%= t('faq.title') %></h2>
-    <div class="faq">
+    <div data-reveal>
+      <p class="label">FAQ</p>
+      <h2><%= t('faq.title') %></h2>
+      <figure class="faq-img reveal-img" data-reveal><img src="<%= href('/img/samples.jpg') %>" alt="" loading="lazy" width="700" height="500"><figcaption><%= t('home.samplesCaption') %></figcaption></figure>
+    </div>
+    <div class="faq" data-reveal>
       <% t('faq.items').forEach((x, i) => { %>
-      <details<% if (i === 0) { %> open<% } %>><summary><%= x.q %></summary><p><%= x.a %></p></details>
+      <details<% if (i === 0) { %> open<% } %>><summary><%= x.q %></summary><div class="faq-a"><p><%= x.a %></p></div></details>
       <% }) %>
     </div>
   </div>
 </section>
 
-<section class="sec request" id="request">
+<section class="request" id="request">
+  <figure class="request-bg"><img src="<%= href('/img/bedding-mood.jpg') %>" alt="" loading="lazy" width="2200" height="1460"></figure>
   <div class="wrap request-in">
-    <div class="request-copy">
+    <div class="request-copy" data-reveal>
       <h2><%= t('form.title') %></h2>
       <p><%= t('form.text') %></p>
       <ul class="contact-list">
@@ -112,7 +163,9 @@
         <li><span><%= t('contacts.hours') %></span><b><%= t('company.hours') %></b></li>
       </ul>
     </div>
-    <%- include('partials/lead-form', { formId: 'home' }) %>
+    <div class="request-card" data-reveal style="--d:120ms">
+      <%- include('partials/lead-form', { formId: 'home' }) %>
+    </div>
   </div>
 </section>
 

@@ -36,6 +36,10 @@ export const IMAGES = {
   'sewing-2.jpg': 41078437,
   'cotton-field.jpg': 13924870,
   'cotton-boll.jpg': 2889370,
+  'hero-cotton.jpg': 6850896,   // руки с хлопком на индиго-ткани
+  'linen-roll.jpg': 6850480,
+  'samples.jpg': 6766232,       // образцы тканей в руках покупателя
+  'bedding-mood.jpg': 57686,
 };
 
 const url = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -46,7 +50,7 @@ for (const [file, id] of Object.entries(IMAGES)) {
   const out = path.join(dir, file);
   if (!force && await fs.stat(out).then((s) => s.size > 10_000, () => false)) { ok += 1; continue; }
   try {
-    const res = await fetch(url(id, file === 'hero.jpg' ? 2000 : 1400), { signal: AbortSignal.timeout(30_000) });
+    const res = await fetch(url(id, /^(hero|bedding-mood|linen-roll|cotton-field)/.test(file) ? 2200 : 1400), { signal: AbortSignal.timeout(30_000) });
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !type.startsWith('image/')) throw new Error(`HTTP ${res.status} ${type}`);
     await fs.writeFile(out, Buffer.from(await res.arrayBuffer()));

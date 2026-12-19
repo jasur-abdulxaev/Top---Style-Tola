@@ -9,13 +9,13 @@
   <input type="hidden" name="id" value="<%= v.id || '' %>">
   <fieldset>
     <legend>Название и описание</legend>
-    <% for (const [l, label] of [['ru', 'Русский *'], ['uz', 'O\'zbekcha'], ['en', 'English']]) { %>
+    <% for (const [l, label] of [['uz', 'O\'zbekcha *'], ['ru', 'Русский *']]) { %>
     <div class="a-lang">
-      <label>Название — <%= label %><input id="name_<%= l %>" name="name_<%= l %>" value="<%= v.name[l] || '' %>" maxlength="160"<% if (l === 'ru') { %> required<% } %>></label>
+      <label>Название — <%= label %><input id="name_<%= l %>" name="name_<%= l %>" value="<%= v.name[l] || '' %>" maxlength="160" required></label>
       <label>Описание — <%= label %><textarea id="desc_<%= l %>" name="desc_<%= l %>" rows="3" maxlength="1500"><%= v.desc[l] || '' %></textarea></label>
     </div>
     <% } %>
-    <label>Адрес страницы (латиницей; пусто — из английского названия)<input id="slug" name="slug" value="<%= v.slug || '' %>" pattern="[a-z0-9-]*" maxlength="80"></label>
+    <label>Адрес страницы (латиницей; пусто — из узбекского названия)<input id="slug" name="slug" value="<%= v.slug || '' %>" pattern="[a-z0-9-]*" maxlength="80"></label>
   </fieldset>
   <fieldset class="a-grid">
     <legend>Характеристики (для фильтров каталога)</legend>

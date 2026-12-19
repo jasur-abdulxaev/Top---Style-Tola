@@ -26,8 +26,8 @@ export const config = {
   gaId: env.GA_ID || '',
   ymId: env.YM_ID || '',
   dataDir: env.DATA_DIR || path.join(root, 'data'),
-  languages: ['ru', 'uz', 'en'],
-  defaultLang: 'ru',
+  languages: ['uz', 'ru'],
+  defaultLang: 'uz',
   timezone: 'Asia/Tashkent',
 };
 

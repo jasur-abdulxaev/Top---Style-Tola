@@ -22,8 +22,8 @@ after(() => server.close());
 
 const get = (p, opts) => fetch(base + p, { redirect: 'manual', ...opts });
 
-test('главная на трёх языках с hreflang и Schema.org', async () => {
-  for (const l of ['ru', 'uz', 'en']) {
+test('главная на двух языках (uz, ru) с hreflang и Schema.org', async () => {
+  for (const l of ['uz', 'ru']) {
     const res = await get(`/${l}`);
     assert.equal(res.status, 200);
     const html = await res.text();
@@ -33,10 +33,19 @@ test('главная на трёх языках с hreflang и Schema.org', asyn
   }
 });
 
-test('корень редиректит на язык', async () => {
-  const res = await get('/', { headers: { 'accept-language': 'en' } });
-  assert.equal(res.status, 302);
-  assert.equal(res.headers.get('location'), '/en');
+test('корень редиректит на язык браузера, иначе на узбекский', async () => {
+  const ru = await get('/', { headers: { 'accept-language': 'ru-RU,ru;q=0.9' } });
+  assert.equal(ru.status, 302);
+  assert.equal(ru.headers.get('location'), '/ru');
+  const other = await get('/', { headers: { 'accept-language': 'en-US' } });
+  assert.equal(other.headers.get('location'), '/uz');
+});
+
+test('английской версии нет', async () => {
+  assert.equal((await get('/en')).status, 404);
+  const html = await (await get('/uz')).text();
+  assert.doesNotMatch(html, /hreflang="en"/);
+  assert.match(html, /hreflang="x-default" href="[^"]*\/uz"/);
 });
 
 test('каталог и карточка товара', async () => {

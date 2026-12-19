@@ -23,11 +23,11 @@ export function translator(lang) {
     if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
     return s;
   };
-  /** Берёт значение из объекта вида { ru, uz, en } */
+  /** Берёт значение из объекта вида { uz, ru } */
   t.pick = (obj) => (obj && typeof obj === 'object' ? obj[lang] || obj[config.defaultLang] || '' : obj || '');
   t.meta = (group, key) => t.pick(catalogMeta[group]?.[key]?.name) || key;
   return t;
 }
 
 export const formatPrice = (n, lang) =>
-  new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ru-RU').format(n).replace(/,/g, ' ');
+  new Intl.NumberFormat('ru-RU').format(n).replace(/\u00a0|\u202f/g, ' ');

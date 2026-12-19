@@ -18,7 +18,7 @@ export function validateLead(body = {}) {
     product: clean(body.product, 160),
     quantity: clean(body.quantity, 80),
     message: clean(body.message, 1000),
-    lang: ['ru', 'uz', 'en'].includes(body.lang) ? body.lang : 'ru',
+    lang: ['uz', 'ru'].includes(body.lang) ? body.lang : 'uz',
     page: clean(body.page, 200),
   };
   const digits = data.phone.replace(/\D/g, '');

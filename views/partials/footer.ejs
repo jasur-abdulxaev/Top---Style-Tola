@@ -1,24 +1,27 @@
 </main>
 <footer class="foot" id="contacts">
-  <div class="wrap foot-grid">
-    <div>
-      <a class="logo logo-light" href="<%= href('/' + lang) %>"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 14h24M8 20h24M8 26h24" stroke="#26338f" stroke-width="3" stroke-linecap="round"/><path d="M14 8v24M26 8v24" stroke="#d23c4f" stroke-width="3" stroke-linecap="round"/></svg><span>TOLA<b>textile</b></span></a>
-      <p class="foot-tag"><%= t('company.tagline') %></p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <p class="foot-tag"><%= t('company.tagline') %></p>
+        <a class="btn btn-light btn-sm" href="<%= href('/' + lang + '#request') %>"><span><%= t('nav.request') %></span></a>
+      </div>
+      <dl class="foot-contacts">
+        <div><dt><%= t('contacts.phone') %></dt><dd><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></dd></div>
+        <div><dt><%= t('contacts.telegram') %></dt><dd><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></dd></div>
+        <div><dt><%= t('contacts.email') %></dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd></div>
+        <div><dt><%= t('contacts.hours') %></dt><dd><%= t('company.hours') %></dd></div>
+        <div class="wide"><dt><%= t('contacts.address') %></dt><dd><%= t('company.address') %> · <a href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %></a></dd></div>
+      </dl>
+      <nav class="foot-nav" aria-label="<%= t('nav.catalog') %>">
+        <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><a href="<%= href('/' + lang + '/catalog?category=' + k) %>"><%= t.pick(c.name) %></a><% } %>
+      </nav>
     </div>
-    <dl class="foot-contacts">
-      <div><dt><%= t('contacts.phone') %></dt><dd><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></dd></div>
-      <div><dt><%= t('contacts.telegram') %></dt><dd><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></dd></div>
-      <div><dt><%= t('contacts.email') %></dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd></div>
-      <div><dt><%= t('contacts.address') %></dt><dd><%= t('company.address') %><br><a href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %> →</a></dd></div>
-      <div><dt><%= t('contacts.hours') %></dt><dd><%= t('company.hours') %></dd></div>
-    </dl>
-    <nav class="foot-nav">
-      <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><a href="<%= href('/' + lang + '/catalog?category=' + k) %>"><%= t.pick(c.name) %></a><% } %>
-    </nav>
-  </div>
-  <div class="wrap foot-bottom">
-    <span>© <%= new Date().getFullYear() %> <%= t('company.name') %>. <%= t('footer.rights') %></span>
-    <span><%= t('footer.photos') %> · <%= t('footer.demo') %></span>
+    <p class="foot-word" aria-hidden="true">Tola<span>textile</span></p>
+    <div class="foot-bottom">
+      <span>© <%= new Date().getFullYear() %> <%= t('company.name') %>. <%= t('footer.rights') %></span>
+      <span><%= t('footer.photos') %> · <%= t('footer.demo') %></span>
+    </div>
   </div>
 </footer>
 <script>window.I18N = <%- JSON.stringify(t('form')).replace(/</g, '\\u003c') %>;</script>

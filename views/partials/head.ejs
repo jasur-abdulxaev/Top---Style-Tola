@@ -8,7 +8,7 @@
 <% if (locals.noindex) { %><meta name="robots" content="noindex"><% } else { %>
 <link rel="canonical" href="<%= canonical %>">
 <% for (const l of LANGS) { %><link rel="alternate" hreflang="<%= l %>" href="<%= config.siteUrl %>/<%= l %><%= restPath === '/' ? '' : restPath %>">
-<% } %><link rel="alternate" hreflang="x-default" href="<%= config.siteUrl %>/ru<%= restPath === '/' ? '' : restPath %>">
+<% } %><link rel="alternate" hreflang="x-default" href="<%= config.siteUrl %>/<%= config.defaultLang %><%= restPath === '/' ? '' : restPath %>">
 <% } %>
 <meta property="og:type" content="<%= page === 'product' ? 'product' : 'website' %>">
 <meta property="og:site_name" content="<%= t('company.name') %>">
@@ -16,13 +16,15 @@
 <meta property="og:description" content="<%= description %>">
 <meta property="og:url" content="<%= canonical %>">
 <meta property="og:image" content="<%= config.siteUrl %><%= locals.ogImage || '/img/hero.jpg' %>">
-<meta property="og:locale" content="<%= { ru: 'ru_RU', uz: 'uz_UZ', en: 'en_US' }[lang] %>">
+<meta property="og:locale" content="<%= { ru: 'ru_RU', uz: 'uz_UZ' }[lang] %>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#26338f">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f22" media="(prefers-color-scheme: dark)">
+<script>/* тема до отрисовки — без вспышки */(function(d){d.classList.add('js');try{var t=localStorage.getItem('tola-theme');if(t==='light'||t==='dark')d.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)d.dataset.theme='dark';else d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
 <link rel="icon" href="<%= href('/favicon.svg') %>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="<%= href('/css/site.css') %>">
 <% for (const ld of jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
 <% } %>

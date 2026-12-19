@@ -1,17 +1,16 @@
-<article class="card" data-category="<%= p.category %>" data-fabric="<%= p.fabric %>" data-composition="<%= p.composition %>" data-density="<%= p.density ?? '' %>" data-sizes="<%= p.sizes.join('|') %>" data-colors="<%= p.colors.join('|') %>">
+<article class="card" data-reveal data-category="<%= p.category %>" data-fabric="<%= p.fabric %>" data-composition="<%= p.composition %>" data-density="<%= p.density ?? '' %>" data-sizes="<%= p.sizes.join('|') %>" data-colors="<%= p.colors.join('|') %>">
   <a class="card-img" href="<%= href('/' + lang + '/product/' + p.slug) %>" tabindex="-1" aria-hidden="true">
-    <img src="<%= href('/img/' + p.images[0]) %>" alt="" loading="lazy" width="600" height="450">
+    <img src="<%= href('/img/' + p.images[0]) %>" alt="" loading="lazy" width="600" height="750">
+    <% if (p.images[1]) { %><img class="card-alt" src="<%= href('/img/' + p.images[1]) %>" alt="" loading="lazy" width="600" height="750"><% } %>
     <span class="tag"><%= t.meta('categories', p.category) %></span>
   </a>
   <div class="card-body">
     <h3><a href="<%= href('/' + lang + '/product/' + p.slug) %>"><%= t.pick(p.name) %></a></h3>
     <p class="specs"><%= t.meta('fabrics', p.fabric) %> · <%= t.meta('compositions', p.composition) %><% if (p.density) { %> · <%= p.density %> <%= t('product.gsm') %><% } %></p>
-    <div class="swatches" aria-label="<%= t('product.colors') %>">
-      <% for (const c of p.colors) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %>
-    </div>
     <div class="card-foot">
       <strong><%= t('catalog.priceFrom', { price: fmt(p.priceFrom), unit: t.meta('units', p.unit) }) %></strong>
-      <small><%= t('catalog.minOrder', { n: fmt(p.minOrder), unit: t.meta('units', p.unit) }) %></small>
+      <span class="swatches" aria-label="<%= t('product.colors') %>"><% for (const c of p.colors.slice(0, 5)) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %></span>
     </div>
+    <small class="moq"><%= t('catalog.minOrder', { n: fmt(p.minOrder), unit: t.meta('units', p.unit) }) %></small>
   </div>
 </article>

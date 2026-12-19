@@ -2,7 +2,7 @@
   "name": "tola-textile-site",
   "version": "0.1.0",
   "private": true,
-  "description": "Сайт текстильной компании: каталог с фильтрами, RU/UZ/EN, SEO + GEO, заявки в Telegram, админ-панель (демо-версия)",
+  "description": "Сайт текстильной компании: каталог с фильтрами, UZ/RU, kun/tun rejimi, SEO + GEO, заявки в Telegram, админ-панель (демо-версия)",
   "type": "module",
   "engines": { "node": ">=20.12" },
   "scripts": {

@@ -5,13 +5,11 @@
     "category": "bedding",
     "name": {
       "ru": "Комплект постельного белья «Сатин Премиум»",
-      "uz": "«Satin Premium» choyshab to'plami",
-      "en": "“Sateen Premium” bed linen set"
+      "uz": "«Satin Premium» choyshab to'plami"
     },
     "desc": {
       "ru": "Гладкий сатин из длинноволокнистого узбекского хлопка с мягким блеском. Не скатывается и выдерживает 300+ стирок. Упаковка в фирменную коробку или под ваш бренд.",
-      "uz": "Uzun tolali o'zbek paxtasidan yumshoq yaltiroq satin. Tugunchalanmaydi va 300 dan ortiq yuvishga chidaydi. Brend qutisi yoki sizning brendingiz ostida qadoqlash.",
-      "en": "Smooth sateen woven from long-staple Uzbek cotton with a soft sheen. Pill-free and rated for 300+ washes. Packed in a branded box or under your private label."
+      "uz": "Uzun tolali o'zbek paxtasidan yumshoq, yaltiroq satin. Tugunchalanmaydi va 300 dan ortiq yuvishga chidaydi. Firma qutisida yoki sizning brendingiz ostida qadoqlanadi."
     },
     "fabric": "satin",
     "composition": "cotton100",
@@ -47,13 +45,11 @@
     "category": "bedding",
     "name": {
       "ru": "Комплект «Бязь Классика»",
-      "uz": "«Byaz Klassika» to'plami",
-      "en": "“Calico Classic” bed linen set"
+      "uz": "«Byaz Klassika» to'plami"
     },
     "desc": {
       "ru": "Плотная бязь ГОСТ — практичный выбор для дома, хостелов и санаториев. Яркий принт не выцветает благодаря реактивному крашению.",
-      "uz": "Zich GOST byazi — uy, xostel va sanatoriylar uchun amaliy tanlov. Reaktiv bo'yash tufayli naqsh rangini yo'qotmaydi.",
-      "en": "Dense GOST calico — a practical pick for homes, hostels and resorts. Reactive dyeing keeps the print from fading."
+      "uz": "GOST bo'yicha zich byaz — uy, xostel va sanatoriylar uchun amaliy tanlov. Reaktiv bo'yash tufayli naqsh rangini yo'qotmaydi."
     },
     "fabric": "calico",
     "composition": "cotton100",
@@ -86,13 +82,11 @@
     "category": "bedding",
     "name": {
       "ru": "Комплект «Поплин Принт»",
-      "uz": "«Poplin Print» to'plami",
-      "en": "“Poplin Print” bed linen set"
+      "uz": "«Poplin Print» to'plami"
     },
     "desc": {
       "ru": "Лёгкий дышащий поплин с мелким рубчиком. Коллекция принтов обновляется каждый сезон, возможен принт по вашему эскизу от 500 комплектов.",
-      "uz": "Mayda chiziqli yengil, havo o'tkazuvchi poplin. Naqshlar har mavsum yangilanadi, 500 to'plamdan sizning eskizingiz bo'yicha naqsh.",
-      "en": "Light, breathable poplin with a fine rib. Print collection refreshed every season; custom prints from 500 sets."
+      "uz": "Mayda rubchikli, yengil va havo o'tkazuvchi poplin. Naqshlar har mavsumda yangilanadi; 500 to'plamdan boshlab — sizning eskizingiz bo'yicha naqsh."
     },
     "fabric": "poplin",
     "composition": "cotton100",
@@ -126,13 +120,11 @@
     "category": "towels",
     "name": {
       "ru": "Махровое полотенце 500 г/м²",
-      "uz": "Maxra sochiq 500 g/m²",
-      "en": "Terry towel 500 gsm"
+      "uz": "Maxra sochiq 500 g/m²"
     },
     "desc": {
       "ru": "Пышная махра из кольцевой пряжи: быстро впитывает и долго служит. Бордюр с жаккардом или вышивка логотипа.",
-      "uz": "Halqali ipdan yumshoq maxra: tez shimadi va uzoq xizmat qiladi. Jakkard bordyur yoki logotip kashtasi.",
-      "en": "Plush ring-spun terry that absorbs fast and lasts. Jacquard border or embroidered logo available."
+      "uz": "Halqali ipdan yumshoq maxra: namni tez shimadi va uzoq xizmat qiladi. Jakkard bordyur yoki logotip kashtasi."
     },
     "fabric": "terry",
     "composition": "cotton100",
@@ -168,13 +160,11 @@
     "category": "horeca",
     "name": {
       "ru": "Гостиничное полотенце 600 г/м²",
-      "uz": "Mehmonxona sochig'i 600 g/m²",
-      "en": "Hotel towel 600 gsm"
+      "uz": "Mehmonxona sochig'i 600 g/m²"
     },
     "desc": {
       "ru": "Белоснежное полотенце для отелей 4–5*: выдерживает промышленную стирку при 90 °C и хлорное отбеливание.",
-      "uz": "4–5* mehmonxonalar uchun oppoq sochiq: 90 °C da sanoat yuvishga va xlorli oqartirishga chidaydi.",
-      "en": "Snow-white towel for 4–5★ hotels, built for 90 °C industrial laundering and chlorine bleaching."
+      "uz": "4–5* mehmonxonalar uchun oppoq sochiq: 90 °C da sanoat yuvishga va xlorli oqartirishga chidaydi."
     },
     "fabric": "terry",
     "composition": "cotton100",
@@ -206,13 +196,11 @@
     "category": "bathrobes",
     "name": {
       "ru": "Махровый халат с шалевым воротником",
-      "uz": "Shol yoqali maxra xalat",
-      "en": "Shawl-collar terry bathrobe"
+      "uz": "Shol yoqali maxra xalat"
     },
     "desc": {
       "ru": "Классический халат для дома, спа и отелей. Карманы, пояс, петля для подвеса; вышивка логотипа на груди.",
-      "uz": "Uy, spa va mehmonxonalar uchun klassik xalat. Cho'ntaklar, kamar, ilgich; ko'krakda logotip kashtasi.",
-      "en": "Classic robe for home, spa and hotels. Pockets, belt, hanging loop; logo embroidery on the chest."
+      "uz": "Uy, spa va mehmonxonalar uchun klassik xalat. Cho'ntaklar, kamar, ilgich; ko'krakda logotip kashtasi."
     },
     "fabric": "terry",
     "composition": "cotton100",
@@ -247,13 +235,11 @@
     "category": "horeca",
     "name": {
       "ru": "Гостиничный комплект «Перкаль 200 TC»",
-      "uz": "«Perkal 200 TC» mehmonxona to'plami",
-      "en": "“Percale 200 TC” hotel bed set"
+      "uz": "«Perkal 200 TC» mehmonxona to'plami"
     },
     "desc": {
       "ru": "Матовый перкаль с плотностью нитей 200 TC — стандарт сетевых отелей. Отшив по размерам ваших матрасов, маркировка для прачечной.",
-      "uz": "200 TC zichlikdagi mat perkal — tarmoq mehmonxonalari standarti. Matraslaringiz o'lchamida tikish, kir yuvish uchun markirovka.",
-      "en": "Matte 200 TC percale — the chain-hotel standard. Cut to your mattress sizes with laundry labelling."
+      "uz": "200 TC zichlikdagi mat perkal — tarmoq mehmonxonalari standarti. Matraslaringiz o'lchamida tikish, kir yuvish uchun markirovka."
     },
     "fabric": "percale",
     "composition": "cotton100",
@@ -285,13 +271,11 @@
     "category": "fabrics",
     "name": {
       "ru": "Ткань бязь отбеленная, ширина 220 см",
-      "uz": "Oqartirilgan byaz mato, eni 220 sm",
-      "en": "Bleached calico fabric, 220 cm wide"
+      "uz": "Oqartirilgan byaz mato, eni 220 sm"
     },
     "desc": {
       "ru": "Суровая и отбеленная бязь в рулонах для пошива постельного белья и спецодежды. Отгрузка от 1000 погонных метров.",
-      "uz": "Choyshab va maxsus kiyim tikish uchun rulondagi xom va oqartirilgan byaz. 1000 metrdan yuklab beriladi.",
-      "en": "Greige and bleached calico in rolls for bed linen and workwear. Shipped from 1,000 running metres."
+      "uz": "Choyshab va maxsus kiyim tikish uchun rulondagi xom va oqartirilgan byaz. 1000 metrdan yuklab beriladi."
     },
     "fabric": "calico",
     "composition": "cotton100",
@@ -323,13 +307,11 @@
     "category": "fabrics",
     "name": {
       "ru": "Сатин гладкокрашеный, ширина 240 см",
-      "uz": "Silliq bo'yalgan satin, eni 240 sm",
-      "en": "Piece-dyed sateen, 240 cm wide"
+      "uz": "Silliq bo'yalgan satin, eni 240 sm"
     },
     "desc": {
       "ru": "Сатин в 40+ цветах по карте Pantone. Стойкость окраски 4–5 баллов, усадка не более 3%.",
-      "uz": "Pantone kartasi bo'yicha 40 dan ortiq rangdagi satin. Rang chidamliligi 4–5 ball, kirishishi 3% dan oshmaydi.",
-      "en": "Sateen in 40+ Pantone-matched shades. Colour fastness grade 4–5, shrinkage under 3%."
+      "uz": "Pantone kartasi bo'yicha 40 dan ortiq rangdagi satin. Rang chidamliligi 4–5 ball, kirishishi 3% dan oshmaydi."
     },
     "fabric": "satin",
     "composition": "cotton100",
@@ -365,13 +347,11 @@
     "category": "knit",
     "name": {
       "ru": "Кулирка (Single Jersey) пенье",
-      "uz": "Kulirka (Single Jersey) penye",
-      "en": "Combed single jersey"
+      "uz": "Kulirka (Single Jersey) penye"
     },
     "desc": {
       "ru": "Трикотажное полотно из гребенной пряжи для футболок и детской одежды. Чулок или открытое полотно, окраска по вашему цвету.",
-      "uz": "Futbolka va bolalar kiyimi uchun taralgan ipdan trikotaj mato. Paypoq yoki ochiq mato, siz tanlagan rangda bo'yash.",
-      "en": "Knitted fabric from combed yarn for T-shirts and kidswear. Tubular or open width, dyed to your colour."
+      "uz": "Futbolka va bolalar kiyimi uchun taralgan (penye) ipdan trikotaj polotno. Trubka yoki ochiq polotno ko'rinishida, siz tanlagan rangga bo'yaymiz."
     },
     "fabric": "jersey",
     "composition": "cotton100",
@@ -405,13 +385,11 @@
     "category": "knit",
     "name": {
       "ru": "Футер 3-нитка с начёсом",
-      "uz": "Tukli futer (3 ipli)",
-      "en": "Brushed 3-thread fleece"
+      "uz": "Tukli futer (3 ipli)"
     },
     "desc": {
       "ru": "Тёплое полотно для худи и спортивных костюмов. Плотный лицевой слой, мягкий начёс с изнанки.",
-      "uz": "Xudi va sport kostyumlari uchun issiq mato. Zich old qatlam, ichki tomonda yumshoq tuk.",
-      "en": "Warm fabric for hoodies and tracksuits: dense face, soft brushed back."
+      "uz": "Xudi va sport kostyumlari uchun issiq mato. Zich old qatlam, ichki tomonda yumshoq tuk."
     },
     "fabric": "fleece",
     "composition": "cotton80poly20",
@@ -443,13 +421,11 @@
     "category": "pillows",
     "name": {
       "ru": "Подушка с чехлом из хлопкового тика",
-      "uz": "Paxta tik g'ilofli yostiq",
-      "en": "Pillow with cotton ticking cover"
+      "uz": "Paxta tik g'ilofli yostiq"
     },
     "desc": {
       "ru": "Гипоаллергенный наполнитель — полое силиконизированное волокно. Чехол на молнии, можно стирать при 40 °C.",
-      "uz": "Gipoallergen to'ldiruvchi — kovak silikonlangan tola. Zamonli g'ilof, 40 °C da yuvish mumkin.",
-      "en": "Hypoallergenic hollow siliconised fibre filling. Zipped cover, washable at 40 °C."
+      "uz": "Gipoallergen to'ldiruvchi — kovak silikonlangan tola. Molniyali g'ilof, 40 °C da yuvish mumkin."
     },
     "fabric": "ticking",
     "composition": "cotton100",
@@ -479,13 +455,11 @@
     "category": "yarn",
     "name": {
       "ru": "Пряжа хлопковая кардная Ne 30/1",
-      "uz": "Karda paxta ipi Ne 30/1",
-      "en": "Carded cotton yarn Ne 30/1"
+      "uz": "Kardli paxta ipi Ne 30/1"
     },
     "desc": {
       "ru": "Пряжа из узбекского хлопка для трикотажного и ткацкого производства. Бобины по 1,89 кг, сертификат происхождения.",
-      "uz": "Trikotaj va to'quvchilik uchun o'zbek paxtasidan ip. 1,89 kg li bobinalar, kelib chiqish sertifikati.",
-      "en": "Uzbek-cotton yarn for knitting and weaving mills. 1.89 kg cones, certificate of origin included."
+      "uz": "Trikotaj va to'quvchilik uchun o'zbek paxtasidan ip. 1,89 kg li bobinalar, kelib chiqish sertifikati."
     },
     "fabric": "yarn",
     "composition": "cotton100",

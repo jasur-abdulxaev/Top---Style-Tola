@@ -1,36 +1,127 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
   const isStatic = document.body.dataset.static === '1';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Шапка: тень при прокрутке, мобильное меню
-  const top = $('.top');
-  const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // ---------- Тема: светлая / тёмная (выбор запоминается) ----------
+  const toggle = $('#themeToggle');
+  const syncToggle = () => {
+    if (!toggle) return;
+    const dark = root.dataset.theme === 'dark';
+    const label = dark ? toggle.dataset.toLight : toggle.dataset.toDark;
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.setAttribute('aria-pressed', String(dark));
+  };
+  toggle?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('tola-theme', root.dataset.theme); } catch { /* приватный режим */ }
+    syncToggle();
+  });
+  // Если пользователь сам не выбирал — следуем за системой
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('tola-theme'); } catch { /* ignore */ }
+    if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; syncToggle(); }
+  });
+  syncToggle();
+
+  // ---------- Шапка: тень, скрытие при прокрутке вниз, мобильное меню ----------
+  const top = $('#top');
   const burger = $('#burger');
   const nav = $('#nav');
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    top?.classList.toggle('scrolled', y > 8);
+    const menuOpen = burger?.getAttribute('aria-expanded') === 'true';
+    top?.classList.toggle('hide', !menuOpen && y > 400 && y > lastY + 4);
+    if (y < lastY - 4 || y < 400) top?.classList.remove('hide');
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   if (burger && nav) {
-    burger.addEventListener('click', () => {
-      const open = burger.getAttribute('aria-expanded') !== 'true';
+    const setMenu = (open) => {
       burger.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('open', open);
-    });
-    nav.addEventListener('click', (e) => {
-      if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
+    };
+    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  // ---------- Появление блоков при прокрутке ----------
+  const revealables = $$('[data-reveal], .reveal-img:not(.is-in)');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealables.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealables.forEach((el) => io.observe(el));
+  }
+
+  // ---------- Параллакс (только transform, через rAF) ----------
+  const para = $$('[data-parallax]');
+  if (para.length && !reduceMotion) {
+    let ticking = false;
+    const update = () => {
+      const vh = innerHeight;
+      for (const el of para) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        const k = Number(el.dataset.parallax) || 0.1;
+        const offset = (r.top + r.height / 2 - vh / 2) * k;
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      }
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  // ---------- Производство: подсветка активного шага в липкой колонке ----------
+  const steps = $$('[data-step]');
+  const links = $$('[data-step-link]');
+  if (steps.length && links.length && 'IntersectionObserver' in window) {
+    const so = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const i = e.target.dataset.step;
+        links.forEach((l) => l.classList.toggle('active', l.dataset.stepLink === i));
+      }
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => so.observe(s));
+  }
+
+  // ---------- Лента товаров: кнопки и стрелки клавиатуры ----------
+  for (const rail of $$('[data-rail]')) {
+    const section = rail.closest('section');
+    const step = () => (rail.querySelector('.card')?.getBoundingClientRect().width || 300) + 22;
+    $('[data-rail-prev]', section)?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    $('[data-rail-next]', section)?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: -step(), behavior: 'smooth' }); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({ left: step(), behavior: 'smooth' }); }
     });
   }
 
-  // Каталог: мгновенная фильтрация по ткани, составу, плотности, размеру, цвету
+  // ---------- Каталог: мгновенная фильтрация ----------
   const form = $('#filters');
   if (form) {
     const cards = $$('#grid .card');
     const found = $('#found');
     const empty = $('#empty');
-    const toggle = $('#filtersToggle');
-    toggle?.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
+    const ft = $('#filtersToggle');
+    ft?.addEventListener('click', () => {
+      const open = ft.getAttribute('aria-expanded') !== 'true';
+      ft.setAttribute('aria-expanded', String(open));
       form.classList.toggle('open', open);
     });
 
@@ -41,9 +132,8 @@
     const apply = () => {
       const fd = new FormData(form);
       const cat = fd.get('category') || '';
-      const multi = (k) => fd.getAll(k);
-      const fabrics = multi('fabric'); const comps = multi('composition');
-      const sizes = multi('size'); const colors = multi('color');
+      const fabrics = fd.getAll('fabric'); const comps = fd.getAll('composition');
+      const sizes = fd.getAll('size'); const colors = fd.getAll('color');
       const dmin = Number(fd.get('dmin')) || 0; const dmax = Number(fd.get('dmax')) || Infinity;
       let n = 0;
       for (const c of cards) {
@@ -56,7 +146,7 @@
           && (!sizes.length || d.sizes.split('|').some((s) => sizes.includes(s)))
           && (!colors.length || d.colors.split('|').some((s) => colors.includes(s)));
         c.classList.toggle('hide', !ok);
-        if (ok) n += 1;
+        if (ok) { n += 1; c.classList.add('is-in'); }
       }
       found.textContent = found.dataset.tpl.replace('{n}', n);
       empty.hidden = n > 0;
@@ -73,7 +163,7 @@
     apply();
   }
 
-  // Галерея товара: нативный скролл со snap, кнопки, миниатюры, стрелки клавиатуры
+  // ---------- Галерея товара ----------
   for (const g of $$('[data-gallery]')) {
     const track = $('.gallery-track', g);
     const slides = $$('img', track);
@@ -81,7 +171,7 @@
     const current = () => Math.round(track.scrollLeft / track.clientWidth);
     const go = (i) => {
       const idx = (i + slides.length) % slides.length;
-      track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+      track.scrollTo({ left: idx * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
     const mark = () => thumbs.forEach((b, i) => b.setAttribute('aria-current', String(i === current())));
     $('.g-prev', g)?.addEventListener('click', () => go(current() - 1));
@@ -95,11 +185,12 @@
     mark();
   }
 
-  // Формы заявок → /api/leads → Telegram менеджеру
+  // ---------- Формы заявок → /api/leads → Telegram менеджеру ----------
   const T = window.I18N || {};
   for (const f of $$('[data-lead-form]')) {
     const status = $('.form-status', f);
     const btn = $('button[type=submit]', f);
+    const btnLabel = $('span', btn) || btn;
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = f.elements.name; const phone = f.elements.phone;
@@ -119,7 +210,7 @@
       }
       const data = Object.fromEntries(new FormData(f));
       data.page = location.pathname;
-      btn.disabled = true; btn.textContent = T.sending;
+      btn.disabled = true; btnLabel.textContent = T.sending;
       try {
         const res = await fetch('/api/leads', {
           method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data),
@@ -132,7 +223,7 @@
       } catch {
         status.textContent = T.error; status.classList.add('err');
       } finally {
-        btn.disabled = false; btn.textContent = T.submit;
+        btn.disabled = false; btnLabel.textContent = T.submit;
       }
     });
   }

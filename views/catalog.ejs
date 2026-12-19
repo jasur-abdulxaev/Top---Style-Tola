@@ -3,13 +3,13 @@
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="breadcrumbs"><a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span><span><%= t('catalog.title') %></span></nav>
-    <h1><%= t('catalog.title') %></h1>
+    <h1 class="page-title"><%= t('catalog.title') %></h1>
     <p><%= t('catalog.intro') %></p>
   </div>
 </section>
 <section class="sec sec-top0">
   <div class="wrap catalog">
-    <button class="btn btn-ghost filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters"><%= t('catalog.showFilters') %></button>
+    <button class="btn btn-line filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters"><%= t('catalog.showFilters') %></button>
     <form class="filters" id="filters" data-selected-category="<%= selectedCategory %>" aria-label="<%= t('catalog.filters') %>">
       <fieldset>
         <legend><%= t('catalog.category') %></legend>
@@ -40,7 +40,7 @@
         <legend><%= t('catalog.color') %></legend>
         <div class="colors"><% for (const k of facets.color) { %><label class="color" title="<%= t.meta('colors', k) %>"><input type="checkbox" name="color" value="<%= k %>" aria-label="<%= t.meta('colors', k) %>"><i style="background:<%= catalogMeta.colors[k].hex %>"></i></label><% } %></div>
       </fieldset>
-      <button class="btn btn-ghost btn-sm" type="reset"><%= t('catalog.reset') %></button>
+      <button class="btn btn-line btn-sm" type="reset"><%= t('catalog.reset') %></button>
     </form>
     <div>
       <p class="found" id="found" data-tpl="<%= t('catalog.found') %>" aria-live="polite"><%= t('catalog.found', { n: products.length }) %></p>

@@ -20,14 +20,14 @@
         <% } %>
       </div>
       <div class="pd-info">
-        <span class="tag tag-static"><%= t.meta('categories', p.category) %></span>
+        <p class="label"><%= t.meta('categories', p.category) %></p>
         <h1><%= t.pick(p.name) %></h1>
         <p class="lead-dark"><%= t.pick(p.desc) %></p>
         <div class="price-box">
           <span><%= t('product.price') %></span>
           <strong><%= t('catalog.priceFrom', { price: fmt(p.priceFrom), unit }) %></strong>
           <small><%= t('product.priceNote') %></small>
-          <a class="btn btn-accent" href="#wholesale"><%= t('product.request') %></a>
+          <a class="btn" href="#wholesale"><span><%= t('product.request') %></span></a>
         </div>
         <h2 class="h3"><%= t('product.specs') %></h2>
         <dl class="spec-list">
@@ -43,20 +43,20 @@
     </div>
   </div>
 </section>
-<section class="sec request" id="wholesale">
+<section class="request request-plain" id="wholesale">
   <div class="wrap request-in">
-    <div class="request-copy">
+    <div class="request-copy" data-reveal>
       <h2><%= t('form.wholesaleTitle') %></h2>
       <p><%= t('form.text') %></p>
     </div>
-    <%- include('partials/lead-form', { formId: 'pd', formType: 'wholesale', productName: t.pick(p.name) }) %>
+    <div class="request-card" data-reveal><%- include('partials/lead-form', { formId: 'pd', formType: 'wholesale', productName: t.pick(p.name) }) %></div>
   </div>
 </section>
 <% if (related.length) { %>
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2><%= t('product.related') %></h2></div>
-    <div class="grid"><% for (const r of related) { %><%- include('partials/product-card', { p: r }) %><% } %></div>
+    <div class="grid grid-3"><% for (const r of related) { %><%- include('partials/product-card', { p: r }) %><% } %></div>
   </div>
 </section>
 <% } %>
