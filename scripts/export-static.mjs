@@ -17,6 +17,7 @@ for (const l of config.languages) {
   routes.push([`/${l}`, l === config.defaultLang ? 'index.html' : `${l}.html`], [`/${l}/catalog`, `${l}-catalog.html`]);
   for (const k of Object.keys(catalogMeta.categories)) routes.push([`/${l}/catalog/${k}`, `${l}-catalog-${k}.html`]);
   for (const p of db.products.all().filter((x) => x.active)) routes.push([`/${l}/product/${p.slug}`, `${l}-product-${p.slug}.html`]);
+  routes.push([`/${l}/privacy`, `${l}-privacy.html`]);
 }
 
 await fs.rm(out, { recursive: true, force: true });

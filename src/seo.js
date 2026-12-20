@@ -17,7 +17,7 @@ export function organizationLd(lang) {
     description: t('company.tagline'),
     url: abs(`/${lang}`),
     logo: abs('/favicon.svg'),
-    image: abs('/img/hero.jpg'),
+    image: abs('/img/og-tola.jpg'),
     telephone: site.phone,
     email: site.email,
     foundingDate: String(site.founded),
@@ -87,6 +87,7 @@ function pages() {
   for (const p of db.products.all().filter((x) => x.active)) {
     list.push({ path: `/product/${p.slug}`, priority: '0.8', lastmod: p.updatedAt });
   }
+  list.push({ path: '/privacy', priority: '0.2' });
   return list;
 }
 

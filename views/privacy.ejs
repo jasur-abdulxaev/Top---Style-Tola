@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="sec sec-top">
+  <div class="wrap prose">
+    <nav class="crumbs" aria-label="breadcrumbs">
+      <a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span><span><%= t('privacy.title') %></span>
+    </nav>
+    <h1><%= t('privacy.title') %></h1>
+    <p class="prose-meta"><%= t('privacy.updated') %></p>
+    <p class="lead-dark"><%= t('privacy.intro') %></p>
+    <% for (const s of t('privacy.sections')) { %>
+    <h2><%= s.h %></h2>
+    <p><%= s.p.replace('{email}', site.email).replace('{phone}', site.phone) %></p>
+    <% } %>
+    <p class="prose-note"><%= t('privacy.note') %></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

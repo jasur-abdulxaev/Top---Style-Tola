@@ -234,5 +234,40 @@
   "theme": {
     "toLight": "Kunduzgi rejim",
     "toDark": "Tungi rejim"
+  },
+  "privacy": {
+    "link": "Maxfiylik siyosati",
+    "title": "Maxfiylik siyosati",
+    "metaTitle": "Maxfiylik siyosati — TOLA Textile",
+    "metaDesc": "TOLA Textile saytida ariza qoldirganda qanday shaxsga doir maʼlumotlar yigʻiladi, nima uchun ishlatiladi, qancha saqlanadi va ularni qanday oʻchirish mumkin.",
+    "updated": "Tahrir: 2026-yil 20-dekabr",
+    "intro": "Ushbu siyosat Oʻzbekiston Respublikasining 2019-yil 2-iyuldagi OʻRQ-547-son «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuniga muvofiq tuzilgan va saytdagi ariza formalariga tegishli.",
+    "sections": [
+      {
+        "h": "Qanday maʼlumotlarni yigʻamiz",
+        "p": "Ism, telefon raqami, kompaniya nomi, qiziqqan mahsulot, partiya hajmi va izoh — faqat siz formaga yozgan maʼlumotlar. Shuningdek, ariza yuborilgan sahifa va sana saqlanadi."
+      },
+      {
+        "h": "Nima uchun",
+        "p": "Arizangizni koʻrib chiqish, narx taklifini yuborish va buyurtma boʻyicha siz bilan bogʻlanish uchun. Maʼlumotlar reklama tarqatish uchun ishlatilmaydi va uchinchi shaxslarga sotilmaydi."
+      },
+      {
+        "h": "Kimlar koʻradi",
+        "p": "Arizalarni faqat savdo boʻlimi menejerlari koʻradi. Tezkor javob berish uchun ariza menejerlarning ishchi Telegram-chatiga va ichki hisob jadvaliga yuboriladi."
+      },
+      {
+        "h": "Qancha saqlanadi",
+        "p": "Ariza yopilgandan keyin 3 yil davomida saqlanadi, soʻng oʻchiriladi. Istalgan vaqtda oʻchirishni soʻrashingiz mumkin."
+      },
+      {
+        "h": "Sizning huquqlaringiz",
+        "p": "Maʼlumotlaringiz bilan tanishish, ularni tuzatish yoki oʻchirishni va qayta ishlashga rozilikni qaytarib olishni talab qilishingiz mumkin. Soʻrovni {email} manziliga yoki {phone} raqamiga yuboring — 10 ish kunida javob beramiz."
+      },
+      {
+        "h": "Cookie va saytdagi sozlamalar",
+        "p": "Sayt reklama cookie-fayllarini ishlatmaydi. Brauzeringizda faqat tanlangan mavzu (kunduzgi yoki tungi rejim) saqlanadi. Tashrif statistikasi yoqilgan boʻlsa, u anonim tarzda yigʻiladi."
+      }
+    ],
+    "note": "Namunaviy matn: saytni ishga tushirishdan oldin kompaniya yuristi bilan tekshiring."
   }
 }

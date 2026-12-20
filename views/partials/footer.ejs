@@ -22,7 +22,7 @@
     <p class="foot-word" aria-hidden="true">Tola<span>textile</span></p>
     <div class="foot-bottom">
       <span>© <%= new Date().getFullYear() %> <%= t('company.name') %>. <%= t('footer.rights') %></span>
-      <span><%= t('footer.photos') %> · <%= t('footer.demo') %></span>
+      <span><a href="<%= href('/' + lang + '/privacy') %>"><%= t('privacy.link') %></a> · <%= t('footer.photos') %> · <%= t('footer.demo') %></span>
     </div>
   </div>
 </footer>

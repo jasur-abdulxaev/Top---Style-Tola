@@ -13,6 +13,6 @@
     <label class="wide"><span><%= t('form.message') %></span><textarea id="<%= formId %>-message" name="message" rows="3" maxlength="1000"></textarea></label>
   </div>
   <button class="btn btn-block" type="submit"><span><%= t('form.submit') %></span></button>
-  <p class="consent"><%= t('form.consent') %></p>
+  <p class="consent"><%= t('form.consent') %> <a href="<%= href('/' + lang + '/privacy') %>"><%= t('privacy.link') %></a></p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>

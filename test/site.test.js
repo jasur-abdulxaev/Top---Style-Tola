@@ -172,3 +172,15 @@ test('безопасность: CSP с nonce, CSV без формул, X-Forward
   }
   assert.ok(limited, 'подмена X-Forwarded-For не должна сбрасывать лимит');
 });
+
+test('политика конфиденциальности на двух языках, ссылка у формы, в sitemap', async () => {
+  for (const [l, title] of [['uz', 'Maxfiylik siyosati'], ['ru', 'Политика конфиденциальности']]) {
+    const res = await get(`/${l}/privacy`);
+    assert.equal(res.status, 200);
+    assert.match(await res.text(), new RegExp(`<h1>${title}</h1>`));
+    assert.match(await (await get(`/${l}`)).text(), new RegExp(`href="/${l}/privacy">${title}</a>`));
+  }
+  const sm = await (await get('/sitemap.xml')).text();
+  assert.match(sm, /\/uz\/privacy<\/loc>/);
+  assert.match(await (await get('/uz')).text(), /og-tola\.jpg/);
+});

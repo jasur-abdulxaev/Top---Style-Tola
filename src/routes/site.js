@@ -135,6 +135,14 @@ pages.get('/:lang/product/:slug', (req, res, next) => {
   return res.render('product', v);
 });
 
+pages.get('/:lang/privacy', (req, res) => {
+  const { lang } = req.params;
+  const t = translator(lang);
+  const v = locals(req, res, lang, { title: t('privacy.metaTitle'), description: t('privacy.metaDesc'), page: 'privacy' });
+  v.jsonLd.push(breadcrumbLd([{ name: t('nav.home'), path: `/${lang}` }, { name: t('privacy.title'), path: `/${lang}/privacy` }]));
+  res.render('privacy', v);
+});
+
 export function notFound(req, res) {
   const lang = LANGS.find((l) => req.path.startsWith(`/${l}`)) || config.defaultLang;
   res.locals.href ??= makeHref(false);
