@@ -39,6 +39,10 @@ function locals(req, res, lang, extra) {
     restPath,
     canonical: `${config.siteUrl}/${lang}${restPath === '/' ? '' : restPath}`,
     jsonLd: [organizationLd(lang), websiteLd(lang)],
+    catCounts: Object.fromEntries(Object.keys(catalogMeta.categories).map((k) => [k, activeProducts().filter((p) => p.category === k).length])),
+    // Русское склонение: 1 товар, 2 товара, 5 товаров
+    plural: (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many),
+    // Вариант шапки для сравнения: ?nav=a|b|c (по умолчанию из NAV_VARIANT или «a»)
     ...extra,
   };
 }
