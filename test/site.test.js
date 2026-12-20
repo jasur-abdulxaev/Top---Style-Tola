@@ -53,8 +53,8 @@ test('English: barcha sahifalar toʻliq tarjima qilingan', async () => {
     assert.equal(res.status, u === '/en/nope' ? 404 : 200, u);
     const html = await res.text();
     assert.match(html, /<html lang="en"/, u);
-    // Koʻrinadigan matnda kirill yoki oʻzbekcha soʻz qolmasin (Oʻzstandart — brend nomi, til tugmalari — oʻz tilida)
-    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/Oʻzstandart/g, '');
+    // Koʻrinadigan matnda kirill yoki oʻzbekcha soʻz qolmasin (Oʻzstandart — brend nomi, til menyusi — har til oʻz nomida)
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<ul class="lm-list"[\s\S]*?<\/ul>/, '').replace(/<[^>]+>/g, ' ').replace(/Oʻzstandart/g, '');
     assert.doesNotMatch(text, /[А-Яа-яЁё]/, `${u}: kirill`);
     assert.doesNotMatch(text, /[ʻʼ]|\b(va|uchun|bilan|toʻplam|ulgurji|sochiq)\b/, `${u}: oʻzbekcha`);
   }
