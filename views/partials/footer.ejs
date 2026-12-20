@@ -16,7 +16,7 @@
         <div class="wide"><dt><%= t('contacts.address') %></dt><dd><%= t('company.address') %> · <a href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %></a></dd></div>
       </dl>
       <nav class="foot-nav" aria-label="<%= t('nav.catalog') %>">
-        <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><a href="<%= href('/' + lang + '/catalog?category=' + k) %>"><%= t.pick(c.name) %></a><% } %>
+        <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><a href="<%= href('/' + lang + '/catalog/' + k) %>"><%= t.pick(c.name) %></a><% } %>
       </nav>
     </div>
     <p class="foot-word" aria-hidden="true">Tola<span>textile</span></p>

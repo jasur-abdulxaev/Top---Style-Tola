@@ -125,13 +125,8 @@
       form.classList.toggle('open', open);
     });
 
-    const fromUrl = new URLSearchParams(location.search).get('category') || location.hash.slice(1);
-    const radio = fromUrl && form.querySelector(`input[name=category][value="${CSS.escape(fromUrl)}"]`);
-    if (radio) radio.checked = true;
-
     const apply = () => {
       const fd = new FormData(form);
-      const cat = fd.get('category') || '';
       const fabrics = fd.getAll('fabric'); const comps = fd.getAll('composition');
       const sizes = fd.getAll('size'); const colors = fd.getAll('color');
       const dmin = Number(fd.get('dmin')) || 0; const dmax = Number(fd.get('dmax')) || Infinity;
@@ -139,8 +134,7 @@
       for (const c of cards) {
         const d = c.dataset;
         const dens = d.density ? Number(d.density) : null;
-        const ok = (!cat || d.category === cat)
-          && (!fabrics.length || fabrics.includes(d.fabric))
+        const ok = (!fabrics.length || fabrics.includes(d.fabric))
           && (!comps.length || comps.includes(d.composition))
           && ((dmin === 0 && dmax === Infinity) || (dens !== null && dens >= dmin && dens <= dmax))
           && (!sizes.length || d.sizes.split('|').some((s) => sizes.includes(s)))
@@ -150,11 +144,6 @@
       }
       found.textContent = found.dataset.tpl.replace('{n}', n);
       empty.hidden = n > 0;
-      if (!isStatic) {
-        const url = new URL(location.href);
-        if (cat) url.searchParams.set('category', cat); else url.searchParams.delete('category');
-        history.replaceState(null, '', url);
-      }
     };
     form.addEventListener('input', apply);
     form.addEventListener('change', apply);

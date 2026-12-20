@@ -479,7 +479,7 @@
       "uz-factory.jpg"
     ],
     "unit": "kg",
-    "minOrder": 1000,
+    "minOrder": 300,
     "priceFrom": 42000,
     "featured": false,
     "active": true,

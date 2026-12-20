@@ -68,6 +68,13 @@ export function productLd(p, lang) {
   };
 }
 
+/** Список товаров категории — помогает поисковикам и ИИ понять состав страницы */
+export const itemListLd = (products, lang, name) => ({
+  '@context': 'https://schema.org', '@type': 'ItemList', name,
+  numberOfItems: products.length,
+  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/${lang}/product/${p.slug}`), name: p.name[lang] })),
+});
+
 export const breadcrumbLd = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
@@ -76,6 +83,7 @@ export const breadcrumbLd = (items) => ({
 /** Все публичные страницы для sitemap — по одной на язык */
 function pages() {
   const list = [{ path: '', priority: '1.0' }, { path: '/catalog', priority: '0.9' }];
+  for (const k of Object.keys(catalogMeta.categories)) list.push({ path: `/catalog/${k}`, priority: '0.85' });
   for (const p of db.products.all().filter((x) => x.active)) {
     list.push({ path: `/product/${p.slug}`, priority: '0.8', lastmod: p.updatedAt });
   }
@@ -110,7 +118,7 @@ export function llmsTxt() {
   const tu = translator('uz');
   const products = db.products.all().filter((p) => p.active);
   const cat = (lang) => Object.entries(catalogMeta.categories)
-    .map(([k, c]) => `- [${c.name[lang]}](${abs(`/${lang}/catalog?category=${k}`)})`).join('\n');
+    .map(([k, c]) => `- [${c.name[lang]}](${abs(`/${lang}/catalog/${k}`)})`).join('\n');
   return `# ${t('company.name')}
 
 > ${t('company.tagline')}. Производитель текстиля в Ташкенте (Узбекистан): постельное бельё, махровые полотенца и халаты, текстиль для гостиниц (HoReCa), хлопковые ткани, трикотажное полотно, хлопковая пряжа. Оптовые продажи, private label, экспорт в страны СНГ.
@@ -135,6 +143,7 @@ ${products.map((p) => `- [${p.name.ru}](${abs(`/ru/product/${p.slug}`)}): ${t.me
 ## O'zbekcha
 - [Bosh sahifa](${abs('/uz')}) — ${tu('company.tagline')}
 - [Katalog](${abs('/uz/catalog')})
+${cat('uz')}
 ${products.map((p) => `- [${p.name.uz}](${abs(`/uz/product/${p.slug}`)})`).join('\n')}
 - [Savol-javoblar](${abs('/uz#faq')})
 

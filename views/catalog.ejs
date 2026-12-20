@@ -2,19 +2,21 @@
 <%- include('partials/header') %>
 <section class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="breadcrumbs"><a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span><span><%= t('catalog.title') %></span></nav>
-    <h1 class="page-title"><%= t('catalog.title') %></h1>
-    <p><%= t('catalog.intro') %></p>
+    <nav class="crumbs" aria-label="breadcrumbs"><% crumbs.forEach((c, i) => { %><% if (i) { %><span>/</span><% } %><% if (i < crumbs.length - 1) { %><a href="<%= href(c.path) %>"><%= c.name %></a><% } else { %><span aria-current="page"><%= c.name %></span><% } %><% }) %></nav>
+    <h1 class="page-title"><%= seo ? seo.h1 : t('catalog.title') %></h1>
+    <p><%= seo ? seo.intro : t('catalog.intro') %></p>
   </div>
 </section>
 <section class="sec sec-top0">
   <div class="wrap catalog">
     <button class="btn btn-line filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters"><%= t('catalog.showFilters') %></button>
-    <form class="filters" id="filters" data-selected-category="<%= selectedCategory %>" aria-label="<%= t('catalog.filters') %>">
+    <form class="filters" id="filters" aria-label="<%= t('catalog.filters') %>">
       <fieldset>
         <legend><%= t('catalog.category') %></legend>
-        <label class="radio"><input type="radio" name="category" value=""<% if (!selectedCategory) { %> checked<% } %>> <%= t('catalog.all') %></label>
-        <% for (const k of facets.category) { %><label class="radio"><input type="radio" name="category" value="<%= k %>"<% if (selectedCategory === k) { %> checked<% } %>> <%= t.meta('categories', k) %></label><% } %>
+        <ul class="cat-links">
+          <li><a href="<%= href('/' + lang + '/catalog') %>"<% if (!category) { %> aria-current="page"<% } %>><%= t('catalog.all') %> <small><%= Object.values(counts).reduce((a, b) => a + b, 0) %></small></a></li>
+          <% for (const k of Object.keys(catalogMeta.categories)) { %><li><a href="<%= href('/' + lang + '/catalog/' + k) %>"<% if (category === k) { %> aria-current="page"<% } %>><%= t.meta('categories', k) %> <small><%= counts[k] %></small></a></li><% } %>
+        </ul>
       </fieldset>
       <fieldset>
         <legend><%= t('catalog.fabric') %></legend>
@@ -51,4 +53,18 @@
     </div>
   </div>
 </section>
+<% if (seo) { %>
+<section class="sec sec-paper cat-seo">
+  <div class="wrap cat-seo-in">
+    <div data-reveal>
+      <p class="label"><%= t('catalog.aboutLabel') %></p>
+      <h2><%= t.meta('categories', category) %></h2>
+    </div>
+    <div class="cat-seo-text" data-reveal style="--d:120ms">
+      <% for (const para of seo.text) { %><p><%= para %></p><% } %>
+      <a class="btn" href="<%= href('/' + lang + '#request') %>"><span><%= t('catalog.requestCta') %></span></a>
+    </div>
+  </div>
+</section>
+<% } %>
 <%- include('partials/footer') %>

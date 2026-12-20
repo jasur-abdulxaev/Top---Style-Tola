@@ -139,7 +139,9 @@
     "empty": "Hech narsa topilmadi. Filtrlarni o'zgartiring.",
     "showFilters": "Filtrlarni ko'rsatish",
     "priceFrom": "{price} so'mdan / {unit}",
-    "minOrder": "Min. buyurtma: {n} {unit}"
+    "minOrder": "Min. buyurtma: {n} {unit}",
+    "aboutLabel": "Ulgurji xaridorlar uchun",
+    "requestCta": "Ulgurji narxlarni olish"
   },
   "product": {
     "specs": "Xususiyatlari",

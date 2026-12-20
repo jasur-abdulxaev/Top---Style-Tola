@@ -59,6 +59,28 @@ test('каталог и карточка товара', async () => {
   assert.ok(html.includes(p.name.uz.replace(/'/g, '&#39;')));
 });
 
+test('страницы категорий: свой title/h1/текст, только товары категории, 301 со старых ссылок', async () => {
+  const { catalogMeta } = await import('../src/i18n.js');
+  for (const l of ['uz', 'ru']) {
+    for (const [k, c] of Object.entries(catalogMeta.categories)) {
+      const res = await get(`/${l}/catalog/${k}`);
+      assert.equal(res.status, 200, `${l}/${k}`);
+      const html = await res.text();
+      assert.ok(html.includes(`<title>${c.seo[l].title.replace(/'/g, '&#39;')}</title>`), `title ${l}/${k}`);
+      assert.match(html, new RegExp(`<link rel="canonical" href="[^"]+/${l}/catalog/${k}">`));
+      assert.match(html, /"@type":"ItemList"/);
+      const cards = [...html.matchAll(/data-category="([a-z]+)"/g)].map((m) => m[1]);
+      assert.ok(cards.length > 0 && cards.every((x) => x === k), `only ${k}`);
+    }
+  }
+  const old = await get('/uz/catalog?category=towels');
+  assert.equal(old.status, 301);
+  assert.equal(old.headers.get('location'), '/uz/catalog/towels');
+  assert.equal((await get('/uz/catalog/unknown')).status, 404);
+  const sitemap = await (await get('/sitemap.xml')).text();
+  assert.match(sitemap, /\/ru\/catalog\/bedding</);
+});
+
 test('404 для неизвестного товара и языка', async () => {
   assert.equal((await get('/ru/product/nope')).status, 404);
   assert.equal((await get('/de')).status, 404);

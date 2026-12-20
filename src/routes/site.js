@@ -1,7 +1,7 @@
 import express from 'express';
 import { config } from '../config.js';
 import { catalogMeta, formatPrice, translator } from '../i18n.js';
-import { breadcrumbLd, faqLd, llmsTxt, organizationLd, productLd, robotsTxt, sitemapXml, websiteLd } from '../seo.js';
+import { breadcrumbLd, faqLd, itemListLd, llmsTxt, organizationLd, productLd, robotsTxt, sitemapXml, websiteLd } from '../seo.js';
 import { site } from '../site.js';
 import { db } from '../store.js';
 
@@ -67,25 +67,47 @@ pages.get('/:lang', (req, res) => {
   res.render('home', v);
 });
 
-pages.get('/:lang/catalog', (req, res) => {
-  const { lang } = req.params;
+/** Каталог: /:lang/catalog — все товары; /:lang/catalog/:category — отдельная SEO-страница категории */
+function renderCatalog(req, res, lang, category) {
   const t = translator(lang);
-  const products = activeProducts();
+  const all = activeProducts();
+  const products = category ? all.filter((p) => p.category === category) : all;
   const facet = (fn) => [...new Set(products.flatMap(fn))];
+  const seo = category ? catalogMeta.categories[category].seo[lang] : null;
+  const crumbs = [{ name: t('nav.home'), path: `/${lang}` }, { name: t('catalog.title'), path: `/${lang}/catalog` }];
+  if (category) crumbs.push({ name: t.meta('categories', category), path: `/${lang}/catalog/${category}` });
   const v = locals(req, res, lang, {
-    title: t('catalog.metaTitle'), description: t('catalog.metaDesc'), page: 'catalog',
-    products,
-    selectedCategory: catalogMeta.categories[req.query.category] ? req.query.category : '',
+    title: seo ? seo.title : t('catalog.metaTitle'),
+    description: seo ? seo.desc : t('catalog.metaDesc'),
+    page: 'catalog', products, category, seo, crumbs,
+    counts: Object.fromEntries(Object.keys(catalogMeta.categories).map((k) => [k, all.filter((p) => p.category === k).length])),
+    ogImage: category ? `/img/${catalogMeta.categories[category].image}` : undefined,
     facets: {
-      category: Object.keys(catalogMeta.categories),
       fabric: facet((p) => [p.fabric]),
       composition: facet((p) => [p.composition]),
       size: facet((p) => p.sizes),
       color: Object.keys(catalogMeta.colors).filter((c) => products.some((p) => p.colors.includes(c))),
     },
   });
-  v.jsonLd.push(breadcrumbLd([{ name: t('nav.home'), path: `/${lang}` }, { name: t('catalog.title'), path: `/${lang}/catalog` }]));
+  v.jsonLd.push(breadcrumbLd(crumbs));
+  if (category) v.jsonLd.push(itemListLd(products, lang, seo.h1));
   res.render('catalog', v);
+}
+
+pages.get('/:lang/catalog', (req, res) => {
+  const { lang } = req.params;
+  // Старые ссылки вида ?category=… → постоянный адрес категории
+  const q = req.query.category;
+  if (typeof q === 'string' && catalogMeta.categories[q] && !res.locals.exportMode) {
+    return res.redirect(301, `/${lang}/catalog/${q}`);
+  }
+  return renderCatalog(req, res, lang, '');
+});
+
+pages.get('/:lang/catalog/:category', (req, res, next) => {
+  const { lang, category } = req.params;
+  if (!Object.hasOwn(catalogMeta.categories, category)) return next();
+  return renderCatalog(req, res, lang, category);
 });
 
 pages.get('/:lang/product/:slug', (req, res, next) => {
@@ -104,7 +126,7 @@ pages.get('/:lang/product/:slug', (req, res, next) => {
   v.jsonLd.push(productLd(p, lang), breadcrumbLd([
     { name: t('nav.home'), path: `/${lang}` },
     { name: t('catalog.title'), path: `/${lang}/catalog` },
-    { name: t.meta('categories', p.category), path: `/${lang}/catalog?category=${p.category}` },
+    { name: t.meta('categories', p.category), path: `/${lang}/catalog/${p.category}` },
     { name: t.pick(p.name), path: `/${lang}/product/${p.slug}` },
   ]));
   return res.render('product', v);

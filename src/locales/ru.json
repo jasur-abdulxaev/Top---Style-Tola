@@ -139,7 +139,9 @@
     "empty": "Ничего не найдено. Измените фильтры.",
     "showFilters": "Показать фильтры",
     "priceFrom": "от {price} сум / {unit}",
-    "minOrder": "Мин. заказ: {n} {unit}"
+    "minOrder": "Мин. заказ: {n} {unit}",
+    "aboutLabel": "Оптовым покупателям",
+    "requestCta": "Получить оптовый прайс"
   },
   "product": {
     "specs": "Характеристики",

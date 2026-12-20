@@ -44,7 +44,7 @@
     </div>
     <div class="cats">
       <% Object.entries(catalogMeta.categories).forEach(([k, c], i) => { %>
-      <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog?category=' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
+      <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog/' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
         <span class="cat-img"><img src="<%= href('/img/' + c.image) %>" alt="" loading="lazy" width="700" height="800"></span>
         <span class="cat-name"><%= t.pick(c.name) %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>

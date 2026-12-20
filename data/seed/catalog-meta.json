@@ -5,6 +5,28 @@
       "name": {
         "ru": "Постельное бельё",
         "uz": "Choyshab to'plamlari"
+      },
+      "seo": {
+        "uz": {
+          "title": "Choyshab to'plamlari ulgurji — ishlab chiqaruvchidan | TOLA Textile",
+          "desc": "Satin, byaz va poplin choyshab to'plamlari ulgurji: 1,5 kishilik, 2 kishilik, evro, oilaviy. 50 to'plamdan, o'zbek paxtasi, sizning brendingiz ostida qadoqlash.",
+          "h1": "Choyshab to'plamlari ulgurji",
+          "intro": "Satin, byaz va poplindan to'plamlar — do'konlar, marketpleyslar va mehmonxonalar uchun, 50 to'plamdan.",
+          "text": [
+            "Choyshab to'plamlarini 100% o'zbek paxtasidan o'zimiz to'qigan matodan tikamiz: yumshoq, yaltiroq satin (125 g/m²), amaliy GOST byaz (142 g/m²) va yengil poplin (115 g/m²). Har bir to'plamda choyshab, ko'rpa jildi va yostiq jildlari bor; o'lchamlar — 1,5 kishilik, 2 kishilik, evro va oilaviy.",
+            "Ulgurji buyurtma 50 to'plamdan boshlanadi. Ombordagi modellar 3–5 kunda yuklanadi, sizning naqshingiz yoki o'lchamingiz bo'yicha — namuna tasdiqlangandan keyin 10–21 kunda. Private label: yorliq, quti va shtrix-kodlar sizning brendingiz bilan."
+          ]
+        },
+        "ru": {
+          "title": "Постельное бельё оптом от производителя | TOLA Textile",
+          "desc": "Комплекты постельного белья оптом из сатина, бязи и поплина: 1,5-спальные, 2-спальные, евро, семейные. От 50 комплектов, узбекский хлопок, упаковка под ваш бренд.",
+          "h1": "Постельное бельё оптом",
+          "intro": "Комплекты из сатина, бязи и поплина для магазинов, маркетплейсов и гостиниц — от 50 комплектов.",
+          "text": [
+            "Шьём постельное бельё из ткани собственного производства на 100% узбекском хлопке: мягкий сатин с блеском (125 г/м²), практичная бязь по ГОСТ (142 г/м²) и лёгкий поплин (115 г/м²). В комплекте — простыня, пододеяльник и наволочки; размеры: 1,5-спальный, 2-спальный, евро и семейный.",
+            "Оптовый заказ — от 50 комплектов. Модели со склада отгружаем за 3–5 дней, под ваш рисунок или размер — за 10–21 день после согласования образца. Private label: этикетка, коробка и штрихкоды с вашим брендом."
+          ]
+        }
       }
     },
     "towels": {
@@ -12,6 +34,28 @@
       "name": {
         "ru": "Махровые полотенца",
         "uz": "Maxra sochiqlar"
+      },
+      "seo": {
+        "uz": {
+          "title": "Maxra sochiqlar ulgurji — 500–600 g/m² | TOLA Textile",
+          "desc": "Paxta maxra sochiqlar ulgurji: yuz, qo'l va hammom uchun, zichligi 500–600 g/m². 100 donadan, jakkard bordyur va logotip kashtasi.",
+          "h1": "Maxra sochiqlar ulgurji",
+          "intro": "Halqali paxta ipidan zich maxra sochiqlar — do'konlar, spa va mehmonxonalar uchun, 100 donadan.",
+          "text": [
+            "Sochiqlarni halqali paxta ipidan to'qiymiz: zichligi 500–600 g/m², namni tez shimadi va yuzlab yuvishdan keyin ham yumshoqligini saqlaydi. O'lchamlar: 30×50, 50×90 va 70×140 sm; ranglar — oq, bej, kulrang, havorang va indigo.",
+            "Minimal buyurtma — 100 dona. Jakkard bordyur, logotip kashtasi yoki yorliq qo'shamiz. Mehmonxonalar uchun 90 °C da yuvishga chidaydigan oq sochiqlar — «Mehmonxonalar uchun tekstil» bo'limida."
+          ]
+        },
+        "ru": {
+          "title": "Махровые полотенца оптом — 500–600 г/м² | TOLA Textile",
+          "desc": "Хлопковые махровые полотенца оптом: для лица, рук и ванной, плотность 500–600 г/м². От 100 шт., жаккардовый бордюр и вышивка логотипа.",
+          "h1": "Махровые полотенца оптом",
+          "intro": "Плотные полотенца из петельной хлопковой пряжи для магазинов, спа и гостиниц — от 100 шт.",
+          "text": [
+            "Ткём полотенца из петельной хлопковой пряжи: плотность 500–600 г/м², быстро впитывают влагу и остаются мягкими после сотен стирок. Размеры: 30×50, 50×90 и 70×140 см; цвета — белый, бежевый, серый, голубой и индиго.",
+            "Минимальный заказ — 100 шт. Добавим жаккардовый бордюр, вышивку логотипа или этикетку. Белые полотенца для гостиниц, которые выдерживают стирку при 90 °C, — в разделе «Текстиль для гостиниц»."
+          ]
+        }
       }
     },
     "bathrobes": {
@@ -19,6 +63,28 @@
       "name": {
         "ru": "Халаты",
         "uz": "Xalatlar"
+      },
+      "seo": {
+        "uz": {
+          "title": "Maxra xalatlar ulgurji — uy, spa, mehmonxona | TOLA Textile",
+          "desc": "Paxta maxra xalatlar ulgurji: shol yoqali, kamar va cho'ntaklar bilan, S–XXL. 50 donadan, ko'krakda logotip kashtasi.",
+          "h1": "Xalatlar ulgurji",
+          "intro": "Uy, spa va mehmonxonalar uchun maxra xalatlar — 50 donadan, logotip kashtasi bilan.",
+          "text": [
+            "Xalatlarni 100% paxtadan, zichligi 400 g/m² bo'lgan maxradan tikamiz: shol yoqa, kamar, ikki cho'ntak va ilgich. O'lchamlar S dan XXL gacha, ranglar — oq, kulrang va indigo.",
+            "Minimal buyurtma — 50 dona. Spa-markazlar va mehmonxonalar uchun ko'krakka logotip kashta qilamiz, har bir xalatni alohida paketga qadoqlaymiz. Namunani Toshkent bo'ylab bepul yetkazamiz."
+          ]
+        },
+        "ru": {
+          "title": "Махровые халаты оптом — для дома, спа и отелей | TOLA Textile",
+          "desc": "Хлопковые махровые халаты оптом: шалевый воротник, пояс и карманы, размеры S–XXL. От 50 шт., вышивка логотипа на груди.",
+          "h1": "Халаты оптом",
+          "intro": "Махровые халаты для дома, спа и гостиниц — от 50 шт., с вышивкой логотипа.",
+          "text": [
+            "Шьём халаты из махры плотностью 400 г/м² на 100% хлопке: шалевый воротник, пояс, два кармана и вешалка. Размеры от S до XXL, цвета — белый, серый и индиго.",
+            "Минимальный заказ — 50 шт. Для спа-центров и гостиниц вышиваем логотип на груди и упаковываем каждый халат в отдельный пакет. Образец по Ташкенту доставим бесплатно."
+          ]
+        }
       }
     },
     "horeca": {
@@ -26,6 +92,28 @@
       "name": {
         "ru": "Текстиль для гостиниц",
         "uz": "Mehmonxonalar uchun tekstil"
+      },
+      "seo": {
+        "uz": {
+          "title": "Mehmonxonalar uchun tekstil ulgurji — HoReCa | TOLA Textile",
+          "desc": "Mehmonxonalar uchun perkal to'plamlar, 600 g/m² sochiqlar va xalatlar: 90 °C da sanoat yuvishga chidaydi. Matras o'lchamida tikish, logotip, ombor zaxirasi.",
+          "h1": "Mehmonxonalar uchun tekstil",
+          "intro": "Perkal choyshablar, oq sochiqlar va xalatlar — sanoat kir yuvishga mo'ljallangan, qayta buyurtma uchun omborda zaxira bor.",
+          "text": [
+            "Mehmonxona tekstili har kuni yuviladi, shuning uchun 200 TC perkal va 600 g/m² zichlikdagi maxradan foydalanamiz: 90 °C da yuvishga va xlorli oqartirishga chidaydi, shakli va oqligini saqlaydi. To'plamlarni matraslaringiz o'lchamida, shu jumladan king-size'da tikamiz va kir yuvish uchun markirovka qilamiz.",
+            "Tarmoq mehmonxonalari uchun ombor zaxirasini saqlaymiz — qayta buyurtma o'sha partiya rangida 3–5 kunda yuklanadi. Logotip kashtasi, bepul namunalar, shartnoma va pul o'tkazish orqali to'lov."
+          ]
+        },
+        "ru": {
+          "title": "Текстиль для гостиниц оптом — HoReCa | TOLA Textile",
+          "desc": "Перкалевое бельё, полотенца 600 г/м² и халаты для отелей: выдерживают промышленную стирку при 90 °C. Пошив по размерам матрасов, логотип, складской запас.",
+          "h1": "Текстиль для гостиниц",
+          "intro": "Перкалевое бельё, белые полотенца и халаты для промышленной стирки — со складским запасом для дозаказов.",
+          "text": [
+            "Гостиничный текстиль стирают ежедневно, поэтому мы используем перкаль 200 TC и махру плотностью 600 г/м²: выдерживают стирку при 90 °C и хлорное отбеливание, сохраняют форму и белизну. Отшиваем комплекты по размерам ваших матрасов, включая king-size, и маркируем для прачечной.",
+            "Для сетевых отелей держим складской запас — дозаказ в том же цвете партии отгружаем за 3–5 дней. Вышивка логотипа, бесплатные образцы, договор и оплата перечислением."
+          ]
+        }
       }
     },
     "fabrics": {
@@ -33,6 +121,28 @@
       "name": {
         "ru": "Хлопковые ткани",
         "uz": "Paxta matolari"
+      },
+      "seo": {
+        "uz": {
+          "title": "Paxta matolari ulgurji — byaz va satin rulonda | TOLA Textile",
+          "desc": "Paxta matolari rulonda ulgurji: oqartirilgan va xom byaz, silliq bo'yalgan satin, eni 150–240 sm. 1000 metrdan, Pantone bo'yicha 40 dan ortiq rang.",
+          "h1": "Paxta matolari ulgurji",
+          "intro": "Choyshab, maxsus kiyim va tikuvchilik uchun rulondagi byaz va satin — 1000 metrdan.",
+          "text": [
+            "O'zbek paxtasidan to'qilgan matolar: GOST bo'yicha byaz (eni 150, 220 va 240 sm) va silliq bo'yalgan satin (eni 240 sm). Reaktiv bo'yoqlar rang chidamliligini 4–5 ball darajasida ta'minlaydi, kirishish 3% dan oshmaydi.",
+            "Minimal buyurtma — 1000 metr. Satin Pantone kartasi bo'yicha 40 dan ortiq rangga bo'yaladi; namunalar va rang kartasini so'rov bo'yicha yuboramiz. Tikuv sexlari uchun doimiy yetkazib berish shartnomasini tuzish mumkin."
+          ]
+        },
+        "ru": {
+          "title": "Хлопковые ткани оптом — бязь и сатин в рулонах | TOLA Textile",
+          "desc": "Хлопковые ткани в рулонах оптом: отбелённая и суровая бязь, гладкокрашеный сатин, ширина 150–240 см. От 1000 метров, более 40 цветов по Pantone.",
+          "h1": "Хлопковые ткани оптом",
+          "intro": "Бязь и сатин в рулонах для постельного белья, спецодежды и швейного производства — от 1000 метров.",
+          "text": [
+            "Ткани из узбекского хлопка: бязь по ГОСТ (ширина 150, 220 и 240 см) и гладкокрашеный сатин (ширина 240 см). Реактивные красители дают стойкость окраски 4–5 баллов, усадка — не более 3%.",
+            "Минимальный заказ — 1000 метров. Сатин красим в более чем 40 цветов по карте Pantone; образцы и карту цветов отправим по запросу. Для швейных цехов возможен договор на регулярные поставки."
+          ]
+        }
       }
     },
     "knit": {
@@ -40,6 +150,28 @@
       "name": {
         "ru": "Трикотажное полотно",
         "uz": "Trikotaj mato"
+      },
+      "seo": {
+        "uz": {
+          "title": "Trikotaj mato ulgurji — kulirka va futer | TOLA Textile",
+          "desc": "Paxta trikotaj polotno ulgurji: kulirka (single jersey) penye va 3 ipli tukli futer. 300 kg dan, trubka yoki ochiq polotno, istalgan rangga bo'yash.",
+          "h1": "Trikotaj mato ulgurji",
+          "intro": "Futbolka, xudi va bolalar kiyimi uchun kulirka va futer — 300 kg dan.",
+          "text": [
+            "Taralgan (penye) paxta ipidan kulirka (single jersey, 160 g/m²) va 3 ipli tukli futer (320 g/m²) to'qiymiz. Kulirka futbolka, pijama va bolalar kiyimi uchun, futer esa xudi va sport kostyumlari uchun mos: old tomoni zich, ichki tomonida yumshoq tuk bor.",
+            "Minimal buyurtma — 300 kg. Polotno trubka yoki ochiq ko'rinishda bo'lib, siz tanlagan rangga bo'yaladi. Har bir partiya sifat sertifikati bilan yuklanadi."
+          ]
+        },
+        "ru": {
+          "title": "Трикотажное полотно оптом — кулирка и футер | TOLA Textile",
+          "desc": "Хлопковое трикотажное полотно оптом: кулирка (single jersey) пенье и трёхнитка с начёсом. От 300 кг, трубка или открытое полотно, крашение в любой цвет.",
+          "h1": "Трикотажное полотно оптом",
+          "intro": "Кулирка и футер для футболок, худи и детской одежды — от 300 кг.",
+          "text": [
+            "Вяжем кулирку (single jersey, 160 г/м²) и трёхнитку с начёсом (320 г/м²) из гребенной (пенье) хлопковой пряжи. Кулирка подходит для футболок, пижам и детской одежды, футер — для худи и спортивных костюмов: плотная лицевая сторона и мягкий начёс с изнанки.",
+            "Минимальный заказ — 300 кг. Полотно — трубкой или открытое, красим в выбранный вами цвет. Каждая партия отгружается с сертификатом качества."
+          ]
+        }
       }
     },
     "pillows": {
@@ -47,6 +179,28 @@
       "name": {
         "ru": "Подушки и одеяла",
         "uz": "Yostiq va ko'rpalar"
+      },
+      "seo": {
+        "uz": {
+          "title": "Yostiqlar ulgurji — paxta g'ilofli, gipoallergen | TOLA Textile",
+          "desc": "Paxta tik g'ilofli yostiqlar ulgurji: gipoallergen silikonlangan tola, molniyali g'ilof, 40 °C da yuvish mumkin. 50×70 va 70×70 sm, 100 donadan.",
+          "h1": "Yostiq va ko'rpalar ulgurji",
+          "intro": "Paxta tik g'ilofli gipoallergen yostiqlar — uy, mehmonxona va marketpleyslar uchun, 100 donadan.",
+          "text": [
+            "Yostiq g'iloflarini zich paxta tikdan tikamiz, to'ldiruvchi — kovak silikonlangan tola: gipoallergen, shaklini tez tiklaydi va 40 °C da yuviladi. Molniyali g'ilof to'ldiruvchi miqdorini sozlash imkonini beradi.",
+            "O'lchamlar — 50×70 va 70×70 sm, minimal buyurtma — 100 dona. Marketpleyslar uchun shtrix-kodli alohida qadoqda tayyorlaymiz; ko'rpalar buyurtma asosida tikiladi."
+          ]
+        },
+        "ru": {
+          "title": "Подушки оптом — хлопковый тик, гипоаллергенные | TOLA Textile",
+          "desc": "Подушки в хлопковом тике оптом: гипоаллергенное силиконизированное волокно, чехол на молнии, стирка при 40 °C. 50×70 и 70×70 см, от 100 шт.",
+          "h1": "Подушки и одеяла оптом",
+          "intro": "Гипоаллергенные подушки в хлопковом тике для дома, гостиниц и маркетплейсов — от 100 шт.",
+          "text": [
+            "Чехлы подушек шьём из плотного хлопкового тика, наполнитель — полое силиконизированное волокно: гипоаллергенное, быстро восстанавливает форму и стирается при 40 °C. Чехол на молнии позволяет регулировать объём наполнителя.",
+            "Размеры — 50×70 и 70×70 см, минимальный заказ — 100 шт. Для маркетплейсов упаковываем поштучно со штрихкодом; одеяла шьём под заказ."
+          ]
+        }
       }
     },
     "yarn": {
@@ -54,6 +208,28 @@
       "name": {
         "ru": "Хлопковая пряжа",
         "uz": "Paxta ipi"
+      },
+      "seo": {
+        "uz": {
+          "title": "Paxta ipi ulgurji — kardli Ne 20/1–40/1 | TOLA Textile",
+          "desc": "O'zbek paxtasidan kardli ip ulgurji: Ne 20/1, 30/1, 40/1, trikotaj va to'quvchilik uchun, 1,89 kg li bobinalar. 300 kg dan, ST-1 kelib chiqish sertifikati.",
+          "h1": "Paxta ipi ulgurji",
+          "intro": "Trikotaj va to'quvchilik uchun o'zbek paxtasidan kardli ip — 300 kg dan.",
+          "text": [
+            "Rieter uskunalarida 100% o'zbek paxtasidan Ne 20/1, Ne 30/1 va Ne 40/1 kardli ip yigiramiz. Ip bir tekis, mustahkam va kam tukli — doiraviy trikotaj mashinalari va to'quv dastgohlariga mos.",
+            "Ip 1,89 kg li bobinalarda, palletlarga joylangan holda yuklanadi. Minimal buyurtma — 300 kg; eksport uchun ST-1 kelib chiqish sertifikati va sifat pasportini rasmiylashtiramiz."
+          ]
+        },
+        "ru": {
+          "title": "Хлопковая пряжа оптом — кардная Ne 20/1–40/1 | TOLA Textile",
+          "desc": "Кардная пряжа из узбекского хлопка оптом: Ne 20/1, 30/1, 40/1 для трикотажа и ткачества, бобины 1,89 кг. От 300 кг, сертификат происхождения СТ-1.",
+          "h1": "Хлопковая пряжа оптом",
+          "intro": "Кардная пряжа из узбекского хлопка для трикотажа и ткачества — от 300 кг.",
+          "text": [
+            "Прядём кардную пряжу Ne 20/1, Ne 30/1 и Ne 40/1 из 100% узбекского хлопка на оборудовании Rieter. Пряжа ровная, прочная, с низкой ворсистостью — подходит для кругловязальных машин и ткацких станков.",
+            "Пряжу отгружаем на бобинах по 1,89 кг, уложенных на паллеты. Минимальный заказ — 300 кг; для экспорта оформляем сертификат происхождения СТ-1 и паспорт качества."
+          ]
+        }
       }
     }
   },

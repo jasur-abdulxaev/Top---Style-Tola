@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
+import { catalogMeta } from '../src/i18n.js';
 import { db, initStore } from '../src/store.js';
 
 const out = path.join(config.root, 'dist');
@@ -14,6 +15,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const routes = [];
 for (const l of config.languages) {
   routes.push([`/${l}`, l === config.defaultLang ? 'index.html' : `${l}.html`], [`/${l}/catalog`, `${l}-catalog.html`]);
+  for (const k of Object.keys(catalogMeta.categories)) routes.push([`/${l}/catalog/${k}`, `${l}-catalog-${k}.html`]);
   for (const p of db.products.all().filter((x) => x.active)) routes.push([`/${l}/product/${p.slug}`, `${l}-product-${p.slug}.html`]);
 }
 

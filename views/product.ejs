@@ -6,7 +6,7 @@
     <nav class="crumbs" aria-label="breadcrumbs">
       <a href="<%= href('/' + lang) %>"><%= t('nav.home') %></a><span>/</span>
       <a href="<%= href('/' + lang + '/catalog') %>"><%= t('catalog.title') %></a><span>/</span>
-      <a href="<%= href('/' + lang + '/catalog?category=' + p.category) %>"><%= t.meta('categories', p.category) %></a>
+      <a href="<%= href('/' + lang + '/catalog/' + p.category) %>"><%= t.meta('categories', p.category) %></a>
     </nav>
     <div class="pd">
       <div class="gallery" data-gallery>
