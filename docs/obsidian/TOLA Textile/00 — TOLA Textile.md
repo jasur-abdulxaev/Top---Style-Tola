@@ -5,7 +5,7 @@ sayt, SEO, GEO (AI-qidiruv), Telegram-bot.
 
 - Repo: https://github.com/jasur-abdulxaev/Top---Style-Tola (`main`, PR'siz push)
 - Preview (claude.ai, shaxsiy): https://claude.ai/artifact/NiXpPJgnqoMvWmBEo9ScSV
-- Holat: [[06 — Sessiyani tiklash]] · Kunlik: [[Kunlik/2026-12-19]]
+- Holat: [[06 — Sessiyani tiklash]] · Kunlik: [[Kunlik/2026-12-20]]
 
 ## Stek
 Node.js 22 · Express + EJS (server-render, SEO) · JSON fayl-store (demo; prod — PostgreSQL/SQLite) ·

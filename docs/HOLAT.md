@@ -1,4 +1,4 @@
-# Holat va keyingi qadamlar (2026-12-19)
+# Holat va keyingi qadamlar (2026-12-20)
 
 ## Qilingan
 - Sayt TZ bo'yicha tayyor: katalog + filtrlar, mahsulot sahifalari, ariza/ulgurji forma, admin-panel,
@@ -7,8 +7,9 @@
 - Faqat 2 til: o'zbekcha (asosiy, `/uz`) va ruscha (`/ru`). O'zbekcha matnlar qayta ko'rib chiqilgan.
 - Kunduzgi/tungi rejim: tizim sozlamasi asosida yoqiladi, tanlov saqlanadi.
 - Editorial dizayn + animatsiyalar + milliy naqshlar: abr (ikat), suzani, paxta guli.
+- 8 ta kategoriya SEO-sahifasi (`/uz/catalog/bedding` …), ikki tilda SEO-matn, ItemList.
 - Windows uchun `ishga-tushirish.bat` (bir bosishda ishga tushirish).
-- Testlar: `npm test` 12/12; brauzer E2E (rejim, til, filtr, forma, admin, mobil menyu) o'tgan.
+- Testlar: `npm test` 13/13; brauzer E2E (rejim, til, filtr, forma, admin, mobil menyu) o'tgan.
 - Preview (claude.ai artifact) oxirgi versiyaga yangilangan.
 
 ## Keyingi qadamlar

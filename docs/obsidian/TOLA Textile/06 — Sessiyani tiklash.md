@@ -2,9 +2,10 @@
 
 Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `docs/HOLAT.md`.
 
-## Holat (2026-12-19)
+## Holat (2026-12-20)
 - TZ'ning 4 bosqichi kodda tayyor; testlar 12/12, brauzer E2E o'tgan.
 - 2 til (uz/ru), kunduzgi/tungi rejim, animatsiyalar, milliy naqshlar — `main` da.
+- 8 ta kategoriya SEO-sahifasi (uz/ru) qo'shildi, testlar 13/13.
 - Preview yangilangan. Lokal server foydalanuvchi kompyuterida hali ishga tushirilmagan.
 
 ## Kod xaritasi
