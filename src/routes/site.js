@@ -15,7 +15,7 @@ function makeHref(exportMode) {
     if (!exportMode) return p;
     const [pathPart, hash = ''] = p.split('#');
     const [pathname, query = ''] = pathPart.split('?');
-    if (/^\/(css|js|img)\//.test(pathname) || pathname === '/favicon.svg') return pathname.slice(1);
+    if (/^\/(css|js|img|fonts|vendor)\//.test(pathname) || pathname === '/favicon.svg') return pathname.slice(1);
     const seg = pathname.split('/').filter(Boolean);
     let file = seg.length ? `${seg.join('-')}.html` : 'index.html';
     if (seg.length === 1 && seg[0] === config.defaultLang) file = 'index.html';
