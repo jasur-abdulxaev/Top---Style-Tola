@@ -31,8 +31,8 @@
     ],
     "images": [
       "bedding-1.jpg",
-      "bedding-2.jpg",
-      "bedding-stack.jpg"
+      "bedding-pillows.jpg",
+      "linen-stack.jpg"
     ],
     "unit": "set",
     "minOrder": 50,
@@ -71,7 +71,7 @@
     ],
     "images": [
       "bedding-4.jpg",
-      "bedding-3.jpg"
+      "pillows-bed.jpg"
     ],
     "unit": "set",
     "minOrder": 50,
@@ -110,8 +110,8 @@
       "beige"
     ],
     "images": [
-      "fabric-color-2.jpg",
-      "bedding-3.jpg"
+      "print-check.jpg",
+      "print-floral.jpg"
     ],
     "unit": "set",
     "minOrder": 50,
@@ -152,8 +152,8 @@
     ],
     "images": [
       "towels-1.jpg",
-      "towels-3.jpg",
-      "towels-2.jpg"
+      "towels-white.jpg",
+      "towels-hotel.jpg"
     ],
     "unit": "pcs",
     "minOrder": 100,
@@ -190,8 +190,8 @@
       "white"
     ],
     "images": [
-      "towels-2.jpg",
-      "towels-1.jpg"
+      "towels-white.jpg",
+      "towels-hotel.jpg"
     ],
     "unit": "pcs",
     "minOrder": 100,
@@ -232,7 +232,7 @@
     ],
     "images": [
       "towels-robe.jpg",
-      "towels-3.jpg"
+      "robe-white.jpg"
     ],
     "unit": "pcs",
     "minOrder": 50,
@@ -307,8 +307,8 @@
       "ivory"
     ],
     "images": [
-      "rolls-1.jpg",
-      "factory-rolls.jpg"
+      "fabric-white-rolls.jpg",
+      "rolls-1.jpg"
     ],
     "unit": "m",
     "minOrder": 1000,
@@ -349,7 +349,7 @@
     ],
     "images": [
       "fabric-color-1.jpg",
-      "fabric-stack.jpg",
+      "fabric-dyed-rolls.jpg",
       "rolls-1.jpg"
     ],
     "unit": "m",
@@ -389,7 +389,7 @@
       "red"
     ],
     "images": [
-      "knit-2.jpg",
+      "knit-tees.jpg",
       "knit-1.jpg"
     ],
     "unit": "kg",
@@ -427,7 +427,7 @@
       "indigo"
     ],
     "images": [
-      "knit-3.jpg",
+      "knit-stack.jpg",
       "knit-1.jpg"
     ],
     "unit": "kg",
@@ -463,8 +463,8 @@
       "white"
     ],
     "images": [
-      "pillows.jpg",
-      "bedding-2.jpg"
+      "pillows-white.jpg",
+      "pillows-bed.jpg"
     ],
     "unit": "pcs",
     "minOrder": 100,
@@ -501,8 +501,8 @@
       "ivory"
     ],
     "images": [
-      "yarn-1.jpg",
-      "uz-factory.jpg"
+      "uz-factory.jpg",
+      "yarn-1.jpg"
     ],
     "unit": "kg",
     "minOrder": 300,
