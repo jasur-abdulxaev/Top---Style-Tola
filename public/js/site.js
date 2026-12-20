@@ -32,17 +32,35 @@
   const top = $('#top');
   const burger = $('#burger');
   const nav = $('#nav');
-  let lastY = scrollY;
-  const onScroll = () => {
-    const y = scrollY;
-    top?.classList.toggle('scrolled', y > 8);
-    const menuOpen = burger?.getAttribute('aria-expanded') === 'true';
-    top?.classList.toggle('hide', !menuOpen && y > 400 && y > lastY + 4);
-    if (y < lastY - 4 || y < 400) top?.classList.remove('hide');
-    lastY = y;
+  // Шапка прячется, только когда страницу прокрутили вниз на HIDE_AFTER px с момента смены
+  // направления, и возвращается после SHOW_AFTER px вверх. Мелкие шаги плавной прокрутки
+  // (тачпад, smooth wheel) копятся, а не переключают шапку на каждом событии — иначе она дрожит.
+  const HIDE_AFTER = 80;
+  const SHOW_AFTER = 40;
+  let lastY = Math.max(0, scrollY);
+  let turnY = lastY;
+  let dir = 0;
+  let ticking = false;
+  const setHidden = (hidden) => {
+    if (top && top.classList.contains('hide') !== hidden) top.classList.toggle('hide', hidden);
   };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY);
+    if (top && top.classList.contains('scrolled') !== y > 8) top.classList.toggle('scrolled', y > 8);
+    const d = Math.sign(y - lastY);
+    if (d !== 0 && d !== dir) { dir = d; turnY = lastY; }
+    lastY = y;
+    const menuOpen = burger?.getAttribute('aria-expanded') === 'true';
+    if (menuOpen || y < 160 || top?.contains(document.activeElement)) { setHidden(false); return; }
+    if (dir > 0 && y - turnY > HIDE_AFTER) setHidden(true);
+    else if (dir < 0 && turnY - y > SHOW_AFTER) setHidden(false);
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  top?.addEventListener('focusin', () => setHidden(false));
+  update();
   if (burger && nav) {
     const setMenu = (open) => {
       burger.setAttribute('aria-expanded', String(open));
