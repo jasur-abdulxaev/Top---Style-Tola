@@ -41,9 +41,9 @@ export function createApp() {
   });
 
   app.use(compression());
-  // Файлы с ?v=<хеш> и шрифты не меняются — кешируем на год; остальное — на 7 дней (только production)
+  // Файлы с ?v=<хеш> и шрифты не меняются — кешируем на год; остальное — на 30 дней (только production)
   app.use(express.static(path.join(config.root, 'public'), {
-    maxAge: config.isProd ? '7d' : 0,
+    maxAge: config.isProd ? '30d' : 0,
     setHeaders: (res, file) => {
       if (config.isProd && (res.req.query.v || file.includes(`${path.sep}fonts${path.sep}`))) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');

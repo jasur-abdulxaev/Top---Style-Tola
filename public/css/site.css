@@ -200,6 +200,8 @@ p{margin:0 0 1em}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(180px,42vw,300px)}
   .cat-0,.cat-1,.cat-2,.cat-3{grid-column:auto;grid-row:auto}
   .cat-0{grid-column:1/-1}
+  .cats>.cat:last-child:nth-child(even){grid-column:1/-1}
+  .cat:not(.cat-0) .cat-name{left:14px;right:12px;bottom:12px;gap:8px;font-size:clamp(18px,4.6vw,24px);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
   .cat-name svg{opacity:1;transform:none;width:34px;height:34px;padding:8px}
 }
 
@@ -224,6 +226,7 @@ p{margin:0 0 1em}
 .quote-bg{position:absolute;inset:-12% 0;z-index:-2}
 .quote-bg img{width:100%;height:100%;object-fit:cover}
 .quote::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,43,50,.82),rgba(24,43,50,.25) 70%);z-index:-1}
+@media (max-width:760px){.quote::before{background:linear-gradient(0deg,rgba(24,43,50,.92) 0%,rgba(24,43,50,.72) 55%,rgba(24,43,50,.25) 100%)}}
 .quote-in{padding-block:clamp(64px,9vw,130px);width:100%}
 .quote blockquote{margin:0;font:italic 500 clamp(32px,4vw,62px)/1.06 var(--display);max-width:20ch;letter-spacing:-.01em}
 .quote-cap{margin:28px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
@@ -477,7 +480,8 @@ p{margin:0 0 1em}
 .foot-contacts a:hover,.foot-nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .foot-nav{display:grid;gap:9px;align-content:start;font-size:15px}
 .foot-word{margin:clamp(48px,7vw,96px) 0 0;font:italic 500 clamp(110px,24vw,360px)/.8 var(--display);letter-spacing:-.04em;color:var(--word);display:flex;align-items:baseline;gap:.08em;user-select:none}
-.foot-word span{font:500 clamp(14px,1.4vw,20px)/1 var(--sans);letter-spacing:0;color:rgba(255,255,255,.45);font-style:normal}
+.foot-word::before{content:attr(data-word)}
+.foot-word::after{content:attr(data-sub);font:500 clamp(14px,1.4vw,20px)/1 var(--sans);letter-spacing:0;color:rgba(255,255,255,.45);font-style:normal}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.5)}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr}.foot-contacts{grid-template-columns:1fr}}
 
@@ -499,7 +503,7 @@ p{margin:0 0 1em}
 .js .reveal-img img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.3s var(--ease-out),transform 1.8s var(--ease-out);transition-delay:var(--d,0ms)}
 .js .reveal-img.is-in img{clip-path:inset(0 0 0 0);transform:scale(1)}
 .js .hero-title .line>span{transform:translateY(105%);animation:lineUp 1.1s var(--ease-out) forwards;animation-delay:calc(var(--i) * 110ms + 150ms)}
-.js .hero-anim{opacity:0;transform:translateY(20px);animation:fadeUp 1s var(--ease-out) forwards;animation-delay:calc(var(--i) * 110ms + 200ms)}
+.js .hero-anim{opacity:.01;transform:translateY(20px);animation:fadeUp 1s var(--ease-out) forwards;animation-delay:calc(var(--i) * 110ms + 200ms)}
 .js .hero-main{animation:heroClip 1.6s var(--ease-out) .2s both}
 .js .hero-main img{animation:heroZoom 2.4s var(--ease-out) .2s both}
 .js .hero-small{animation:fadeIn 1.2s var(--ease-out) .9s both}

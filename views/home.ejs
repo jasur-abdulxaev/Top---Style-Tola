@@ -45,7 +45,7 @@
     <div class="cats">
       <% Object.entries(catalogMeta.categories).forEach(([k, c], i) => { %>
       <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog/' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
-        <span class="cat-img"><%- img(c.image, { sizes: i === 0 ? '(max-width: 640px) 92vw, (max-width: 1120px) 92vw, 50vw' : '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 25vw' }) %></span>
+        <span class="cat-img"><%- img(c.image, { sizes: i === 0 ? '(max-width: 900px) 92vw, 50vw' : '(max-width: 900px) 46vw, 25vw' }) %></span>
         <span class="cat-name"><%= t.pick(c.name) %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <% }) %>
@@ -100,7 +100,7 @@
     </div>
   </div>
   <div class="rail" data-rail tabindex="0" aria-label="<%= t('home.featuredTitle') %>">
-    <% for (const p of featured) { %><%- include('partials/product-card', { p }) %><% } %>
+    <% for (const p of featured) { %><%- include('partials/product-card', { p, cardSizes: '(max-width: 640px) 80vw, 520px' }) %><% } %>
   </div>
 </section>
 

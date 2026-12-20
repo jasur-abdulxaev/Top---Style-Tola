@@ -20,7 +20,7 @@
         <% for (const [k, c] of Object.entries(catalogMeta.categories)) { %><a href="<%= href('/' + lang + '/catalog/' + k) %>"><%= t.pick(c.name) %></a><% } %>
       </nav>
     </div>
-    <p class="foot-word" aria-hidden="true">Tola<span>textile</span></p>
+    <p class="foot-word" aria-hidden="true" data-word="Tola" data-sub="textile"></p>
     <div class="foot-bottom">
       <span>© <%= new Date().getFullYear() %> <%= t('company.name') %>. <%= t('footer.rights') %></span>
       <span><a href="<%= href('/' + lang + '/privacy') %>"><%= t('privacy.link') %></a> · <%= t('footer.photos') %> · <%= t('footer.demo') %></span>

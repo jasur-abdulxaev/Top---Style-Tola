@@ -81,7 +81,7 @@ test('maʼlumotlar: har bir kategoriya, mahsulot va xususiyat uch tilda', async 
 
 test('каталог и карточка товара', async () => {
   const cat = await (await get('/ru/catalog')).text();
-  assert.equal((cat.match(/class="card"/g) || []).length, db.products.all().filter((p) => p.active).length);
+  assert.equal((cat.match(/class="card[" ]/g) || []).length, db.products.all().filter((p) => p.active).length);
   const p = db.products.all()[0];
   const res = await get(`/uz/product/${p.slug}`);
   assert.equal(res.status, 200);

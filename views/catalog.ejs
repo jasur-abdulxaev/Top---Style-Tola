@@ -48,7 +48,7 @@
       <h2 class="sr-only"><%= t('catalog.productsHeading') %></h2>
       <p class="found" id="found" data-tpl="<%= t('catalog.found') %>" aria-live="polite"><%= t('catalog.found', { n: products.length }) %></p>
       <div class="grid grid-3" id="grid">
-        <% for (const p of products) { %><%- include('partials/product-card', { p }) %><% } %>
+        <% products.forEach((p, i) => { %><%- include('partials/product-card', { p, eager: i < 3, first: i === 0 }) %><% }) %>
       </div>
       <p class="empty" id="empty" hidden><%= t('catalog.empty') %></p>
     </div>

@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..');
 const src = path.join(root, 'public', 'img');
 const out = path.join(src, 'w');
-const WIDTHS = [480, 960, 1440, 2000, 2800];
+const WIDTHS = [480, 720, 960, 1440, 2000, 2800];
 
 await fs.mkdir(out, { recursive: true });
 // og-tola.jpg — ijtimoiy tarmoqlar uchun, JPEG holicha qoladi

@@ -140,8 +140,9 @@
   }
 
   // ---------- Каталог: мгновенная фильтрация ----------
-  const form = $('#filters');
-  if (form) {
+  const initCatalog = (keep) => {
+    const form = $('#filters');
+    if (!form) return;
     const cards = $$('#grid .card');
     const found = $('#found');
     const empty = $('#empty');
@@ -151,6 +152,14 @@
       ft.setAttribute('aria-expanded', String(open));
       form.classList.toggle('open', open);
     });
+    // Kategoriya almashganda tanlangan filtrlar va ochiq panel saqlanadi (yangi sahifada bor qiymatlar)
+    if (keep) {
+      for (const el of form.elements) {
+        if (el.type === 'checkbox') el.checked = keep.checked.includes(`${el.name}=${el.value}`);
+        else if (el.name && keep.values[el.name] !== undefined) el.value = keep.values[el.name];
+      }
+      if (keep.open && ft) { ft.setAttribute('aria-expanded', 'true'); form.classList.add('open'); }
+    }
 
     const apply = () => {
       const fd = new FormData(form);
@@ -177,6 +186,64 @@
     form.addEventListener('reset', () => setTimeout(apply));
     form.addEventListener('submit', (e) => e.preventDefault());
     apply();
+  };
+  initCatalog();
+
+  // Kategoriyalar — alohida SEO-sahifalar, lekin bosilganda sahifa qayta yuklanmaydi:
+  // kontent joyida almashadi, URL va sarlavha yangilanadi, ekran oʻz joyida qoladi.
+  const main = $('#main');
+  const swapPage = async (url, anchorHref, push) => {
+    const form = $('#filters');
+    const keep = form && {
+      checked: $$('input[type=checkbox]:checked', form).map((el) => `${el.name}=${el.value}`),
+      values: Object.fromEntries($$('input[type=number]', form).map((el) => [el.name, el.value])),
+      open: form.classList.contains('open'),
+    };
+    const anchor = anchorHref && $(`.cat-links a[href="${CSS.escape(anchorHref)}"]`);
+    const before = anchor ? anchor.getBoundingClientRect().top : null;
+    let doc;
+    try {
+      const res = await fetch(url, { headers: { Accept: 'text/html' } });
+      if (!res.ok) throw new Error(res.status);
+      doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    } catch { location.href = url; return; }
+    const next = doc.getElementById('main');
+    if (!next) { location.href = url; return; }
+    main.innerHTML = next.innerHTML;
+    document.title = doc.title;
+    for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:url"]', 'meta[property="og:image"]']) {
+      const a = $(sel); const b = doc.querySelector(sel);
+      if (a && b) a.replaceWith(b.cloneNode(true));
+    }
+    $$('link[rel="alternate"][hreflang]').forEach((l) => l.remove());
+    const head = document.head;
+    doc.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => head.append(l.cloneNode(true)));
+    const ml = $('.lm-list'); const nl = doc.querySelector('.lm-list');
+    if (ml && nl) ml.innerHTML = nl.innerHTML;
+    $$('[data-reveal], .reveal-img', main).forEach((el) => el.classList.add('is-in'));
+    if (push) history.pushState({ catalog: true }, '', url);
+    initCatalog(keep);
+    const after = $(`.cat-links a[href="${CSS.escape(anchorHref || '')}"]`);
+    if (after && before !== null) {
+      const dy = after.getBoundingClientRect().top - before;
+      if (Math.abs(dy) > 1) {
+        if (window.__tolaLenis) window.__tolaLenis.scrollTo(scrollY + dy, { immediate: true });
+        else scrollBy(0, dy);
+      }
+    }
+    $('.cat-links a[aria-current="page"]')?.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('tola:swap'));
+  };
+  if (main && window.fetch && window.DOMParser && history.pushState) {
+    main.addEventListener('click', (e) => {
+      const a = e.target.closest('.cat-links a');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); return; }
+      e.preventDefault();
+      swapPage(a.href, a.getAttribute('href'), true);
+    });
+    if ($('#filters')) history.replaceState({ catalog: true }, '');
+    addEventListener('popstate', (e) => { if (e.state?.catalog) swapPage(location.href, null, false); });
   }
 
   // ---------- Галерея товара ----------

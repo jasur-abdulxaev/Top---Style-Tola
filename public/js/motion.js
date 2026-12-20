@@ -5,6 +5,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { gsap, ScrollTrigger, Lenis } = window;
+  document.addEventListener('tola:swap', () => ScrollTrigger?.refresh());
   if (reduce || !gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,6 +17,7 @@
   let lenis = null;
   if (Lenis) {
     lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: true });
+    window.__tolaLenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -118,7 +120,7 @@
   const quote = document.querySelector('.quote blockquote');
   if (quote) {
     splitWords(quote);
-    gsap.fromTo($$('.w > span', quote), { opacity: 0.16 }, {
+    gsap.fromTo($$('.w > span', quote), { opacity: 0.3 }, {
       opacity: 1, ease: 'none', stagger: 0.08,
       scrollTrigger: { trigger: quote, start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
     });

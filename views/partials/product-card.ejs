@@ -1,7 +1,8 @@
-<article class="card" data-reveal data-category="<%= p.category %>" data-fabric="<%= p.fabric %>" data-composition="<%= p.composition %>" data-density="<%= p.density ?? '' %>" data-sizes="<%= p.sizes.join('|') %>" data-colors="<%= p.colors.join('|') %>">
+<article class="card<% if (typeof eager !== 'undefined' && eager) { %> is-in<% } %>"<% if (!(typeof eager !== 'undefined' && eager)) { %> data-reveal<% } %> data-category="<%= p.category %>" data-fabric="<%= p.fabric %>" data-composition="<%= p.composition %>" data-density="<%= p.density ?? '' %>" data-sizes="<%= p.sizes.join('|') %>" data-colors="<%= p.colors.join('|') %>">
   <a class="card-img" href="<%= href('/' + lang + '/product/' + p.slug) %>" tabindex="-1" aria-hidden="true">
-    <%- img(p.images[0], { sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 520px' }) %>
-    <% if (p.images[1]) { %><%- img(p.images[1], { cls: 'card-alt', sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 520px' }) %><% } %>
+    <% const cs = typeof cardSizes !== 'undefined' ? cardSizes : '(max-width: 560px) 92vw, (max-width: 1100px) 46vw, 520px'; const eagerImg = typeof eager !== 'undefined' && eager; %>
+    <%- img(p.images[0], { sizes: cs, lazy: !eagerImg, priority: eagerImg && typeof first !== 'undefined' && first }) %>
+    <% if (p.images[1]) { %><%- img(p.images[1], { cls: 'card-alt', sizes: cs }) %><% } %>
     <span class="tag"><%= t.meta('categories', p.category) %></span>
   </a>
   <div class="card-body">
