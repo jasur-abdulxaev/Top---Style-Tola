@@ -30,7 +30,9 @@ export const IMAGES = {
   'knit-stack.jpg': 4440574,         // стопка трикотажа (футер)
   'fabric-color-1.jpg': 6461401,
   'fabric-dyed-rolls.jpg': 18359545,  // рулоны окрашенной ткани
-  'yarn-1.jpg': 39351271,
+  'yarn-cones.jpg': 5271312,          // белые бобины хлопковой пряжи
+  'yarn-winding.jpg': 6717035,        // бобины на мотальной машине
+  'fabric-shelf.jpg': 36226275,       // рулоны ткани на стеллажах
   'uz-factory.jpg': 38357014,
   'sewing-1.jpg': 31591493,
   'cotton-field.jpg': 13924870,
@@ -47,7 +49,7 @@ for (const [file, id] of Object.entries(IMAGES)) {
   const out = path.join(dir, file);
   if (!force && await fs.stat(out).then((s) => s.size > 10_000, () => false)) { ok += 1; continue; }
   try {
-    const res = await fetch(url(id, /^(hero|linen-roll|cotton-field)/.test(file) ? 2200 : 1400), { signal: AbortSignal.timeout(30_000) });
+    const res = await fetch(url(id, file === 'cotton-field.jpg' ? 3000 : 2000), { signal: AbortSignal.timeout(30_000) });
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !type.startsWith('image/')) throw new Error(`HTTP ${res.status} ${type}`);
     await fs.writeFile(out, Buffer.from(await res.arrayBuffer()));

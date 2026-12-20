@@ -45,7 +45,7 @@
     <div class="cats">
       <% Object.entries(catalogMeta.categories).forEach(([k, c], i) => { %>
       <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog/' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
-        <span class="cat-img"><%- img(c.image, { sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 25vw' }) %></span>
+        <span class="cat-img"><%- img(c.image, { sizes: i === 0 ? '(max-width: 640px) 92vw, (max-width: 1120px) 92vw, 50vw' : '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 25vw' }) %></span>
         <span class="cat-name"><%= t.pick(c.name) %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <% }) %>
@@ -77,7 +77,7 @@
 </section>
 
 <section class="quote">
-  <figure class="quote-bg" data-parallax="0.12"><%- img('cotton-field.jpg') %></figure>
+  <figure class="quote-bg" data-parallax="0.12"><%- img('cotton-field.jpg', { sizes: '100vw' }) %></figure>
   <div class="wrap quote-in" data-reveal>
     <span class="quote-mark" aria-hidden="true"></span>
     <blockquote><%= t('home.storyQuote') %></blockquote>

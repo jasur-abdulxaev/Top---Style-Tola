@@ -206,7 +206,7 @@ test('скорость: сжатие, адаптивные фото, верси�
   const res = await get('/uz', { headers: { 'accept-encoding': 'gzip' } });
   assert.equal(res.headers.get('content-encoding'), 'gzip');
   const html = await (await get('/uz/catalog')).text();
-  assert.match(html, /srcset="\/img\/w\/[\w-]+-480\.webp 480w/);
+  assert.match(html, /srcset="\/img\/w\/[\w-]+-480\.webp\?v=[0-9a-f]{8} 480w/);
   assert.match(html, /href="\/css\/site\.css\?v=[0-9a-f]{8}"/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
   assert.equal((await get('/fonts/manrope-latin-498cf8.woff2')).status, 200);

@@ -32,7 +32,7 @@ export function imgTag(href, file, { sizes = '100vw', alt = '', cls = '', lazy =
   const parts = [];
   if (m) {
     const base = file.replace(/\.\w+$/, '');
-    const url = (w) => href(`/img/w/${base}-${w}.webp`);
+    const url = (w) => href(`/img/w/${base}-${w}.webp`) + (m.v ? `?v=${m.v}` : '');
     const mid = m.widths.filter((w) => w <= 960).at(-1) || m.widths[0];
     parts.push(`src="${url(mid)}"`, `srcset="${m.widths.map((w) => `${url(w)} ${w}w`).join(', ')}"`, `sizes="${sizes}"`,
       `width="${m.w}"`, `height="${m.h}"`);

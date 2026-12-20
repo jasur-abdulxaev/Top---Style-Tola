@@ -161,7 +161,7 @@
       }
     },
     "fabrics": {
-      "image": "rolls-1.jpg",
+      "image": "fabric-shelf.jpg",
       "name": {
         "ru": "Хлопковые ткани",
         "uz": "Paxta matolari",
@@ -201,7 +201,7 @@
       }
     },
     "knit": {
-      "image": "knit-1.jpg",
+      "image": "knit-tees.jpg",
       "name": {
         "ru": "Трикотажное полотно",
         "uz": "Trikotaj mato",
@@ -281,7 +281,7 @@
       }
     },
     "yarn": {
-      "image": "yarn-1.jpg",
+      "image": "yarn-cones.jpg",
       "name": {
         "ru": "Хлопковая пряжа",
         "uz": "Paxta ipi",
