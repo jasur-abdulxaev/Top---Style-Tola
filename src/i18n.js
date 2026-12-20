@@ -9,6 +9,9 @@ const dicts = Object.fromEntries(
   ]),
 );
 
+/** Til nomlari oʻz tilida: { uz: 'Oʻzbekcha', ru: 'Русский', en: 'English' } */
+export const langNames = Object.fromEntries(config.languages.map((l) => [l, dicts[l].langName]));
+
 export const catalogMeta = JSON.parse(
   fs.readFileSync(path.join(config.root, 'data', 'seed', 'catalog-meta.json'), 'utf8'),
 );

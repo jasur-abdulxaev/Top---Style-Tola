@@ -1,6 +1,6 @@
 import express from 'express';
 import { config } from '../config.js';
-import { catalogMeta, formatPrice, translator } from '../i18n.js';
+import { catalogMeta, formatPrice, translator, langNames } from '../i18n.js';
 import { breadcrumbLd, faqLd, itemListLd, llmsTxt, organizationLd, productLd, robotsTxt, sitemapXml, websiteLd } from '../seo.js';
 import { assetVersion, imgTag } from '../images.js';
 import { site } from '../site.js';
@@ -35,7 +35,7 @@ function locals(req, res, lang, extra) {
   const t = translator(lang);
   const restPath = req.path.replace(new RegExp(`^/(${LANGS.join('|')})(?=/|$)`), '');
   return {
-    lang, t, site, config, catalogMeta, LANGS,
+    lang, t, site, config, catalogMeta, LANGS, langNames,
     fmt: (n) => formatPrice(n, lang),
     img: (file, opts) => imgTag(res.locals.href, file, opts),
     asset: (file) => res.locals.href(assetVersion(file)),

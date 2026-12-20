@@ -89,17 +89,41 @@ p{margin:0 0 1em}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
 .top-act{display:flex;align-items:center;gap:14px;margin-left:auto}
-.langs{display:flex;gap:2px}
-.langs a{min-width:40px;min-height:40px;display:grid;place-items:center;font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);border-radius:3px;transition:color .2s,background .2s}
-.langs a:hover{color:var(--ink)}
-.langs a[aria-current]{color:var(--ink);background:var(--paper)}
+/* Til tanlagich: faqat joriy til, bosilganda roʻyxat ochiladi (<details> — JS boʻlmasa ham ishlaydi) */
+.lang-menu{position:relative}
+.lang-menu summary{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 9px;border-radius:999px;list-style:none;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink);box-shadow:inset 0 0 0 1px transparent;transition:background-color .25s,box-shadow .25s;user-select:none}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary:hover,.lang-menu[open] summary{box-shadow:inset 0 0 0 1px var(--line);background:var(--paper)}
+.lm-globe{width:17px;height:17px;fill:none;stroke:var(--ornament);stroke-width:1.5}
+.lm-chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .3s var(--ease)}
+.lang-menu[open] .lm-chev{transform:rotate(180deg)}
+.lm-list{position:absolute;right:0;top:calc(100% + 10px);z-index:70;min-width:196px;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.lang-menu[open] .lm-list{animation:lmIn .28s var(--ease-out)}
+@keyframes lmIn{from{opacity:0;transform:translateY(-6px)}}
+.lm-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;transition:background-color .2s}
+.lm-list a:hover{background:var(--paper)}
+.lm-c{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.lm-list a[aria-current]{font-weight:600}
+.lm-list a[aria-current] .lm-c{color:var(--ink)}
+.lm-list a[aria-current]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);order:-1;margin-right:-6px}
+.lm-list a[aria-current] .lm-name{margin-right:auto}
+/* Sarlavhadagi asosiy tugma: pill, oltin doiradagi strelka */
+.top-cta{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 5px 0 20px;border-radius:999px;background:var(--navy);color:var(--ivory);text-decoration:none;font-size:14.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--navy);transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s}
+.tc-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);transition:transform .45s var(--ease-out)}
+.tc-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease-out)}
+.top-cta:hover{background:#0E1B20}
+.top-cta:hover .tc-arrow{transform:scale(1.06)}
+.top-cta:hover .tc-arrow svg{transform:rotate(-45deg)}
+[data-theme=dark] .top-cta{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(200,166,107,.55)}
+[data-theme=dark] .top-cta:hover{background:rgba(200,166,107,.12);box-shadow:inset 0 0 0 1px var(--gold)}
 .theme-toggle{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
 .theme-toggle:hover{background:var(--paper)}
 .theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .theme-toggle .i-sun{display:none}
 [data-theme=dark] .theme-toggle .i-sun{display:block}
 [data-theme=dark] .theme-toggle .i-moon{display:none}
-.phone{font-weight:500;text-decoration:none;white-space:nowrap}
+.phone{font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap;color:var(--ink);opacity:.85;transition:opacity .2s}
+.phone:hover{opacity:1}
 .burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;color:var(--ink)}
 .burger span{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
 .burger span:first-child{top:17px}.burger span:last-child{top:26px}
@@ -113,7 +137,7 @@ p{margin:0 0 1em}
   .nav a{font:500 30px/1.2 var(--display);padding:12px 0;border-bottom:1px solid var(--line)}
   .nav a::after{display:none}
 }
-@media (max-width:640px){.top-act .btn{display:none}.top-act{gap:2px}.logo-sub{display:none}.top-in{min-height:68px;gap:10px}.nav{top:68px}.logo-word{font-size:28px}}
+@media (max-width:640px){.top-act .top-cta{display:none}.top-act{gap:2px}.logo-sub{display:none}.top-in{min-height:68px;gap:10px}.nav{top:68px}.logo-word{font-size:28px}}
 
 /* Hero */
 .hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}

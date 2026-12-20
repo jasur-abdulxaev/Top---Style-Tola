@@ -28,6 +28,15 @@
   });
   syncToggle();
 
+  // ---------- Til menyusi: tashqariga bosilganda, Esc yoki aylantirishda yopiladi ----------
+  const langMenu = $('[data-lang-menu]');
+  if (langMenu) {
+    const close = () => { if (langMenu.open) langMenu.open = false; };
+    document.addEventListener('click', (e) => { if (!langMenu.contains(e.target)) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && langMenu.open) { close(); langMenu.querySelector('summary').focus(); } });
+    addEventListener('scroll', close, { passive: true });
+  }
+
   // ---------- Шапка: тень, скрытие при прокрутке вниз, мобильное меню ----------
   const top = $('#top');
   const burger = $('#burger');
