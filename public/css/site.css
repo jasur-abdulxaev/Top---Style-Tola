@@ -528,3 +528,24 @@ p{margin:0 0 1em}
 .cat-seo-text p{font-size:17px;line-height:1.7;margin:0 0 18px;max-width:62ch}
 .cat-seo-text .btn{margin-top:14px}
 @media (max-width:900px){.cat-seo-in{grid-template-columns:1fr}}
+
+/* ---------- Kinematik qatlam (motion.js: GSAP + ScrollTrigger + Lenis) ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+/* Sarlavha soʻzlari niqob ostidan */
+.words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.words .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--wi,0) * 45ms + 80ms)}
+.words.words-in .w>span{transform:none}
+/* Toʻquv ochilishi: tanda iplari */
+.js.motion .weave img{clip-path:none;transition:none}
+.weave{position:relative;overflow:hidden}
+.weave-strips{position:absolute;inset:0;display:flex;pointer-events:none;z-index:1}
+.weave-strips i{flex:1;margin-right:-1px;background:var(--strip,var(--bg));will-change:transform}
+.weave-strips i:nth-child(odd){box-shadow:inset -1px 0 0 rgba(200,166,107,.5)}
+/* Ishlab chiqarish: oltin ip */
+.story-index{position:relative;isolation:isolate}
+.story-thread{position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--gold);transform-origin:50% 0;z-index:-1}
+.motion .hero-copy{will-change:transform,opacity}
+.motion .cat-img img{will-change:transform}
+@media (prefers-reduced-motion:reduce){.words .w>span{transform:none;transition:none}.weave-strips{display:none}}

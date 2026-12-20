@@ -10,7 +10,8 @@ const out = path.join(src, 'w');
 const WIDTHS = [480, 960, 1600];
 
 await fs.mkdir(out, { recursive: true });
-const files = (await fs.readdir(src)).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
+// og-tola.jpg — ijtimoiy tarmoqlar uchun, JPEG holicha qoladi
+const files = (await fs.readdir(src)).filter((f) => /\.(jpe?g|png)$/i.test(f) && !f.startsWith("og-")).sort();
 const manifest = {};
 let before = 0; let after = 0;
 for (const file of files) {

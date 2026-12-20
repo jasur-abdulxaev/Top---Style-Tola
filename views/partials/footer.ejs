@@ -29,5 +29,9 @@
 </footer>
 <script nonce="<%= nonce %>">window.I18N = <%- JSON.stringify(t('form')).replace(/</g, '\\u003c') %>;</script>
 <script src="<%= asset('/js/site.js') %>" defer></script>
+<script src="<%= asset('/vendor/gsap.min.js') %>" defer></script>
+<script src="<%= asset('/vendor/ScrollTrigger.min.js') %>" defer></script>
+<script src="<%= asset('/vendor/lenis.min.js') %>" defer></script>
+<script src="<%= asset('/js/motion.js') %>" defer></script>
 </body>
 </html>

@@ -79,10 +79,19 @@ copy .env.example .env
 - **Kunduzgi / tungi rejim:** sarlavhadagi oy/quyosh tugmasi. Birinchi kirishda tizim sozlamasiga
   (`prefers-color-scheme`) moslashadi, tanlov `localStorage` da saqlanadi. Mavzu sahifa chizilishidan oldin
   qo'llanadi — oq «miltillash» bo'lmaydi.
-- **Uslub:** muharrirlik (editorial) uslubi — Cormorant (sarlavhalar) + Onest (matn), oq / indigo `#1f2a6b` /
-  ro'yan qizil `#b4343f`. Animatsiyalar: sarlavha qatorlarining chiqishi, rasmlarning «parda» bilan ochilishi,
-  parallaks, mato nomlari yuguruvchi qatori, ishlab chiqarish bosqichlari (sticky), mahsulotlar karuseli.
-  `prefers-reduced-motion` yoqilgan bo'lsa barcha animatsiyalar o'chadi.
+- **Uslub:** premium muharrirlik uslubi. Palitra: deep navy `#182B32`, silk gold `#C8A66B`, ivory `#F3EFE5`,
+  burgundy `#873F43`, charcoal `#242424`, white. Shriftlar: Cormorant Garamond (sarlavhalar) + Manrope
+  (navigatsiya, matn, interfeys) — `public/fonts` da lokal.
+- **Animatsiyalar (kinematik qatlam, `public/js/motion.js`):** GSAP + ScrollTrigger + Lenis, `public/vendor`
+  da lokal (CDN yoʻq, litsenziyalar — `public/vendor/LICENSES.md`, yangilash — `npm run vendor`):
+  silliq aylantirish (faqat sichqoncha/tachpad), sarlavha soʻzlarining niqob ostidan chiqishi, rasmlarning
+  «toʻquv» ochilishi (tanda iplari navbat bilan tortiladi), iqtibos soʻzlarining aylantirish bilan boʻyalishi,
+  ishlab chiqarish bosqichlari boʻylab oltin ip, raqamlar sanalishi, kategoriya rasmlarining parallaksi,
+  yuguruvchi qatorning aylantirish tezligiga javobi, asosiy tugmalarning kursorga tortilishi.
+  Kutubxona yuklanmasa yoki `prefers-reduced-motion` yoqilgan boʻlsa — oddiy CSS-animatsiyalar / statik koʻrinish.
+- **Hamkorlik boʻlimi (bosh sahifa oxiri):** manzil, telefon, email, Telegram, Instagram, Google Maps (bosilganda
+  yuklanadi — tezlik va maxfiylik uchun) va yoʻnalish tanlanadigan hamkorlik soʻrovi formasi
+  (`type: partner`, `segment`: retail / horeca / brand / export) — Telegram, Google-jadval, CSV va admin-panelda koʻrinadi.
 - **Milliy ruh (me'yorida):** atlas/adrasdagi **abr (ikat)** naqshi — bo'lim ajratgichlari va futer chegarasida;
   **suzani** gul-rozetkasi — logotip, favicon, iqtibos bloki va fonda sekin aylanuvchi bezak; **paxta guli** —
   ikonkalar (ishlab chiqarish bosqichlari, HoReCa ro'yxati, yuguruvchi qator). Naqshlar SVG (`public/img/orn/`),
@@ -106,8 +115,8 @@ Bot long polling orqali ishlaydi — lokal kompyuterda ham ishlaydi, ochiq domen
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sh.getLastRow() === 0) sh.appendRow(['ID','Sana','Status','Turi','Ism','Telefon','Kompaniya','Mahsulot','Hajm','Izoh','Til','Sahifa']);
-  sh.appendRow([d.id, d.createdAt, d.status, d.type, d.name, d.phone, d.company, d.product, d.quantity, d.message, d.lang, d.page]);
+  if (sh.getLastRow() === 0) sh.appendRow(['ID','Sana','Status','Turi','Yoʻnalish','Ism','Telefon','Kompaniya','Mahsulot','Hajm','Izoh','Til','Sahifa']);
+  sh.appendRow([d.id, d.createdAt, d.status, d.type, d.segment, d.name, d.phone, d.company, d.product, d.quantity, d.message, d.lang, d.page]);
   return ContentService.createTextOutput('ok');
 }
 ```

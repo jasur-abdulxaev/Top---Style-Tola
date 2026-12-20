@@ -107,6 +107,16 @@ test('заявка: валидация и сохранение', async () => {
   assert.equal(lead.name, 'Иван');
 });
 
+test('animatsiya qatlami: lokal GSAP/Lenis, motion.js, litsenziyalar', async () => {
+  const html = await (await get('/uz')).text();
+  for (const f of ['/vendor/gsap.min.js', '/vendor/ScrollTrigger.min.js', '/vendor/lenis.min.js', '/js/motion.js']) {
+    assert.match(html, new RegExp(f.replace(/[./]/g, (c) => `\\${c}`) + '\\?v='));
+    assert.equal((await get(f)).status, 200);
+  }
+  assert.doesNotMatch(html, /cdn\.|unpkg|jsdelivr/);
+  assert.equal((await get('/vendor/LICENSES.md')).status, 200);
+});
+
 test('hamkorlik: kontaktlar, xarita, segmentli soʻrov', async () => {
   for (const lang of ['uz', 'ru']) {
     const res = await get(`/${lang}`);
