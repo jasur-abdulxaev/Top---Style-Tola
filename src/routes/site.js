@@ -119,7 +119,7 @@ pages.get('/:lang/product/:slug', (req, res, next) => {
     .concat(activeProducts().filter((x) => x.id !== p.id && x.category !== p.category && x.featured))
     .slice(0, 3);
   const v = locals(req, res, lang, {
-    title: `${t.pick(p.name)} — ${t('catalog.priceFrom', { price: formatPrice(p.priceFrom, lang), unit: t.meta('units', p.unit) })} | ${t('company.name')}`,
+    title: `${t.pick(p.name)} ${t('product.titleSuffix')} — ${t('company.name')}`,
     description: t.pick(p.desc).slice(0, 160),
     page: 'product', product: p, related, ogImage: `/img/${p.images[0]}`,
   });

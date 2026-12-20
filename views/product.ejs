@@ -35,9 +35,9 @@
           <div><dt><%= t('product.composition') %></dt><dd><%= t.meta('compositions', p.composition) %></dd></div>
           <% if (p.density) { %><div><dt><%= t('product.density') %></dt><dd><%= p.density %> <%= t('product.gsm') %></dd></div><% } %>
           <% if (p.width) { %><div><dt><%= t('product.width') %></dt><dd><%= p.width %> <%= t('product.cm') %></dd></div><% } %>
-          <div><dt><%= t('product.sizes') %></dt><dd class="size-list"><% for (const s of p.sizes) { %><span><%= s %></span><% } %></dd></div>
-          <div><dt><%= t('product.colors') %></dt><dd class="swatches swatches-lg"><% for (const c of p.colors) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %><span><%= p.colors.map((c) => t.meta('colors', c)).join(', ') %></span></dd></div>
-          <div><dt><%= t('product.minOrder') %></dt><dd><%= fmt(p.minOrder) %> <%= unit %></dd></div>
+          <div><dt><%= t('product.sizes') %></dt><dd class="size-list"><% for (const s of p.sizes) { %><span><%= t.size(s) %></span><% } %></dd></div>
+          <div><dt><%= t('product.colors') %></dt><dd class="swatches swatches-lg"><% for (const c of p.colors) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %><span><%= t.list('colors', p.colors) %></span></dd></div>
+          <div><dt><%= t('product.minOrder') %></dt><dd><%= fmt(p.minOrder) %> <%= t.unitN(p.minOrder, p.unit) %></dd></div>
         </dl>
       </div>
     </div>

@@ -53,8 +53,8 @@ export function productLd(p, lang) {
     image: p.images.map((i) => abs(`/img/${i}`)),
     brand: { '@type': 'Brand', name: t('company.name') },
     manufacturer: { '@id': abs('/#organization') },
-    color: p.colors.map((c) => t.meta('colors', c)).join(', '),
-    size: p.sizes.join(', '),
+    color: t.list('colors', p.colors),
+    size: p.sizes.map((s) => t.size(s)).join(', '),
     additionalProperty: [
       { '@type': 'PropertyValue', name: t('product.fabric'), value: t.meta('fabrics', p.fabric) },
       p.density && { '@type': 'PropertyValue', name: t('product.density'), value: p.density, unitText: 'g/m²' },
@@ -129,7 +129,7 @@ export function llmsTxt() {
 - Минимальный заказ: постельное бельё от 50 комплектов, полотенца от 100 шт., ткани от 1000 м, полотно и пряжа от 300 кг
 - Сроки: со склада 3–5 дней, под заказ 10–21 день
 - Доставка: по Узбекистану, в Казахстан, Кыргызстан, Таджикистан, Россию
-- Сертификаты: O'zstandart, OEKO-TEX Standard 100, сертификат происхождения СТ-1
+- Сертификаты: Oʻzstandart, OEKO-TEX Standard 100, сертификат происхождения СТ-1
 - Контакты: ${site.phone}, Telegram @${site.telegram}, ${site.email}
 - Адрес: ${t('company.address')}
 - Языки сайта: узбекский, русский
@@ -140,7 +140,7 @@ ${cat('ru')}
 ## Товары
 ${products.map((p) => `- [${p.name.ru}](${abs(`/ru/product/${p.slug}`)}): ${t.meta('fabrics', p.fabric)}, ${t.meta('compositions', p.composition)}${p.density ? `, ${p.density} г/м²` : ''}; мин. заказ ${p.minOrder} ${t.meta('units', p.unit)}; цена от ${p.priceFrom} сум`).join('\n')}
 
-## O'zbekcha
+## Oʻzbekcha
 - [Bosh sahifa](${abs('/uz')}) — ${tu('company.tagline')}
 - [Katalog](${abs('/uz/catalog')})
 ${cat('uz')}

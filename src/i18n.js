@@ -26,8 +26,29 @@ export function translator(lang) {
   /** Берёт значение из объекта вида { uz, ru } */
   t.pick = (obj) => (obj && typeof obj === 'object' ? obj[lang] || obj[config.defaultLang] || '' : obj || '');
   t.meta = (group, key) => t.pick(catalogMeta[group]?.[key]?.name) || key;
+  /** Подпись размера: «1,5-спальный», «Yevro»; неизвестный ключ выводится как есть (30×50, S, Ne 30/1) */
+  t.size = (key) => t.pick(catalogMeta.sizes?.[key]?.name) || key;
+  /** Единица после числа: в русском — по правилам склонения (50 комплектов) */
+  t.unitN = (n, unit) => {
+    const forms = catalogMeta.units?.[unit]?.forms?.[lang];
+    return forms ? plural(n, forms) : t.meta('units', unit);
+  };
+  /** Перечисление внутри предложения: первое слово с заглавной, остальные строчные */
+  t.list = (group, keys) => keys.map((k, i) => {
+    const s = t.meta(group, k);
+    return i ? s.charAt(0).toLocaleLowerCase(lang) + s.slice(1) : s;
+  }).join(', ');
   return t;
 }
+
+/** Русское склонение после числа: [один, два-четыре, много] */
+export const plural = (n, [one, few, many]) => {
+  const a = Math.abs(n) % 100; const b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b === 1) return one;
+  if (b >= 2 && b <= 4) return few;
+  return many;
+};
 
 export const formatPrice = (n, lang) =>
   new Intl.NumberFormat('ru-RU').format(n).replace(/\u00a0|\u202f/g, ' ');

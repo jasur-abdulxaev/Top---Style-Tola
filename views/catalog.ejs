@@ -36,7 +36,7 @@
       </fieldset>
       <fieldset>
         <legend><%= t('catalog.size') %></legend>
-        <div class="chips"><% for (const k of facets.size) { %><label class="chip"><input type="checkbox" name="size" value="<%= k %>"><span><%= k %></span></label><% } %></div>
+        <div class="chips"><% for (const k of facets.size) { %><label class="chip"><input type="checkbox" name="size" value="<%= k %>"><span><%= t.size(k) %></span></label><% } %></div>
       </fieldset>
       <fieldset>
         <legend><%= t('catalog.color') %></legend>
@@ -45,6 +45,7 @@
       <button class="btn btn-line btn-sm" type="reset"><%= t('catalog.reset') %></button>
     </form>
     <div>
+      <h2 class="sr-only"><%= t('catalog.productsHeading') %></h2>
       <p class="found" id="found" data-tpl="<%= t('catalog.found') %>" aria-live="polite"><%= t('catalog.found', { n: products.length }) %></p>
       <div class="grid grid-3" id="grid">
         <% for (const p of products) { %><%- include('partials/product-card', { p }) %><% } %>

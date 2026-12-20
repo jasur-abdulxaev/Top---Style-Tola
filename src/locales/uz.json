@@ -1,10 +1,10 @@
 {
-  "langName": "O'zbekcha",
+  "langName": "Oʻzbekcha",
   "company": {
     "name": "TOLA Textile",
-    "tagline": "O'zbek paxtasidan tekstil — toladan tayyor mahsulotgacha",
+    "tagline": "Oʻzbek paxtasidan tekstil — toladan tayyor mahsulotgacha",
     "city": "Toshkent",
-    "address": "Toshkent sh., Yashnobod tumani, Tuzel ko'chasi, 12 (demo-manzil)",
+    "address": "Toshkent sh., Yashnobod tumani, Tuzel koʻchasi, 12 (demo-manzil)",
     "hours": "Du–Sha, 9:00–18:00"
   },
   "nav": {
@@ -18,16 +18,16 @@
     "menu": "Menyu"
   },
   "home": {
-    "metaTitle": "Ishlab chiqaruvchidan ulgurji tekstil, O'zbekiston — TOLA Textile",
-    "metaDesc": "Choyshab to'plamlari, maxra sochiqlar, paxta matolari va trikotaj mato Toshkentdagi ishlab chiqaruvchidan ulgurji. Minimal buyurtma 50 to'plamdan, yuklash 10 kundan, O'zbekiston va MDH bo'ylab yetkazib berish.",
-    "heroTitle": "O'zbek paxtasidan ulgurji tekstil",
-    "heroText": "Choyshab, sochiq va xalatlar tikamiz, mato va trikotaj polotno to'qiymiz. Do'konlar, mehmonxonalar va brendlar bilan ishlaymiz — sizning yorlig'ingiz ostida.",
+    "metaTitle": "Ishlab chiqaruvchidan ulgurji tekstil, Oʻzbekiston — TOLA Textile",
+    "metaDesc": "Choyshab, maxra sochiq, paxta matosi va trikotaj Toshkentdagi ishlab chiqaruvchidan ulgurji. 50 toʻplamdan, yuklash 10 kundan, MDH boʻylab yetkazish.",
+    "heroTitle": "Oʻzbek paxtasidan ulgurji tekstil",
+    "heroText": "Choyshab, sochiq va xalatlar tikamiz, paxta matosi va trikotaj toʻqiymiz. Doʻkonlar, mehmonxonalar va brendlar bilan ishlaymiz — sizning yorligʻingiz ostida.",
     "heroCta": "Ulgurji narxlarni olish",
-    "heroCta2": "Katalogni ko'rish",
+    "heroCta2": "Katalogni koʻrish",
     "facts": [
       {
-        "value": "50 dan",
-        "label": "to'plam — minimal buyurtma"
+        "value": "50",
+        "label": "toʻplam — minimal buyurtma"
       },
       {
         "value": "10–21",
@@ -35,27 +35,27 @@
       },
       {
         "value": "100%",
-        "label": "o'zbek paxtasi"
+        "label": "oʻzbek paxtasi"
       }
     ],
     "categoriesTitle": "Nimalar ishlab chiqaramiz",
-    "categoriesText": "Sakkiz yo'nalish — ipdan qadoqlangan to'plamgacha.",
-    "productionTitle": "To'liq sikl: paxtadan qadoqlashgacha",
+    "categoriesText": "Sakkiz yoʻnalish — ipdan qadoqlangan toʻplamgacha.",
+    "productionTitle": "Toʻliq sikl: paxtadan qadoqlashgacha",
     "productionText": "Har bir bosqichni nazorat qilamiz, shuning uchun katta partiyalarda sifat va narx barqaror.",
     "steps": [
       {
         "title": "Paxta",
-        "text": "Farg'ona vodiysi va Xorazmdan uzun tolali paxta.",
+        "text": "Fargʻona vodiysi va Xorazmdan uzun tolali paxta.",
         "image": "cotton-field.jpg"
       },
       {
         "title": "Ip va mato",
-        "text": "Rieter va Picanol uskunalarida ip yigirish, mato va trikotaj to'qish.",
+        "text": "Rieter uskunalarida ip yigiramiz, Picanol dastgohlarida mato, Mayer & Cie mashinalarida trikotaj toʻqiymiz.",
         "image": "uz-factory.jpg"
       },
       {
-        "title": "Bo'yash",
-        "text": "Reaktiv bo'yoqlar, rang chidamliligi 4–5 ball.",
+        "title": "Boʻyash",
+        "text": "Reaktiv boʻyoqlar, rang chidamliligi 4–5 ball.",
         "image": "fabric-color-1.jpg"
       },
       {
@@ -67,19 +67,19 @@
     "featuredTitle": "Ulgurji xaridorlar orasida mashhur",
     "allProducts": "Butun katalog",
     "horecaTitle": "Mehmonxonalar va HoReCa uchun tekstil",
-    "horecaText": "Perkal to'plamlar, 600 g/m² sochiqlar va 90 °C da sanoat yuvishga chidaydigan xalatlar. Matraslaringiz o'lchamida tikamiz, logotip tushiramiz, qayta buyurtmalar uchun omborda zaxira saqlaymiz.",
+    "horecaText": "Perkal toʻplamlar, 600 g/m² sochiqlar va 90 °C da sanoat yuvishga chidaydigan xalatlar. Matraslaringiz oʻlchamida tikamiz, logotip tushiramiz, qayta buyurtmalar uchun omborda zaxira saqlaymiz.",
     "horecaPoints": [
       "Perkal 200 TC va satin 300 TC",
       "Logotip kashtasi va markirovka",
       "Qayta buyurtma uchun ombor zaxirasi",
-      "Namunalar bepul"
+      "Toshkent boʻylab namunalar bepul"
     ],
-    "horecaCta": "Namuna so'rash",
+    "horecaCta": "Namuna soʻrash",
     "termsTitle": "Ulgurji shartlar",
     "terms": [
       {
         "title": "Minimal buyurtma",
-        "text": "Choyshab — 50 to'plamdan, sochiq — 100 donadan, mato — 1000 m dan, polotno va ip — 300 kg dan."
+        "text": "Choyshab — 50 toʻplamdan, sochiq — 100 donadan, xalat — 50 donadan, mato — 1000 m dan, trikotaj mato va ip — 300 kg dan."
       },
       {
         "title": "Muddatlar",
@@ -87,26 +87,26 @@
       },
       {
         "title": "Yetkazib berish",
-        "text": "O'zbekiston bo'ylab 30 mln so'mdan bepul. Qozog'iston, Qirg'iziston, Rossiyaga — avto va temir yo'l."
+        "text": "Oʻzbekiston boʻylab 30 mln soʻmdan bepul. Qozogʻiston, Qirgʻiziston, Rossiyaga — avto va temir yoʻl."
       },
       {
         "title": "Hujjatlar",
-        "text": "O'zstandart muvofiqlik sertifikatlari, OEKO-TEX® Standard 100, ST-1 kelib chiqish sertifikati."
+        "text": "Oʻzstandart muvofiqlik sertifikatlari, OEKO-TEX® Standard 100, ST-1 kelib chiqish sertifikati."
       }
     ],
-    "sampleNote": "Kompaniya, manzil, narxlar va sertifikatlar — maket uchun namunaviy ma'lumotlar.",
-    "heroLabel": "Tekstil ishlab chiqaruvchi · Toshkent, 2012 yildan",
+    "sampleNote": "Kompaniya, manzil, narxlar va sertifikatlar — maket uchun namunaviy maʼlumotlar.",
+    "heroLabel": "Tekstil ishlab chiqaruvchi · Toshkent, 2012-yildan",
     "heroLines": [
-      "O'zbek paxtasidan",
+      "Oʻzbek paxtasidan",
       "ulgurji",
       "tekstil"
     ],
     "marqueeExtra": [
       "OEKO-TEX® Standard 100",
-      "Private label",
+      "Sizning brendingiz ostida",
       "MDHga eksport"
     ],
-    "storyQuote": "Paxta Farg'ona vodiysida teriladi. Uch haftadan so'ng u sizga to'plam, sochiq yoki mato o'rami bo'lib yetib boradi.",
+    "storyQuote": "Paxta Fargʻona vodiysida teriladi. Uch haftadan soʻng u sizga toʻplam, sochiq yoki mato oʻrami boʻlib yetib boradi.",
     "storyCaption": "Paxta dalasi, sentyabr",
     "termFigures": [
       "50+",
@@ -117,31 +117,32 @@
     "prev": "Oldingi",
     "next": "Keyingi",
     "scroll": "Aylantiring",
-    "samplesCaption": "Mato namunalarini Toshkent bo'ylab bepul yuboramiz"
+    "samplesCaption": "Mato namunalarini Toshkent boʻylab bepul yuboramiz"
   },
   "catalog": {
     "metaTitle": "Ulgurji tekstil katalogi: choyshab, sochiq, mato — TOLA Textile",
-    "metaDesc": "Ishlab chiqaruvchidan tekstil katalogi: mato, tarkib, zichlik, o'lcham va rang bo'yicha filtrlar. Ulgurji narxlar so'mda.",
+    "metaDesc": "Ishlab chiqaruvchidan tekstil katalogi: mato, tarkib, zichlik, oʻlcham va rang boʻyicha filtrlar. Ulgurji narxlar soʻmda.",
     "title": "Katalog",
-    "intro": "Mahsulotni mato, tarkib, zichlik, o'lcham va rang bo'yicha tanlang. Narxlar ulgurji, so'mda.",
+    "intro": "Mahsulotni mato, tarkib, zichlik, oʻlcham va rang boʻyicha tanlang. Narxlar ulgurji, soʻmda.",
     "filters": "Filtrlar",
     "category": "Kategoriya",
     "fabric": "Mato",
     "composition": "Tarkib",
     "density": "Zichlik, g/m²",
-    "size": "O'lcham",
+    "size": "Oʻlcham",
     "color": "Rang",
     "all": "Barchasi",
     "from": "dan",
     "to": "gacha",
     "reset": "Tozalash",
     "found": "Topildi: {n}",
-    "empty": "Hech narsa topilmadi. Filtrlarni o'zgartiring.",
-    "showFilters": "Filtrlarni ko'rsatish",
-    "priceFrom": "{price} so'mdan / {unit}",
+    "empty": "Hech narsa topilmadi. Filtrlarni oʻzgartiring.",
+    "showFilters": "Filtrlarni koʻrsatish",
+    "priceFrom": "{price} soʻmdan / {unit}",
     "minOrder": "Min. buyurtma: {n} {unit}",
     "aboutLabel": "Ulgurji xaridorlar uchun",
-    "requestCta": "Ulgurji narxlarni olish"
+    "requestCta": "Ulgurji narxlarni olish",
+    "productsHeading": "Mahsulotlar"
   },
   "product": {
     "specs": "Xususiyatlari",
@@ -149,25 +150,26 @@
     "composition": "Tarkib",
     "density": "Zichlik",
     "width": "Mato eni",
-    "sizes": "O'lchamlar",
+    "sizes": "Oʻlchamlar",
     "colors": "Ranglar",
     "minOrder": "Minimal buyurtma",
     "price": "Ulgurji narx",
-    "priceNote": "Narx hajm va qadoqlashga bog'liq. Aniq hisob — arizaga javoban.",
-    "request": "Ulgurji narxni so'rash",
-    "related": "O'xshash mahsulotlar",
+    "priceNote": "Narx hajm va qadoqlashga bogʻliq. Aniq hisob — arizaga javoban.",
+    "request": "Ulgurji narxni soʻrash",
+    "related": "Oʻxshash mahsulotlar",
     "cm": "sm",
     "gsm": "g/m²",
     "prev": "Oldingi rasm",
     "next": "Keyingi rasm",
-    "photo": "Rasm {n}"
+    "photo": "Rasm {n}",
+    "titleSuffix": "ulgurji"
   },
   "faq": {
     "title": "Savol-javoblar",
     "items": [
       {
         "q": "Minimal ulgurji buyurtma hajmi qancha?",
-        "a": "Choyshab to'plamlari — 50 to'plamdan, sochiq va xalatlar — 50–100 donadan, matolar — 1000 metrdan, trikotaj polotno va ip — 300 kg dan. Birinchi buyurtma uchun sinov partiyasi mumkin."
+        "a": "Choyshab toʻplamlari — 50 toʻplamdan, sochiqlar — 100 donadan, xalatlar — 50 donadan, matolar — 1000 metrdan, trikotaj mato va ip — 300 kg dan. Birinchi buyurtma uchun sinov partiyasi mumkin."
       },
       {
         "q": "Ishlab chiqarish qancha vaqt oladi?",
@@ -175,39 +177,39 @@
       },
       {
         "q": "Bizning brendimiz ostida tikish mumkinmi?",
-        "a": "Ha. Private label qilamiz: sizning yorlig'ingiz, qadog'ingiz, ichki varaqa va shtrix-kodlar. Sochiq va xalatlarga logotipni kashta qilamiz yoki bosma usulida tushiramiz."
+        "a": "Ha. Private label qilamiz: sizning yorligʻingiz, qadogʻingiz, ichki varaqa va shtrix-kodlar. Sochiq va xalatlarga logotipni kashta qilamiz yoki bosma usulida tushiramiz."
       },
       {
         "q": "Boshqa davlatlarga yetkazib berasizmi?",
-        "a": "Ha, Qozog'iston, Qirg'iziston, Tojikiston, Rossiya va Yevropa Ittifoqiga yuklaymiz. Eksport hujjatlari va ST-1 sertifikatini rasmiylashtiramiz."
+        "a": "Ha, Qozogʻiston, Qirgʻiziston, Tojikiston, Rossiya va Yevropa Ittifoqiga yuklaymiz. Eksport hujjatlari va ST-1 sertifikatini rasmiylashtiramiz."
       },
       {
         "q": "Sifat sertifikatlari bormi?",
-        "a": "Mahsulotlar O'zstandart tomonidan sertifikatlangan, matolar OEKO-TEX® Standard 100 ga mos. Sertifikat nusxalarini so'rov bo'yicha yuboramiz."
+        "a": "Mahsulotlar Oʻzstandart tomonidan sertifikatlangan, matolar OEKO-TEX® Standard 100 ga mos. Sertifikat nusxalarini soʻrov boʻyicha yuboramiz."
       },
       {
         "q": "Namunalarni olish mumkinmi?",
-        "a": "Ha. Mato va mahsulot namunalarini Toshkent bo'ylab bepul yuboramiz; viloyatlar va xorijga faqat yetkazib berish to'lanadi."
+        "a": "Ha. Mato va mahsulot namunalarini Toshkent boʻylab bepul yuboramiz; viloyatlar va xorijga faqat yetkazib berish toʻlanadi."
       }
     ]
   },
   "form": {
     "title": "Ulgurji narxlarni 15 daqiqada oling",
-    "text": "Aloqa ma'lumotlaringizni qoldiring — menejer narxlar ro'yxatini yuboradi va savollaringizga Telegram yoki telefon orqali javob beradi.",
-    "wholesaleTitle": "Ulgurji so'rov",
+    "text": "Aloqa maʼlumotlaringizni qoldiring — menejer narxlar roʻyxatini yuboradi va savollaringizga Telegram yoki telefon orqali javob beradi.",
+    "wholesaleTitle": "Ulgurji soʻrov",
     "name": "Ismingiz",
     "phone": "Telefon",
     "company": "Kompaniya",
     "product": "Mahsulot",
     "quantity": "Partiya hajmi",
-    "quantityPh": "masalan, 300 to'plam",
+    "quantityPh": "masalan, 300 toʻplam",
     "message": "Izoh",
     "submit": "Arizani yuborish",
     "sending": "Yuborilmoqda…",
-    "success": "Rahmat! Ariza qabul qilindi — menejer ish vaqtida 15 daqiqa ichida siz bilan bog'lanadi.",
-    "error": "Yuborib bo'lmadi. Bizga qo'ng'iroq qiling yoki qayta urinib ko'ring.",
+    "success": "Rahmat! Ariza qabul qilindi — menejer ish vaqtida 15 daqiqa ichida siz bilan bogʻlanadi.",
+    "error": "Yuborib boʻlmadi. Bizga qoʻngʻiroq qiling yoki qayta urinib koʻring.",
     "staticNote": "Serversiz demo-versiya: ariza yuborilmadi. Arizalar Telegramga kelishi uchun loyihani lokal ishga tushiring.",
-    "consent": "Tugmani bosish orqali shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz.",
+    "consent": "Tugmani bosish orqali shaxsiy maʼlumotlarni qayta ishlashga rozilik bildirasiz.",
     "required": "Ism va telefonni kiriting"
   },
   "contacts": {
@@ -226,7 +228,7 @@
   },
   "notFound": {
     "title": "Sahifa topilmadi",
-    "text": "Ehtimol, u o'chirilgan yoki boshqa manzilga ko'chirilgan.",
+    "text": "Ehtimol, u oʻchirilgan yoki boshqa manzilga koʻchirilgan.",
     "back": "Bosh sahifaga"
   },
   "theme": {

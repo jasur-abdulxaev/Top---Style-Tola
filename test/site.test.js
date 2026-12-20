@@ -122,3 +122,20 @@ test('админка: без входа редирект, с паролем — 
   const csrf = await get(`/admin/leads/${lead.id}/status`, { method: 'POST', headers: { cookie, origin: 'https://evil.example' }, body: new URLSearchParams({ status: 'closed' }) });
   assert.equal(csrf.status, 403);
 });
+
+test('тексты: склонение единиц (ru), подписи размеров, узбекская орфография', async () => {
+  const { plural } = await import('../src/i18n.js');
+  const f = ['комплект', 'комплекта', 'комплектов'];
+  assert.deepEqual([1, 2, 5, 11, 21, 22, 50, 101, 112].map((n) => plural(n, f)),
+    ['комплект', 'комплекта', 'комплектов', 'комплектов', 'комплект', 'комплекта', 'комплектов', 'комплект', 'комплектов']);
+
+  const ru = await (await get('/ru/catalog/bedding')).text();
+  assert.match(ru, /Мин\. заказ: 50 комплектов/);
+  assert.doesNotMatch(ru, /\d комплект</);
+  assert.match(ru, /1,5-спальный/);
+
+  const uz = await (await get('/uz/product/satin-premium-bedding-set')).text();
+  assert.match(uz, /toʻplami/);
+  assert.match(uz, /1,5 kishilik/);
+  assert.doesNotMatch(uz.replace(/<script[\s\S]*?<\/script>/g, ''), /[oOgG]'[a-z]/, 'в узбекском тексте — ʻ, а не апостроф');
+});

@@ -11,6 +11,6 @@
       <strong><%= t('catalog.priceFrom', { price: fmt(p.priceFrom), unit: t.meta('units', p.unit) }) %></strong>
       <span class="swatches" aria-label="<%= t('product.colors') %>"><% for (const c of p.colors.slice(0, 5)) { %><i style="background:<%= catalogMeta.colors[c].hex %>" title="<%= t.meta('colors', c) %>"></i><% } %></span>
     </div>
-    <small class="moq"><%= t('catalog.minOrder', { n: fmt(p.minOrder), unit: t.meta('units', p.unit) }) %></small>
+    <small class="moq"><%= t('catalog.minOrder', { n: fmt(p.minOrder), unit: t.unitN(p.minOrder, p.unit) }) %></small>
   </div>
 </article>
