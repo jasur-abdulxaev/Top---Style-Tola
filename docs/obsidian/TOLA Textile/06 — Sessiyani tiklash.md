@@ -2,27 +2,24 @@
 
 Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `docs/HOLAT.md`.
 
-## Holat (2026-12-20)
-- TZ'ning 4 bosqichi kodda tayyor; testlar 12/12, brauzer E2E o'tgan.
-- 2 til (uz/ru), kunduzgi/tungi rejim, animatsiyalar, milliy naqshlar — `main` da.
-- 8 ta kategoriya SEO-sahifasi (uz/ru) qo'shildi, testlar 13/13.
-- Preview yangilangan. Lokal nusxa: `D:\Development\Top-Style-Tola`, Docker'da ishlaydi (konteyner `tola-textile`, port 3000).
-- Navbar: oldingi (oddiy) ko'rinish — A/B/C variantlar foydalanuvchiga yoqmadi (kod git tarixida: 0f5c136 va undan oldin).
-- Ish tartibi: foydalanuvchi ruxsat so'ramaslikni so'radi — o'zgarish → test → push → lokal nusxani yangilash → `docker compose up -d --build`.
+## Holat (2026-12-20, kun oxiri)
+- TZ'ning 4 bosqichi kodda tayyor; 3 til (uz/ru/en), kunduzgi/tungi rejim, GSAP/Lenis animatsiyalar, milliy naqshlar.
+- Oxirgi commit `c8141a0` (main). Lokal nusxa `D:\Development\Top-Style-Tola` shu commitda, Docker `tola-textile`, port 3000.
+- Testlar 20/20; E2E, CSP, axe, 72 sahifa audit — toza. Lighthouse mobil: 98 / 92 / 100, a11y/SEO 100.
+- Ish tartibi: ruxsat soʻramasdan — oʻzgarish → test → push → lokal `git merge --ff-only <sha>` → `docker compose up -d --build`
+  (seed oʻzgarsa: `docker compose exec -T site sh -c 'rm -f /data/products.json'` + `docker compose restart site`).
 
 ## Kod xaritasi
 - `src/routes/site.js` — sahifalar, sitemap, robots, llms.txt · `src/seo.js` — Schema.org
 - `src/services/telegram.js` — bot (statuslar, 30 daq eslatma, kunlik hisobot) · `sheets.js`
-- `src/routes/admin.js` — admin-panel · `src/locales/{uz,ru}.json` — matnlar
-- `views/` — EJS · `public/css/site.css`, `public/js/site.js` · `public/img/orn/` — milliy naqsh SVG
+- `src/routes/admin.js` — admin-panel · `src/locales/{uz,ru,en}.json` — matnlar
+- `views/` — EJS · `public/css/site.css`, `public/js/site.js` (katalog: joyida kategoriya almashinuvi), `public/js/motion.js` (GSAP/Lenis) · `public/img/orn/` — milliy naqsh SVG
 - `scripts/export-static.mjs` — preview uchun statik nusxa · `ishga-tushirish.bat` — Windows · `Dockerfile`, `docker-compose.yml`
 
 ## Keyingi qadamlar
-0. **Holat (2026-12-20 kech):** premium palitra + Hamkorlik boʻlimi + kinematik animatsiyalar `main` da, D diskda Docker'da,
-   artifact yangilangan. Foydalanuvchi tekshiruvini kutmoqda. 3-til (EN) qoʻshildi. Ochiq savollar:
-   Google Maps xaritasini foydalanuvchi kompyuterida bosib tekshirish; haqiqiy kontaktlar (manzil, telefon, Instagram).
-1. Lokal nusxani yangilash: commit id bo'yicha `git merge --ff-only <sha>`, keyin `docker compose up -d --build`.
-2. Figma / frontend-design plaginlari ulansa — dizayn sharhi.
-3. Buyurtmachidan haqiqiy ma'lumotlar (kontakt, narx, sertifikat, foto).
-4. Production: domen, Node.js hosting, `.env`, PostgreSQL/SQLite, admin'da rasm yuklash.
-5. Milliy naqshlar bo'yicha foydalanuvchi fikri.
+1. **Foydalanuvchi haqiqiy maʼlumot beradi** (kompaniya nomi, manzil, telefon, email, Telegram/Instagram, narxlar,
+   sertifikatlar, iloji boʻlsa oʻz fotolari) — namunaviy maʼlumotlarni almashtirish, `src/site.js` dagi `geo` koordinatalari ham.
+2. Google Maps xaritasini foydalanuvchi kompyuterida koʻrish (bu muhitdan google.com yopiq).
+3. Artifact (statik nusxa) yangilanmagan boʻlsa — `npm run export` → dist (72 sahifa) → artifact.
+4. Production: domen, hosting, `.env`, admin'da rasm yuklash; maxfiylik matnini yurist koʻrishi.
+5. Ixtiyoriy: `fonts.css` ni inline qilish (render-blocking ~150 ms), `img/orn/*.svg` ga versiya.
