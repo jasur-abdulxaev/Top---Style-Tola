@@ -6,7 +6,7 @@ Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `
 - TZ'ning 4 bosqichi kodda tayyor; testlar 12/12, brauzer E2E o'tgan.
 - 2 til (uz/ru), kunduzgi/tungi rejim, animatsiyalar, milliy naqshlar — `main` da.
 - 8 ta kategoriya SEO-sahifasi (uz/ru) qo'shildi, testlar 13/13.
-- Preview yangilangan. Lokal server foydalanuvchi kompyuterida hali ishga tushirilmagan.
+- Preview yangilangan. Lokal nusxa: `D:\Development\Top-Style-Tola` (foydalanuvchi kompyuterida ishga tushirilgan).
 
 ## Kod xaritasi
 - `src/routes/site.js` — sahifalar, sitemap, robots, llms.txt · `src/seo.js` — Schema.org
@@ -16,8 +16,7 @@ Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `
 - `scripts/export-static.mjs` — preview uchun statik nusxa · `ishga-tushirish.bat` — Windows
 
 ## Keyingi qadamlar
-1. D diskda ishga tushirish: Claude desktop → Settings → Claude Code → Remote Control'da papka qo'shish
-   (yoki foydalanuvchi o'zi `ishga-tushirish.bat`).
+1. Lokal nusxani yangilash: `D:\Development\Top-Style-Tola` da `git pull`, keyin `ishga-tushirish.bat`.
 2. Figma / frontend-design plaginlari ulansa — dizayn sharhi.
 3. Buyurtmachidan haqiqiy ma'lumotlar (kontakt, narx, sertifikat, foto).
 4. Production: domen, Node.js hosting, `.env`, PostgreSQL/SQLite, admin'da rasm yuklash.
