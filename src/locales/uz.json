@@ -232,10 +232,5 @@
   "theme": {
     "toLight": "Kunduzgi rejim",
     "toDark": "Tungi rejim"
-  },
-  "header": {
-    "megaTitle": "Ulgurji katalog",
-    "megaText": "Sakkiz yo'nalish — choyshabdan ipgacha. Narxlar ulgurji, so'mda.",
-    "items": "{n} ta mahsulot"
   }
 }
