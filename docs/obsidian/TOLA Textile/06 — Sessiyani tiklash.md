@@ -18,6 +18,9 @@ Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `
 - `scripts/export-static.mjs` — preview uchun statik nusxa · `ishga-tushirish.bat` — Windows · `Dockerfile`, `docker-compose.yml`
 
 ## Keyingi qadamlar
+0. **Davom etish (2026-12-20 kechki holat):** audit tuzatishlari `main` da (testlar 17/17). Qolgan:
+   onlayn koʻrinish (artifact) eksport + yangilash; D diskdagi nusxa: fetch → id + diff koʻrsatish → `git merge --ff-only <sha>`,
+   soʻng `docker compose exec site rm /data/products.json` (yangi seed matnlari uchun) va `docker compose up -d --build`; Notion.
 1. Lokal nusxani yangilash: commit id bo'yicha `git merge --ff-only <sha>`, keyin `docker compose up -d --build`.
 2. Figma / frontend-design plaginlari ulansa — dizayn sharhi.
 3. Buyurtmachidan haqiqiy ma'lumotlar (kontakt, narx, sertifikat, foto).

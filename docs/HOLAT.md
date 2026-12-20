@@ -12,7 +12,11 @@
 - Testlar: `npm test` 13/13; brauzer E2E (rejim, til, filtr, forma, admin, mobil menyu) o'tgan.
 - Preview (claude.ai artifact) oxirgi versiyaga yangilangan.
 
+- Audit (2026-12-20) tuzatildi: matnlar (uz/ru), tezlik (WebP, siqish, lokal shriftlar), xavfsizlik (CSP, TRUST_PROXY, CSV),
+  maxfiylik siyosati, og-rasm. Testlar 17/17. Batafsil: `docs/AUDIT-2026-12-20.md`.
+
 ## Keyingi qadamlar
+0. Onlayn koʻrinishni yangilash; lokal nusxa + Docker'ni yangilash (volume'dagi `products.json` ni oʻchirish bilan).
 1. Lokal nusxa `D:\Development\Top-Style-Tola` Docker'da ishlaydi; yangilash: `git merge --ff-only <sha>` + `docker compose up -d --build`.
 2. Figma / frontend-design plaginlari ulansa — dizaynni Figma'da ko'rib chiqish.
 3. Buyurtmachidan haqiqiy ma'lumotlar: nom, kontaktlar, narxlar, sertifikatlar, mahsulot fotolari.
