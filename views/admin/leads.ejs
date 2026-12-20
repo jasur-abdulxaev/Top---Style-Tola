@@ -34,7 +34,7 @@
     <td data-l="Запрос"><% if (l.product) { %><b><%= l.product %></b><br><% } %><% if (l.quantity) { %><%= l.quantity %><br><% } %><small><%= l.message %></small></td>
     <td data-l="Статус">
       <form method="post" action="/admin/leads/<%= l.id %>/status" class="a-status">
-        <select name="status" class="st-<%= l.status %>" onchange="this.form.submit()" aria-label="Статус заявки <%= l.number %>">
+        <select name="status" class="st-<%= l.status %>" data-autosubmit aria-label="Статус заявки <%= l.number %>">
           <% for (const s of STATUSES) { %><option value="<%= s %>"<% if (s === l.status) { %> selected<% } %>><%= STATUS_LABELS[s] %></option><% } %>
         </select>
         <noscript><button class="a-btn">OK</button></noscript>

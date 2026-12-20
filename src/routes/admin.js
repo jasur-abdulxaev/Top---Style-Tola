@@ -59,7 +59,12 @@ admin.post('/leads/:id/status', async (req, res) => {
 
 admin.get('/leads.csv', (req, res) => {
   const cols = ['number', 'createdAt', 'status', 'type', 'name', 'phone', 'company', 'product', 'quantity', 'message', 'lang', 'page'];
-  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  // Значения, начинающиеся с = + - @, Excel выполняет как формулу — экранируем апострофом
+  const cell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
   const csv = [cols.join(';'), ...db.leads.all().map((l) => cols.map((c) => cell(c === 'status' ? STATUS_LABELS[l.status] : l[c])).join(';'))].join('\r\n');
   res.attachment('leads.csv').type('text/csv; charset=utf-8').send(`\ufeff${csv}`);
 });

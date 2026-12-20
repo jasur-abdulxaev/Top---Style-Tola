@@ -23,7 +23,7 @@ export function checkPassword(input) {
 export function setSession(res) {
   const exp = String(Date.now() + TTL_MS);
   res.cookie(COOKIE, `${exp}.${sign(exp)}`, {
-    httpOnly: true, sameSite: 'strict', secure: config.isProd, maxAge: TTL_MS, path: '/',
+    httpOnly: true, sameSite: 'strict', secure: Boolean(res.req?.secure), maxAge: TTL_MS, path: '/',
   });
 }
 

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import path from 'node:path';
 import compression from 'compression';
 import express from 'express';
@@ -11,9 +12,23 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('view engine', 'ejs');
   app.set('views', path.join(config.root, 'views'));
-  if (config.isProd) app.set('trust proxy', 1);
+  if (config.trustProxy > 0) app.set('trust proxy', config.trustProxy);
 
+  const analytics = [config.gaId && 'https://www.googletagmanager.com https://www.google-analytics.com',
+    config.ymId && 'https://mc.yandex.ru https://mc.yandex.com'].filter(Boolean).join(' ');
   app.use((req, res, next) => {
+    // Одноразовый nonce для inline-скриптов (тема до отрисовки, тексты формы, аналитика)
+    res.locals.nonce = crypto.randomBytes(16).toString('base64');
+    res.set('Content-Security-Policy', [
+      "default-src 'self'",
+      `script-src 'self' 'nonce-${res.locals.nonce}' ${analytics}`.trim(),
+      "style-src 'self' 'unsafe-inline'",
+      `img-src 'self' data: ${analytics}`.trim(),
+      "font-src 'self'",
+      `connect-src 'self' ${analytics}`.trim(),
+      "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'",
+    ].join('; '));
+    if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     res.set({
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

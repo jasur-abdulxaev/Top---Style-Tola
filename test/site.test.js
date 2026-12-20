@@ -149,3 +149,26 @@ test('скорость: сжатие, адаптивные фото, верси�
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
   assert.equal((await get('/fonts/onest-latin-f5814c.woff2')).status, 200);
 });
+
+test('безопасность: CSP с nonce, CSV без формул, X-Forwarded-For не обходит лимит', async () => {
+  const res = await get('/ru');
+  const csp = res.headers.get('content-security-policy');
+  const nonce = csp.match(/'nonce-([^']+)'/)[1];
+  assert.match(csp, /object-src 'none'/);
+  assert.match(await res.text(), new RegExp(`<script nonce="${nonce.replace(/[+/=]/g, '\\$&')}">`));
+
+  const login = await get('/admin/login', { method: 'POST', body: new URLSearchParams({ password: 'test-pass' }) });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const post = (body, ip) => get('/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify(body),
+  });
+  await post({ name: '=HYPERLINK("http://evil")', phone: '+998901112233' }, '10.0.0.1');
+  const csv = await (await get('/admin/leads.csv', { headers: { cookie } })).text();
+  assert.match(csv, /"'=HYPERLINK\(""http:\/\/evil""\)"/);
+
+  let limited = false;
+  for (let i = 0; i < 12 && !limited; i += 1) {
+    limited = (await post({ name: 'Bot', phone: '+998901112233' }, `10.0.1.${i}`)).status === 429;
+  }
+  assert.ok(limited, 'подмена X-Forwarded-For не должна сбрасывать лимит');
+});

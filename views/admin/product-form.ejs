@@ -55,7 +55,7 @@
   </div>
 </form>
 <% if (p && p.id) { %>
-<form method="post" action="/admin/products/<%= p.id %>/delete" class="a-delete" onsubmit="return confirm('Удалить товар?')">
+<form method="post" action="/admin/products/<%= p.id %>/delete" class="a-delete" data-confirm="Удалить товар?">
   <button class="a-btn a-btn-danger">Удалить товар</button>
 </form>
 <% } %>

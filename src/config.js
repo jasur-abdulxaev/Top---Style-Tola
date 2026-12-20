@@ -14,6 +14,8 @@ export const config = {
   port: int(env.PORT, 3000),
   siteUrl: (env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
   isProd: env.NODE_ENV === 'production',
+  // Число прокси перед приложением (Caddy, Cloudflare). 0 — прямой доступ: X-Forwarded-For не доверяем.
+  trustProxy: int(env.TRUST_PROXY, 0),
   adminPassword: env.ADMIN_PASSWORD || 'admin123',
   sessionSecret: env.SESSION_SECRET || 'dev-only-secret-change-me',
   telegram: {
