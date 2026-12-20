@@ -187,15 +187,16 @@
           </li>
         </ul>
         <div class="p-map" data-reveal style="--d:80ms" data-map data-src="https://www.google.com/maps?q=<%= site.geo.lat %>,<%= site.geo.lng %>&amp;z=15&amp;hl=<%= lang %>&amp;output=embed" data-title="<%= t('partner.mapFrame') %>">
-          <div class="p-map-face">
-            <span class="ikat p-map-ikat" aria-hidden="true"></span>
-            <p class="p-map-title"><%= t('partner.mapTitle') %></p>
-            <p class="p-map-addr"><%= t('company.address') %></p>
-            <div class="p-map-actions">
-              <button class="btn btn-sm btn-gold" type="button" data-map-load><span><%= t('partner.mapLoad') %></span></button>
-              <a class="p-map-link" href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %> ↗</a>
+          <span class="ikat p-map-ikat" aria-hidden="true"></span>
+          <div class="p-map-frame">
+            <div class="p-map-ph" aria-hidden="true"><span class="p-map-pin"></span></div>
+          </div>
+          <div class="p-map-info">
+            <div>
+              <p class="p-map-title"><%= t('partner.mapTitle') %></p>
+              <p class="p-map-addr"><%= t('company.address') %></p>
             </div>
-            <small class="p-map-note"><%= t('partner.mapNote') %></small>
+            <a class="p-map-link" href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('partner.mapOpen') %> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>

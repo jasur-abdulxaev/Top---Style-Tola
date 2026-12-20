@@ -286,8 +286,7 @@
     },
     "submit": "Отправить запрос",
     "mapTitle": "Производство и офис",
-    "mapLoad": "Показать карту здесь",
-    "mapNote": "Карта загружается с Google Maps.",
+    "mapOpen": "Открыть в Google Maps",
     "mapFrame": "TOLA Textile на карте",
     "write": "Написать"
   }

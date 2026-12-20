@@ -286,8 +286,7 @@
     },
     "submit": "Soʻrov yuborish",
     "mapTitle": "Ishlab chiqarish va ofis",
-    "mapLoad": "Xaritani shu yerda koʻrsatish",
-    "mapNote": "Xarita Google Maps orqali yuklanadi.",
+    "mapOpen": "Google Maps’da ochish",
     "mapFrame": "TOLA Textile xaritada",
     "write": "Yozish"
   }

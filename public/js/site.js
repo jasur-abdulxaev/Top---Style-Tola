@@ -201,17 +201,23 @@
     mark();
   }
 
-  // ---------- Xarita: Google Maps faqat bosilganda yuklanadi (tezlik va maxfiylik) ----------
+  // ---------- Xarita: Google Maps boʻlimga yaqinlashganda oʻzi yuklanadi (bosh sahifa tez ochiladi) ----------
   for (const m of $$('[data-map]')) {
-    const b = $('[data-map-load]', m);
-    if (!b) continue;
-    b.addEventListener('click', () => {
+    const frame = $('.p-map-frame', m);
+    if (!frame) continue;
+    const load = () => {
       const f = document.createElement('iframe');
       f.src = m.dataset.src; f.title = m.dataset.title || 'Map';
-      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
       f.setAttribute('allowfullscreen', '');
-      m.append(f); m.classList.add('loaded');
-    }, { once: true });
+      f.addEventListener('load', () => m.classList.add('loaded'), { once: true });
+      frame.append(f);
+    };
+    if (!('IntersectionObserver' in window)) { load(); continue; }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(m);
   }
 
   // ---------- Формы заявок → /api/leads → Telegram менеджеру ----------

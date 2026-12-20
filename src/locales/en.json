@@ -286,8 +286,7 @@
     },
     "submit": "Send request",
     "mapTitle": "Production and office",
-    "mapLoad": "Show the map here",
-    "mapNote": "The map is loaded from Google Maps.",
+    "mapOpen": "Open in Google Maps",
     "mapFrame": "TOLA Textile on the map",
     "write": "Write"
   }

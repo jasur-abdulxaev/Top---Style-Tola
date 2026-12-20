@@ -153,7 +153,7 @@ test('hamkorlik: kontaktlar, xarita, segmentli soʻrov', async () => {
     const html = await res.text();
     assert.match(html, /instagram\.com\/tola_textile_demo/);
     assert.match(html, /mailto:/);
-    assert.match(html, /data-map-load/);
+    assert.match(html, /data-map data-src="https:\/\/www\.google\.com\/maps\?q=/);
     assert.match(html, /name="segment" value="horeca"/);
     assert.match(html, /name="type" value="partner"/);
     assert.match(res.headers.get('content-security-policy'), /frame-src https:\/\/www\.google\.com/);
