@@ -3,6 +3,26 @@
 Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 2 til (o'zbek va rus), kunduzgi/tungi rejim, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
 Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (buyurtmachining haqiqiy ma'lumotlari bilan almashtiriladi).
 
+## Docker orqali ishga tushirish (tavsiya etiladi)
+
+Docker Desktop o'rnatilgan bo'lsa, sayt fonda doimiy ishlaydi (kompyuter qayta yoqilganda ham o'zi ko'tariladi):
+
+```bash
+docker compose up -d --build
+```
+
+Sayt: **http://localhost:3000**. Koddagi o'zgarishlardan keyin shu buyruqni qayta bering — konteyner yangilanadi.
+Arizalar va admin-paneldagi tahrirlar `tola-data` Docker tomida saqlanadi, qayta qurilganda yo'qolmaydi.
+Sozlamalar `.env` faylidan olinadi (bo'lmasa — standart qiymatlar).
+
+```bash
+docker compose logs -f
+```
+
+```bash
+docker compose down
+```
+
 ## Kompyuterda ishga tushirish (Windows / macOS / Linux)
 
 **Windows'da eng oson yo'l:** loyiha papkasidagi `ishga-tushirish.bat` faylini ikki marta bosing — u Node.js borligini tekshiradi,

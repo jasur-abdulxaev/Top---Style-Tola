@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+dist
+docs
+test
+data/*.json
+*.log
+ishga-tushirish.bat

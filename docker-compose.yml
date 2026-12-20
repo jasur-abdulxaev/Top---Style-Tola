@@ -1,0 +1,16 @@
+services:
+  site:
+    build: .
+    image: tola-textile-site
+    container_name: tola-textile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - tola-data:/data
+
+volumes:
+  tola-data:
