@@ -19,8 +19,8 @@
     </div>
     <div class="hero-media">
       <span class="suzani suzani-hero" aria-hidden="true"></span>
-      <figure class="hero-main reveal-img is-in"><img src="<%= href('/img/hero-cotton.jpg') %>" alt="<%= t('home.heroTitle') %>" width="1100" height="1400" fetchpriority="high"></figure>
-      <figure class="hero-small" data-parallax="-0.08"><img src="<%= href('/img/linen-roll.jpg') %>" alt="" width="700" height="520"></figure>
+      <figure class="hero-main reveal-img is-in"><%- img('hero-cotton.jpg', { alt: t('home.heroTitle'), priority: true, sizes: '(max-width: 900px) 92vw, 40vw' }) %></figure>
+      <figure class="hero-small" data-parallax="-0.08"><%- img('linen-roll.jpg', { sizes: '(max-width: 900px) 40vw, 260px' }) %></figure>
     </div>
   </div>
 </section>
@@ -45,7 +45,7 @@
     <div class="cats">
       <% Object.entries(catalogMeta.categories).forEach(([k, c], i) => { %>
       <a class="cat cat-<%= i %>" href="<%= href('/' + lang + '/catalog/' + k) %>" data-reveal style="--d:<%= (i % 4) * 70 %>ms">
-        <span class="cat-img"><img src="<%= href('/img/' + c.image) %>" alt="" loading="lazy" width="700" height="800"></span>
+        <span class="cat-img"><%- img(c.image, { sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 25vw' }) %></span>
         <span class="cat-name"><%= t.pick(c.name) %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <% }) %>
@@ -68,7 +68,7 @@
     <div class="story-steps">
       <% t('home.steps').forEach((s, i) => { %>
       <article class="story-step" data-step="<%= i %>">
-        <figure class="reveal-img" data-reveal><img src="<%= href('/img/' + s.image) %>" alt="<%= s.title %>" loading="lazy" width="900" height="640"></figure>
+        <figure class="reveal-img" data-reveal><%- img(s.image, { alt: s.title, sizes: '(max-width: 900px) 92vw, 45vw' }) %></figure>
         <div data-reveal><h3><%= s.title %></h3><p><%= s.text %></p></div>
       </article>
       <% }) %>
@@ -77,7 +77,7 @@
 </section>
 
 <section class="quote">
-  <figure class="quote-bg" data-parallax="0.12"><img src="<%= href('/img/cotton-field.jpg') %>" alt="" loading="lazy" width="2200" height="1460"></figure>
+  <figure class="quote-bg" data-parallax="0.12"><%- img('cotton-field.jpg') %></figure>
   <div class="wrap quote-in" data-reveal>
     <span class="quote-mark" aria-hidden="true"></span>
     <blockquote><%= t('home.storyQuote') %></blockquote>
@@ -114,8 +114,8 @@
       <a class="btn btn-light" href="<%= href('/' + lang + '#request') %>"><span><%= t('home.horecaCta') %></span></a>
     </div>
     <div class="horeca-media">
-      <figure class="reveal-img" data-reveal><img src="<%= href('/img/bedding-4.jpg') %>" alt="" loading="lazy" width="800" height="1000"></figure>
-      <figure class="reveal-img" data-reveal style="--d:120ms" data-parallax="-0.06"><img src="<%= href('/img/towels-robe.jpg') %>" alt="" loading="lazy" width="600" height="760"></figure>
+      <figure class="reveal-img" data-reveal><%- img('bedding-4.jpg', { sizes: '(max-width: 900px) 46vw, 25vw' }) %></figure>
+      <figure class="reveal-img" data-reveal style="--d:120ms" data-parallax="-0.06"><%- img('towels-robe.jpg', { sizes: '(max-width: 900px) 46vw, 22vw' }) %></figure>
     </div>
   </div>
 </section>
@@ -144,7 +144,7 @@
     <div data-reveal>
       <p class="label">FAQ</p>
       <h2><%= t('faq.title') %></h2>
-      <figure class="faq-img reveal-img" data-reveal><img src="<%= href('/img/samples.jpg') %>" alt="" loading="lazy" width="700" height="500"><figcaption><%= t('home.samplesCaption') %></figcaption></figure>
+      <figure class="faq-img reveal-img" data-reveal><%- img('samples.jpg', { sizes: '(max-width: 900px) 92vw, 30vw' }) %><figcaption><%= t('home.samplesCaption') %></figcaption></figure>
     </div>
     <div class="faq" data-reveal>
       <% t('faq.items').forEach((x, i) => { %>
@@ -155,7 +155,7 @@
 </section>
 
 <section class="request" id="request">
-  <figure class="request-bg"><img src="<%= href('/img/bedding-mood.jpg') %>" alt="" loading="lazy" width="2200" height="1460"></figure>
+  <figure class="request-bg"><%- img('bedding-mood.jpg') %></figure>
   <div class="wrap request-in">
     <div class="request-copy" data-reveal>
       <h2><%= t('form.title') %></h2>

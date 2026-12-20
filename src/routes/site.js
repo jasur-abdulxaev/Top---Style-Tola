@@ -2,6 +2,7 @@ import express from 'express';
 import { config } from '../config.js';
 import { catalogMeta, formatPrice, translator } from '../i18n.js';
 import { breadcrumbLd, faqLd, itemListLd, llmsTxt, organizationLd, productLd, robotsTxt, sitemapXml, websiteLd } from '../seo.js';
+import { assetVersion, imgTag } from '../images.js';
 import { site } from '../site.js';
 import { db } from '../store.js';
 
@@ -36,6 +37,8 @@ function locals(req, res, lang, extra) {
   return {
     lang, t, site, config, catalogMeta, LANGS,
     fmt: (n) => formatPrice(n, lang),
+    img: (file, opts) => imgTag(res.locals.href, file, opts),
+    asset: (file) => res.locals.href(assetVersion(file)),
     restPath,
     canonical: `${config.siteUrl}/${lang}${restPath === '/' ? '' : restPath}`,
     jsonLd: [organizationLd(lang), websiteLd(lang)],

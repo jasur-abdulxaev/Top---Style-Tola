@@ -1,4 +1,5 @@
 import path from 'node:path';
+import compression from 'compression';
 import express from 'express';
 import { config } from './config.js';
 import { admin } from './routes/admin.js';
@@ -22,7 +23,16 @@ export function createApp() {
     next();
   });
 
-  app.use(express.static(path.join(config.root, 'public'), { maxAge: config.isProd ? '7d' : 0 }));
+  app.use(compression());
+  // Файлы с ?v=<хеш> и шрифты не меняются — кешируем на год; остальное — на 7 дней (только production)
+  app.use(express.static(path.join(config.root, 'public'), {
+    maxAge: config.isProd ? '7d' : 0,
+    setHeaders: (res, file) => {
+      if (config.isProd && (res.req.query.v || file.includes(`${path.sep}fonts${path.sep}`))) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
+  }));
   app.get('/healthz', (req, res) => res.json({ ok: true }));
   app.use('/api', api);
   app.use('/admin', admin);

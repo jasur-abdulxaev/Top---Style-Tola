@@ -4,16 +4,23 @@
   "private": true,
   "description": "Сайт текстильной компании: каталог с фильтрами, UZ/RU, kun/tun rejimi, SEO + GEO, заявки в Telegram, админ-панель (демо-версия)",
   "type": "module",
-  "engines": { "node": ">=20.12" },
+  "engines": {
+    "node": ">=20.12"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "images": "node scripts/fetch-images.mjs",
     "export": "node scripts/export-static.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "images:opt": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "compression": "^1.8.2",
     "ejs": "^3.1.10",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
   }
 }

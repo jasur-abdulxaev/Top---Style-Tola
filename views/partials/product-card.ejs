@@ -1,7 +1,7 @@
 <article class="card" data-reveal data-category="<%= p.category %>" data-fabric="<%= p.fabric %>" data-composition="<%= p.composition %>" data-density="<%= p.density ?? '' %>" data-sizes="<%= p.sizes.join('|') %>" data-colors="<%= p.colors.join('|') %>">
   <a class="card-img" href="<%= href('/' + lang + '/product/' + p.slug) %>" tabindex="-1" aria-hidden="true">
-    <img src="<%= href('/img/' + p.images[0]) %>" alt="" loading="lazy" width="600" height="750">
-    <% if (p.images[1]) { %><img class="card-alt" src="<%= href('/img/' + p.images[1]) %>" alt="" loading="lazy" width="600" height="750"><% } %>
+    <%- img(p.images[0], { sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 300px' }) %>
+    <% if (p.images[1]) { %><%- img(p.images[1], { cls: 'card-alt', sizes: '(max-width: 640px) 92vw, (max-width: 1120px) 45vw, 300px' }) %><% } %>
     <span class="tag"><%= t.meta('categories', p.category) %></span>
   </a>
   <div class="card-body">

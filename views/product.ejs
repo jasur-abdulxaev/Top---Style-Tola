@@ -11,12 +11,12 @@
     <div class="pd">
       <div class="gallery" data-gallery>
         <div class="gallery-track" tabindex="0" aria-label="<%= t.pick(p.name) %>">
-          <% p.images.forEach((img, i) => { %><img src="<%= href('/img/' + img) %>" alt="<%= t.pick(p.name) %> — <%= t('product.photo', { n: i + 1 }) %>" width="1000" height="800"<% if (i) { %> loading="lazy"<% } %>><% }) %>
+          <% p.images.forEach((file, i) => { %><%- img(file, { alt: t.pick(p.name) + ' — ' + t('product.photo', { n: i + 1 }), lazy: i > 0, priority: i === 0, sizes: '(max-width: 900px) 92vw, 50vw' }) %><% }) %>
         </div>
         <% if (p.images.length > 1) { %>
         <button class="g-btn g-prev" type="button" aria-label="<%= t('product.prev') %>">‹</button>
         <button class="g-btn g-next" type="button" aria-label="<%= t('product.next') %>">›</button>
-        <div class="thumbs"><% p.images.forEach((img, i) => { %><button type="button" data-i="<%= i %>" aria-label="<%= t('product.photo', { n: i + 1 }) %>"><img src="<%= href('/img/' + img) %>" alt="" loading="lazy"></button><% }) %></div>
+        <div class="thumbs"><% p.images.forEach((file, i) => { %><button type="button" data-i="<%= i %>" aria-label="<%= t('product.photo', { n: i + 1 }) %>"><%- img(file, { sizes: '96px' }) %></button><% }) %></div>
         <% } %>
       </div>
       <div class="pd-info">

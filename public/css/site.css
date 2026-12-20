@@ -364,6 +364,7 @@ p{margin:0 0 1em}
 .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--paper)}
 .gallery-track::-webkit-scrollbar{display:none}
 .gallery-track img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover;width:100%}
+@media (max-width:760px){.gallery-track img{aspect-ratio:4/3}}
 .g-btn{position:absolute;top:calc(50% - 60px);width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.14);transition:background .3s,color .3s}
 .g-btn:hover{background:var(--btn);color:#fff}
 .g-prev{left:16px}.g-next{right:16px}
