@@ -6,9 +6,8 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
-    env_file:
-      - path: .env
-        required: false
+    # .env majburiy: production rejimida ADMIN_PASSWORD va SESSION_SECRET talab qilinadi
+    env_file: .env
     volumes:
       - tola-data:/data
 

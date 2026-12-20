@@ -7,13 +7,21 @@ Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (
 
 Docker Desktop o'rnatilgan bo'lsa, sayt fonda doimiy ishlaydi (kompyuter qayta yoqilganda ham o'zi ko'tariladi):
 
+Birinchi marta `.env` yarating va unda `ADMIN_PASSWORD` hamda `SESSION_SECRET` ni to'ldiring
+(konteyner production rejimida ishlaydi va ularsiz ishga tushmaydi):
+
+```bash
+copy .env.example .env
+```
+
+
 ```bash
 docker compose up -d --build
 ```
 
 Sayt: **http://localhost:3000**. Koddagi o'zgarishlardan keyin shu buyruqni qayta bering — konteyner yangilanadi.
 Arizalar va admin-paneldagi tahrirlar `tola-data` Docker tomida saqlanadi, qayta qurilganda yo'qolmaydi.
-Sozlamalar `.env` faylidan olinadi (bo'lmasa — standart qiymatlar).
+Sozlamalar `.env` faylidan olinadi.
 
 ```bash
 docker compose logs -f
