@@ -8,13 +8,12 @@
 - Kunduzgi/tungi rejim: tizim sozlamasi asosida yoqiladi, tanlov saqlanadi.
 - Editorial dizayn + animatsiyalar + milliy naqshlar: abr (ikat), suzani, paxta guli.
 - 8 ta kategoriya SEO-sahifasi (`/uz/catalog/bedding` …), ikki tilda SEO-matn, ItemList.
-- Windows uchun `ishga-tushirish.bat` (bir bosishda ishga tushirish).
+- Windows uchun `ishga-tushirish.bat` (bir bosishda ishga tushirish) va Docker (`docker compose up -d --build`).
 - Testlar: `npm test` 13/13; brauzer E2E (rejim, til, filtr, forma, admin, mobil menyu) o'tgan.
 - Preview (claude.ai artifact) oxirgi versiyaga yangilangan.
 
 ## Keyingi qadamlar
-1. Lokal ishga tushirish (D disk): foydalanuvchi Claude desktop → Settings → Claude Code → Remote Control'da
-   papka qo'shadi → klon, `npm install`, `npm start`. Yoki `ishga-tushirish.bat`.
+1. Lokal nusxa `D:\Development\Top-Style-Tola` Docker'da ishlaydi; yangilash: `git merge --ff-only <sha>` + `docker compose up -d --build`.
 2. Figma / frontend-design plaginlari ulansa — dizaynni Figma'da ko'rib chiqish.
 3. Buyurtmachidan haqiqiy ma'lumotlar: nom, kontaktlar, narxlar, sertifikatlar, mahsulot fotolari.
 4. Production: domen, hosting (Node.js), `.env` (kuchli parol/secret, Telegram token, GA/YM ID),
