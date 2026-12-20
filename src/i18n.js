@@ -23,7 +23,7 @@ export function translator(lang) {
     if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
     return s;
   };
-  /** Берёт значение из объекта вида { uz, ru } */
+  /** Берёт значение из объекта вида { uz, ru, en } */
   t.pick = (obj) => (obj && typeof obj === 'object' ? obj[lang] || obj[config.defaultLang] || '' : obj || '');
   t.meta = (group, key) => t.pick(catalogMeta[group]?.[key]?.name) || key;
   /** Подпись размера: «1,5-спальный», «Yevro»; неизвестный ключ выводится как есть (30×50, S, Ne 30/1) */
@@ -31,7 +31,8 @@ export function translator(lang) {
   /** Единица после числа: в русском — по правилам склонения (50 комплектов) */
   t.unitN = (n, unit) => {
     const forms = catalogMeta.units?.[unit]?.forms?.[lang];
-    return forms ? plural(n, forms) : t.meta('units', unit);
+    if (!forms) return t.meta('units', unit);
+    return forms.length === 2 ? forms[Number(n) === 1 ? 0 : 1] : plural(n, forms); // en: [one, many], ru: [one, few, many]
   };
   /** Перечисление внутри предложения: первое слово с заглавной, остальные строчные */
   t.list = (group, keys) => keys.map((k, i) => {
@@ -50,5 +51,6 @@ export const plural = (n, [one, few, many]) => {
   return many;
 };
 
+// uz/ru: 290 000; en: 290,000
 export const formatPrice = (n, lang) =>
-  new Intl.NumberFormat('ru-RU').format(n).replace(/\u00a0|\u202f/g, ' ');
+  new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ru-RU').format(n).replace(/\u00a0|\u202f/g, ' ');

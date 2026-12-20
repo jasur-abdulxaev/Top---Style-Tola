@@ -11,6 +11,7 @@ process.env.GOOGLE_SHEETS_WEBHOOK_URL = '';
 
 const { createApp } = await import('../src/app.js');
 const { initStore, db } = await import('../src/store.js');
+const { catalogMeta } = await import('../src/i18n.js');
 
 let server; let base;
 before(async () => {
@@ -22,7 +23,7 @@ after(() => server.close());
 
 const get = (p, opts) => fetch(base + p, { redirect: 'manual', ...opts });
 
-test('главная на двух языках (uz, ru) с hreflang и Schema.org', async () => {
+test('главная на трёх языках (uz, ru, en) с hreflang и Schema.org', async () => {
   for (const l of ['uz', 'ru']) {
     const res = await get(`/${l}`);
     assert.equal(res.status, 200);
@@ -37,15 +38,45 @@ test('корень редиректит на язык браузера, инач
   const ru = await get('/', { headers: { 'accept-language': 'ru-RU,ru;q=0.9' } });
   assert.equal(ru.status, 302);
   assert.equal(ru.headers.get('location'), '/ru');
-  const other = await get('/', { headers: { 'accept-language': 'en-US' } });
+  const en = await get('/', { headers: { 'accept-language': 'en-US,en;q=0.9' } });
+  assert.equal(en.headers.get('location'), '/en');
+  const other = await get('/', { headers: { 'accept-language': 'de-DE' } });
   assert.equal(other.headers.get('location'), '/uz');
 });
 
-test('английской версии нет', async () => {
-  assert.equal((await get('/en')).status, 404);
-  const html = await (await get('/uz')).text();
-  assert.doesNotMatch(html, /hreflang="en"/);
-  assert.match(html, /hreflang="x-default" href="[^"]*\/uz"/);
+test('English: barcha sahifalar toʻliq tarjima qilingan', async () => {
+  const urls = ['/en', '/en/catalog', '/en/privacy', '/en/nope',
+    ...Object.keys(catalogMeta.categories).map((k) => `/en/catalog/${k}`),
+    ...db.products.all().map((p) => `/en/product/${p.slug}`)];
+  for (const u of urls) {
+    const res = await get(u);
+    assert.equal(res.status, u === '/en/nope' ? 404 : 200, u);
+    const html = await res.text();
+    assert.match(html, /<html lang="en"/, u);
+    // Koʻrinadigan matnda kirill yoki oʻzbekcha soʻz qolmasin (Oʻzstandart — brend nomi, til tugmalari — oʻz tilida)
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/Oʻzstandart/g, '');
+    assert.doesNotMatch(text, /[А-Яа-яЁё]/, `${u}: kirill`);
+    assert.doesNotMatch(text, /[ʻʼ]|\b(va|uchun|bilan|toʻplam|ulgurji|sochiq)\b/, `${u}: oʻzbekcha`);
+  }
+  const home = await (await get('/en')).text();
+  assert.match(home, /hreflang="en"/);
+  assert.match(home, /og:locale" content="en_US"/);
+  assert.match(home, /Wholesale textiles/);
+  const prod = await (await get('/en/product/satin-premium-bedding-set')).text();
+  assert.match(prod, /50 sets/);
+  assert.match(prod, /290,000 UZS/);
+  const cat = await (await get('/en/catalog/towels')).text();
+  assert.match(cat, /<h1[^>]*>Wholesale terry towels/);
+});
+
+test('maʼlumotlar: har bir kategoriya, mahsulot va xususiyat uch tilda', async () => {
+  for (const [g, items] of Object.entries(catalogMeta)) {
+    for (const [k, v] of Object.entries(items)) {
+      for (const l of ['uz', 'ru', 'en']) assert.ok(v.name?.[l], `${g}.${k}.${l}`);
+      if (g === 'categories') for (const l of ['uz', 'ru', 'en']) assert.ok(v.seo?.[l]?.h1 && v.seo[l].text.length === 2, `${k} seo ${l}`);
+    }
+  }
+  for (const p of db.products.all()) for (const l of ['uz', 'ru', 'en']) assert.ok(p.name[l] && p.desc[l], `${p.slug} ${l}`);
 });
 
 test('каталог и карточка товара', async () => {
@@ -60,7 +91,6 @@ test('каталог и карточка товара', async () => {
 });
 
 test('страницы категорий: свой title/h1/текст, только товары категории, 301 со старых ссылок', async () => {
-  const { catalogMeta } = await import('../src/i18n.js');
   for (const l of ['uz', 'ru']) {
     for (const [k, c] of Object.entries(catalogMeta.categories)) {
       const res = await get(`/${l}/catalog/${k}`);
@@ -205,7 +235,7 @@ test('безопасность: CSP с nonce, CSV без формул, X-Forward
   assert.ok(limited, 'подмена X-Forwarded-For не должна сбрасывать лимит');
 });
 
-test('политика конфиденциальности на двух языках, ссылка у формы, в sitemap', async () => {
+test('политика конфиденциальности на трёх языках, ссылка у формы, в sitemap', async () => {
   for (const [l, title] of [['uz', 'Maxfiylik siyosati'], ['ru', 'Политика конфиденциальности']]) {
     const res = await get(`/${l}/privacy`);
     assert.equal(res.status, 200);

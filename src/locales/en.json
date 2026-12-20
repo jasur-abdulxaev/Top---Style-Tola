@@ -1,0 +1,294 @@
+{
+  "langName": "English",
+  "company": {
+    "name": "TOLA Textile",
+    "tagline": "Textiles from Uzbek cotton — from fibre to finished product",
+    "city": "Tashkent",
+    "address": "12 Tuzel Street, Yashnobod District, Tashkent (demo address)",
+    "hours": "Mon–Sat, 9:00–18:00 (GMT+5)"
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalogue",
+    "production": "Production",
+    "horeca": "For hotels",
+    "faq": "FAQ",
+    "contacts": "Contacts",
+    "request": "Send a request",
+    "menu": "Menu"
+  },
+  "home": {
+    "metaTitle": "Wholesale Textiles from an Uzbekistan Manufacturer — TOLA Textile",
+    "metaDesc": "Bed linen, terry towels, cotton fabrics and knitted fabric wholesale from a Tashkent manufacturer. From 50 sets, shipping in 10 days, export to CIS and EU.",
+    "heroTitle": "Wholesale textiles from Uzbek cotton",
+    "heroText": "We sew bed linen, towels and bathrobes, and weave cotton fabrics and knit jersey. We supply retailers, hotels and brands — under your own label.",
+    "heroCta": "Get the wholesale price list",
+    "heroCta2": "Browse the catalogue",
+    "facts": [
+      {
+        "value": "50",
+        "label": "sets — minimum order"
+      },
+      {
+        "value": "10–21",
+        "label": "days — lead time"
+      },
+      {
+        "value": "100%",
+        "label": "Uzbek cotton"
+      }
+    ],
+    "categoriesTitle": "What we make",
+    "categoriesText": "Eight product lines — from yarn to a packed bedding set.",
+    "productionTitle": "Full cycle: from cotton to packaging",
+    "productionText": "We control every stage, so quality and price stay consistent across large orders.",
+    "steps": [
+      {
+        "title": "Cotton",
+        "text": "Long-staple cotton from the Fergana Valley and Khorezm.",
+        "image": "cotton-field.jpg"
+      },
+      {
+        "title": "Yarn and fabric",
+        "text": "Spinning on Rieter, weaving on Picanol looms, knitting on Mayer & Cie machines.",
+        "image": "uz-factory.jpg"
+      },
+      {
+        "title": "Dyeing",
+        "text": "Reactive dyes, colour fastness grade 4–5.",
+        "image": "fabric-color-1.jpg"
+      },
+      {
+        "title": "Sewing and packing",
+        "text": "Cutting, sewing, quality control and packaging under your brand.",
+        "image": "sewing-1.jpg"
+      }
+    ],
+    "featuredTitle": "Popular with wholesale buyers",
+    "allProducts": "Full catalogue",
+    "horecaTitle": "Textiles for hotels and HoReCa",
+    "horecaText": "Percale sets, 600 g/m² towels and bathrobes that withstand industrial washing at 90 °C. We sew to your mattress sizes, add your logo and keep stock for repeat orders.",
+    "horecaPoints": [
+      "Percale 200 TC and sateen 300 TC",
+      "Logo embroidery and labelling",
+      "Stock held for repeat orders",
+      "Free samples within Tashkent"
+    ],
+    "horecaCta": "Request samples",
+    "termsTitle": "Wholesale terms",
+    "terms": [
+      {
+        "title": "Minimum order",
+        "text": "Bed linen from 50 sets, towels from 100 pcs, bathrobes from 50 pcs, woven fabrics from 1,000 m, knit fabric and yarn from 300 kg."
+      },
+      {
+        "title": "Lead times",
+        "text": "From stock in 3–5 days. Made to order in 10–21 days after sample approval."
+      },
+      {
+        "title": "Delivery",
+        "text": "Free within Uzbekistan for orders over 30 million UZS. To Kazakhstan, Kyrgyzstan and Russia by road and rail."
+      },
+      {
+        "title": "Documents",
+        "text": "Oʻzstandart certificates of conformity, OEKO-TEX® Standard 100, certificate of origin ST-1."
+      }
+    ],
+    "sampleNote": "Company, address, prices and certificates are demo data for this mock-up.",
+    "heroLabel": "Textile manufacturer · Tashkent, since 2012",
+    "heroLines": [
+      "Wholesale textiles",
+      "from Uzbek",
+      "cotton"
+    ],
+    "marqueeExtra": [
+      "OEKO-TEX® Standard 100",
+      "Private label",
+      "Export to CIS and EU"
+    ],
+    "storyQuote": "The cotton is picked in the Fergana Valley. Three weeks later it is on its way to you — as a bedding set, a towel or a roll of fabric.",
+    "storyCaption": "Cotton field, September",
+    "termFigures": [
+      "50+",
+      "3–21",
+      "30 mln",
+      "OEKO-TEX"
+    ],
+    "prev": "Previous",
+    "next": "Next",
+    "scroll": "Scroll",
+    "samplesCaption": "Fabric samples are free within Tashkent"
+  },
+  "catalog": {
+    "metaTitle": "Wholesale Textile Catalogue: Bed Linen, Towels, Fabrics | TOLA",
+    "metaDesc": "Textile catalogue from the manufacturer: filter by fabric, composition, weight, size and colour. Wholesale prices in UZS.",
+    "title": "Catalogue",
+    "intro": "Filter products by fabric, composition, weight, size and colour. Prices are wholesale, in Uzbek som (UZS).",
+    "filters": "Filters",
+    "category": "Category",
+    "fabric": "Fabric",
+    "composition": "Composition",
+    "density": "Weight, g/m²",
+    "size": "Size",
+    "color": "Colour",
+    "all": "All",
+    "from": "from",
+    "to": "to",
+    "reset": "Reset",
+    "found": "Found: {n}",
+    "empty": "Nothing found. Try changing the filters.",
+    "showFilters": "Show filters",
+    "priceFrom": "from {price} UZS / {unit}",
+    "minOrder": "Min. order: {n} {unit}",
+    "aboutLabel": "For wholesale buyers",
+    "requestCta": "Get the wholesale price list",
+    "productsHeading": "Products"
+  },
+  "product": {
+    "specs": "Specifications",
+    "fabric": "Fabric",
+    "composition": "Composition",
+    "density": "Weight",
+    "width": "Fabric width",
+    "sizes": "Sizes",
+    "colors": "Colours",
+    "minOrder": "Minimum order",
+    "price": "Wholesale price",
+    "priceNote": "The price depends on volume and packaging. You get an exact quote in reply to your request.",
+    "request": "Request a wholesale price",
+    "related": "Similar products",
+    "cm": "cm",
+    "gsm": "g/m²",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "photo": "Photo {n}",
+    "titleSuffix": "wholesale"
+  },
+  "faq": {
+    "title": "Questions and answers",
+    "items": [
+      {
+        "q": "What is the minimum wholesale order?",
+        "a": "Bed linen from 50 sets, towels from 100 pcs, bathrobes from 50 pcs, woven fabrics from 1,000 running metres, knit fabric and yarn from 300 kg. A trial batch is possible for a first order."
+      },
+      {
+        "q": "How long does production take?",
+        "a": "Stock items ship in 3–5 working days. Made-to-order production takes 10–21 days after sample approval, depending on volume."
+      },
+      {
+        "q": "Can you produce under our brand?",
+        "a": "Yes. We do private label: your label, packaging, insert and barcodes. We embroider or print your logo on towels and bathrobes."
+      },
+      {
+        "q": "Do you deliver to other countries?",
+        "a": "Yes, we ship to Kazakhstan, Kyrgyzstan, Tajikistan, Russia and the EU. We prepare export documents and the ST-1 certificate of origin."
+      },
+      {
+        "q": "Do you have quality certificates?",
+        "a": "Our products are certified by Oʻzstandart and our fabrics meet OEKO-TEX® Standard 100. We send copies of the certificates on request."
+      },
+      {
+        "q": "Can we get samples?",
+        "a": "Yes. Fabric and product samples are free within Tashkent; for other regions and abroad you pay only for delivery."
+      }
+    ]
+  },
+  "form": {
+    "title": "Get the wholesale price list in 15 minutes",
+    "text": "Leave your contact details — a manager will send the price list and answer your questions by Telegram or phone.",
+    "wholesaleTitle": "Wholesale request",
+    "name": "Your name",
+    "phone": "Phone",
+    "company": "Company",
+    "product": "Product",
+    "quantity": "Order volume",
+    "quantityPh": "e.g. 300 sets",
+    "message": "Comment",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "success": "Thank you! Your request has been received — a manager will contact you within 15 minutes during working hours.",
+    "error": "Could not send. Please call us or try again.",
+    "staticNote": "Demo version without a server: the request was not sent. Run the project locally to receive requests in Telegram.",
+    "consent": "By clicking the button, you agree to the processing of your personal data.",
+    "required": "Please enter your name and phone"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "phone": "Phone",
+    "telegram": "Telegram",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Working hours",
+    "map": "Open in Maps",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "photos": "Photos: Pexels (free licence).",
+    "demo": "Demo version of the website"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have been removed or moved.",
+    "back": "Back to home"
+  },
+  "theme": {
+    "toLight": "Light theme",
+    "toDark": "Dark theme"
+  },
+  "privacy": {
+    "link": "Privacy policy",
+    "title": "Privacy policy",
+    "metaTitle": "Privacy Policy — TOLA Textile",
+    "metaDesc": "What personal data the TOLA Textile website collects when you send a request, why, how long it is kept and how to have it deleted.",
+    "updated": "Version of 20 December 2026",
+    "intro": "This policy is based on Law of the Republic of Uzbekistan No. ZRU-547 of 2 July 2019 “On Personal Data” and covers the request forms on this website.",
+    "sections": [
+      {
+        "h": "What data we collect",
+        "p": "Your name, phone number, company name, the product you are interested in, order volume and comment — only what you enter in the form. We also store the page the request was sent from and the date."
+      },
+      {
+        "h": "Why",
+        "p": "To process your request, send a commercial offer and contact you about the order. The data is not used for advertising mailings and is not sold to third parties."
+      },
+      {
+        "h": "Who sees the data",
+        "p": "Only sales managers see requests. For a fast reply, each request is also sent to the managers’ work Telegram chat and to an internal tracking spreadsheet."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "Three years after the request is closed, after which it is deleted. You can ask us to delete it sooner."
+      },
+      {
+        "h": "Your rights",
+        "p": "You have the right to know what data we hold about you, to have it corrected or deleted, and to withdraw your consent to processing. Write to {email} or call {phone} — we reply within 10 working days."
+      },
+      {
+        "h": "Cookies and site settings",
+        "p": "The website does not use advertising cookies. Your browser stores only the chosen theme (light or dark). If visit statistics are enabled, they are collected anonymously."
+      }
+    ],
+    "note": "Template text: have it reviewed by the company’s lawyer before the site goes live."
+  },
+  "partner": {
+    "label": "Partnership",
+    "title": "Let’s work together",
+    "text": "Let’s agree terms for your store, hotel, own brand or distribution. Send a request and a manager will reply within 15 minutes during working hours with the price list and samples.",
+    "formTitle": "Partnership request",
+    "formText": "Choose a line of business. Your request goes straight to a manager’s Telegram.",
+    "segment": "Type of partnership",
+    "segments": {
+      "retail": "Store / wholesale trade",
+      "horeca": "Hotel / HoReCa",
+      "brand": "Under my own brand",
+      "export": "Distribution / export"
+    },
+    "submit": "Send request",
+    "mapTitle": "Production and office",
+    "mapLoad": "Show the map here",
+    "mapNote": "The map is loaded from Google Maps.",
+    "mapFrame": "TOLA Textile on the map",
+    "write": "Write"
+  }
+}

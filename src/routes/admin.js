@@ -88,12 +88,12 @@ function productFromForm(b) {
   const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
   const arr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
   const num = (v) => (v === '' || v == null ? null : Math.max(0, Number(v)));
-  const name = { uz: b.name_uz?.trim(), ru: b.name_ru?.trim() };
+  const name = { uz: b.name_uz?.trim(), ru: b.name_ru?.trim(), en: b.name_en?.trim() };
   return {
     slug: slugify(b.slug || (name.uz || '').replace(/[ʻʼ'‘’`]/g, '')),
     category: catalogMeta.categories[b.category] ? b.category : 'bedding',
     name,
-    desc: { uz: b.desc_uz?.trim(), ru: b.desc_ru?.trim() },
+    desc: { uz: b.desc_uz?.trim(), ru: b.desc_ru?.trim(), en: b.desc_en?.trim() },
     fabric: catalogMeta.fabrics[b.fabric] ? b.fabric : 'satin',
     composition: catalogMeta.compositions[b.composition] ? b.composition : 'cotton100',
     density: num(b.density), width: num(b.width),
@@ -114,7 +114,7 @@ admin.post('/products/save', async (req, res) => {
     res.status(400);
     return view(res, 'product-form', { p: { ...data, id }, images: imageLibrary(), section: 'products', error });
   };
-  if (!data.name.uz || !data.name.ru || !data.slug) return fail('Укажите название на узбекском и русском и адрес страницы');
+  if (!data.name.uz || !data.name.ru || !data.name.en || !data.slug) return fail('Укажите название на узбекском, русском и английском и адрес страницы');
   if (!data.images.length) return fail('Выберите хотя бы одно фото');
   if (db.products.all().some((p) => p.slug === data.slug && p.id !== id)) return fail('Такой адрес страницы уже занят');
   if (id && db.products.byId(id)) await db.products.update(id, data);

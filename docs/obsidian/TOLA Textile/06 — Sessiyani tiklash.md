@@ -19,7 +19,7 @@ Yangi sessiyada avval shuni o'qing, keyin oxirgi `Kunlik/` eslatma va repodagi `
 
 ## Keyingi qadamlar
 0. **Holat (2026-12-20 kech):** premium palitra + Hamkorlik boʻlimi + kinematik animatsiyalar `main` da, D diskda Docker'da,
-   artifact yangilangan. Foydalanuvchi tekshiruvini kutmoqda. Ochiq savollar: TZ dagi 3-til (EN) kerakmi;
+   artifact yangilangan. Foydalanuvchi tekshiruvini kutmoqda. 3-til (EN) qoʻshildi. Ochiq savollar:
    Google Maps xaritasini foydalanuvchi kompyuterida bosib tekshirish; haqiqiy kontaktlar (manzil, telefon, Instagram).
 1. Lokal nusxani yangilash: commit id bo'yicha `git merge --ff-only <sha>`, keyin `docker compose up -d --build`.
 2. Figma / frontend-design plaginlari ulansa — dizayn sharhi.

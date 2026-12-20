@@ -33,7 +33,7 @@ pages.use((req, res, next) => {
 
 function locals(req, res, lang, extra) {
   const t = translator(lang);
-  const restPath = req.path.replace(/^\/(uz|ru)(?=\/|$)/, '');
+  const restPath = req.path.replace(new RegExp(`^/(${LANGS.join('|')})(?=/|$)`), '');
   return {
     lang, t, site, config, catalogMeta, LANGS,
     fmt: (n) => formatPrice(n, lang),

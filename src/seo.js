@@ -4,8 +4,8 @@ import { site } from './site.js';
 import { db } from './store.js';
 
 const abs = (p) => `${config.siteUrl}${p}`;
-const LOCALE = { ru: 'ru_RU', uz: 'uz_UZ' };
-export const hreflang = { ru: 'ru', uz: 'uz' };
+const LOCALE = { ru: 'ru_RU', uz: 'uz_UZ', en: 'en_US' };
+export const hreflang = { ru: 'ru', uz: 'uz', en: 'en' };
 
 export function organizationLd(lang) {
   const t = translator(lang);
@@ -26,7 +26,7 @@ export function organizationLd(lang) {
     openingHours: 'Mo-Sa 09:00-18:00',
     sameAs: [`https://t.me/${site.telegram}`],
     areaServed: ['UZ', 'KZ', 'KG', 'TJ', 'RU'],
-    knowsAbout: Object.values(catalogMeta.categories).map((c) => c.name[lang]),
+    knowsAbout: Object.values(catalogMeta.categories).map((c) => t.pick(c.name)),
   };
 }
 
@@ -72,7 +72,7 @@ export function productLd(p, lang) {
 export const itemListLd = (products, lang, name) => ({
   '@context': 'https://schema.org', '@type': 'ItemList', name,
   numberOfItems: products.length,
-  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/${lang}/product/${p.slug}`), name: p.name[lang] })),
+  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/${lang}/product/${p.slug}`), name: p.name[lang] || p.name[config.defaultLang] })),
 });
 
 export const breadcrumbLd = (items) => ({
@@ -117,9 +117,10 @@ export function robotsTxt() {
 export function llmsTxt() {
   const t = translator('ru');
   const tu = translator('uz');
+  const te = translator('en');
   const products = db.products.all().filter((p) => p.active);
   const cat = (lang) => Object.entries(catalogMeta.categories)
-    .map(([k, c]) => `- [${c.name[lang]}](${abs(`/${lang}/catalog/${k}`)})`).join('\n');
+    .map(([k, c]) => `- [${translator(lang).pick(c.name)}](${abs(`/${lang}/catalog/${k}`)})`).join('\n');
   return `# ${t('company.name')}
 
 > ${t('company.tagline')}. Производитель текстиля в Ташкенте (Узбекистан): постельное бельё, махровые полотенца и халаты, текстиль для гостиниц (HoReCa), хлопковые ткани, трикотажное полотно, хлопковая пряжа. Оптовые продажи, private label, экспорт в страны СНГ.
@@ -133,7 +134,7 @@ export function llmsTxt() {
 - Сертификаты: Oʻzstandart, OEKO-TEX Standard 100, сертификат происхождения СТ-1
 - Контакты: ${site.phone}, Telegram @${site.telegram}, ${site.email}
 - Адрес: ${t('company.address')}
-- Языки сайта: узбекский, русский
+- Языки сайта: узбекский, русский, английский
 
 ## Каталог
 ${cat('ru')}
@@ -147,6 +148,13 @@ ${products.map((p) => `- [${p.name.ru}](${abs(`/ru/product/${p.slug}`)}): ${t.me
 ${cat('uz')}
 ${products.map((p) => `- [${p.name.uz}](${abs(`/uz/product/${p.slug}`)})`).join('\n')}
 - [Savol-javoblar](${abs('/uz#faq')})
+
+## English
+- [Home](${abs('/en')}) — ${te('company.tagline')}
+- [Catalogue](${abs('/en/catalog')})
+${cat('en')}
+${products.map((p) => `- [${te.pick(p.name)}](${abs(`/en/product/${p.slug}`)}): ${te.meta('fabrics', p.fabric)}, ${te.meta('compositions', p.composition)}${p.density ? `, ${p.density} g/m²` : ''}; minimum order ${p.minOrder} ${te.unitN(p.minOrder, p.unit)}`).join('\n')}
+- [FAQ](${abs('/en#faq')})
 
 ## Optional
 - [Sitemap](${abs('/sitemap.xml')})

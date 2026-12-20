@@ -1,6 +1,6 @@
 # TOLA Textile — to'qimachilik kompaniyasi sayti (demo-versiya)
 
-Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 2 til (o'zbek va rus), kunduzgi/tungi rejim, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
+Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 3 til (oʻzbek, rus, ingliz), kunduzgi/tungi rejim, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
 Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (buyurtmachining haqiqiy ma'lumotlari bilan almashtiriladi).
 
 ## Docker orqali ishga tushirish (tavsiya etiladi)
@@ -50,7 +50,7 @@ npm install
 npm start
 ```
 
-4. Brauzerda oching: **http://localhost:3000** — sayt (o'zbekcha `/uz`, ruscha `/ru`), **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
+4. Brauzerda oching: **http://localhost:3000** — sayt (oʻzbekcha `/uz`, ruscha `/ru`, inglizcha `/en`), **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
 
 Kod o'zgarganda avtomatik qayta yuklash uchun `npm start` o'rniga `npm run dev`.
 
@@ -66,16 +66,17 @@ copy .env.example .env
 | Bosqich | Saytda |
 |---|---|
 | **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **2 til: o'zbekcha (asosiy) va ruscha** · **kunduzgi / tungi rejim** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
-| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (uz + ru, alternate havolalar bilan) · `/robots.txt` · **8 ta kategoriya sahifasi** (`/uz/catalog/bedding` …): o'z title/description/H1, ikki tilda SEO-matn, ItemList belgilash; eski `?category=` havolalari 301 bilan yo'naltiriladi |
+| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (uz + ru + en, alternate havolalar bilan) · `/robots.txt` · **8 ta kategoriya sahifasi** (`/uz/catalog/bedding` …): o'z title/description/H1, ikki tilda SEO-matn, ItemList belgilash; eski `?category=` havolalari 301 bilan yo'naltiriladi |
 | **3. AI-qidiruv (GEO)** | `/llms.txt` — neyrotarmoqlar uchun kompaniya faktlari (ishlab chiqarish, min. buyurtma, muddat, sertifikatlar, mahsulotlar) · robots.txt'da GPTBot, ClaudeBot, PerplexityBot, Google-Extended, YandexBot uchun aniq ruxsat · «Savol — javob» bloki + FAQPage belgilash |
 | **4. Telegram-bot** | Saytdagi har bir ariza darhol menejer/guruhga keladi · **«Принято / В работе / Закрыто»** tugmalari saytdagi statusni o'zgartiradi · **30 daqiqa** javobsiz qolgan ariza haqida eslatma · **kunlik hisobot** (soati `.env` da) · Google-jadvalga yozish (Apps Script webhook) · admin-paneldan CSV eksport |
 
 ## Tillar va dizayn
 
-- **Tillar:** faqat **o'zbekcha** (asosiy, `/uz`) va **ruscha** (`/ru`). `/` brauzer tiliga qarab yo'naltiradi
-  (rus tilidagi brauzer → `/ru`, qolganlari → `/uz`). Har bir sahifada `hreflang="uz"`, `hreflang="ru"` va
-  `x-default` (→ `/uz`). Matnlar: `src/locales/uz.json`, `src/locales/ru.json`; mahsulotlar — `{ uz, ru }`
-  (admin-panelda ikkala nom ham majburiy).
+- **Tillar:** **oʻzbekcha** (asosiy, `/uz`), **ruscha** (`/ru`) va **inglizcha** (`/en`). `/` brauzer tiliga qarab
+  yoʻnaltiradi (rus → `/ru`, ingliz → `/en`, qolganlari → `/uz`). Har bir sahifada `hreflang` uchala til uchun va
+  `x-default` (→ `/uz`). Matnlar: `src/locales/{uz,ru,en}.json`; kategoriyalar, SEO-matnlar va mahsulotlar — `{ uz, ru, en }`
+  (admin-panelda uchala nom majburiy). Testlar inglizcha sahifalarda kirill yoki oʻzbekcha soʻz qolmaganini va har bir
+  kategoriya/mahsulotda uchala til borligini tekshiradi.
 - **Kunduzgi / tungi rejim:** sarlavhadagi oy/quyosh tugmasi. Birinchi kirishda tizim sozlamasiga
   (`prefers-color-scheme`) moslashadi, tanlov `localStorage` da saqlanadi. Mavzu sahifa chizilishidan oldin
   qo'llanadi — oq «miltillash» bo'lmaydi.
@@ -128,7 +129,7 @@ function doPost(e) {
 ```
 src/
   server.js, app.js        Express server, xavfsizlik headerlari
-  routes/site.js           sahifalar (/uz, /ru), sitemap, robots, llms.txt
+  routes/site.js           sahifalar (/uz, /ru, /en), sitemap, robots, llms.txt
   routes/api.js            POST /api/leads — ariza qabul qilish (validatsiya, honeypot, rate limit)
   routes/admin.js          admin-panel: arizalar, statuslar, CSV, mahsulotlar CRUD
   services/telegram.js     Telegram-bot (tugmalar, eslatma, kunlik hisobot)

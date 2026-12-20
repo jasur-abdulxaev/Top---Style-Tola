@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { config } from '../config.js';
 import { db } from '../store.js';
 import { appendLeadToSheet } from './sheets.js';
 import { telegram } from './telegram.js';
@@ -22,7 +23,7 @@ export function validateLead(body = {}) {
     product: clean(body.product, 160),
     quantity: clean(body.quantity, 80),
     message: clean(body.message, 1000),
-    lang: ['uz', 'ru'].includes(body.lang) ? body.lang : 'uz',
+    lang: config.languages.includes(body.lang) ? body.lang : config.defaultLang,
     page: clean(body.page, 200),
   };
   const digits = data.phone.replace(/\D/g, '');

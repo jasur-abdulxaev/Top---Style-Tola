@@ -4,7 +4,8 @@
       "image": "bedding-1.jpg",
       "name": {
         "ru": "Постельное бельё",
-        "uz": "Choyshab toʻplamlari"
+        "uz": "Choyshab toʻplamlari",
+        "en": "Bed linen"
       },
       "seo": {
         "uz": {
@@ -26,6 +27,16 @@
             "Шьём постельное бельё из ткани собственного производства на 100% узбекском хлопке: мягкий сатин с блеском (125 г/м²), практичная бязь по ГОСТ (142 г/м²) и лёгкий поплин (115 г/м²). В комплекте — простыня, пододеяльник и наволочки; размеры: 1,5-спальный, 2-спальный, евро и семейный.",
             "Оптовый заказ — от 50 комплектов. Модели со склада отгружаем за 3–5 дней, под ваш рисунок или размер — за 10–21 день после согласования образца. Private label: этикетка, коробка и штрихкоды с вашим брендом."
           ]
+        },
+        "en": {
+          "title": "Wholesale Bed Linen from the Manufacturer | TOLA Textile",
+          "desc": "Wholesale bed linen sets in sateen, calico and poplin: single, double, euro and family sizes. From 50 sets, Uzbek cotton, packed under your brand.",
+          "h1": "Wholesale bed linen",
+          "intro": "Sateen, calico and poplin sets for retailers, marketplaces and hotels — from 50 sets.",
+          "text": [
+            "We sew bed linen from fabric we weave ourselves from 100% Uzbek cotton: soft lustrous sateen (125 g/m²), hard-wearing GOST calico (142 g/m²) and light poplin (115 g/m²). Each set includes a sheet, a duvet cover and pillowcases; sizes are single, double, euro and family.",
+            "Wholesale orders start at 50 sets. Stock designs ship in 3–5 days; your own print or size takes 10–21 days after sample approval. Private label: labels, boxes and barcodes with your brand."
+          ]
         }
       }
     },
@@ -33,7 +44,8 @@
       "image": "towels-1.jpg",
       "name": {
         "ru": "Махровые полотенца",
-        "uz": "Maxra sochiqlar"
+        "uz": "Maxra sochiqlar",
+        "en": "Terry towels"
       },
       "seo": {
         "uz": {
@@ -55,6 +67,16 @@
             "Ткём полотенца из петельной хлопковой пряжи: плотность 500–600 г/м², быстро впитывают влагу и остаются мягкими после сотен стирок. Размеры: 30×50, 50×90 и 70×140 см; цвета — белый, бежевый, серый, голубой и индиго.",
             "Минимальный заказ — 100 шт. Добавим жаккардовый бордюр, вышивку логотипа или этикетку. Белые полотенца для гостиниц, которые выдерживают стирку при 90 °C, — в разделе «Текстиль для гостиниц»."
           ]
+        },
+        "en": {
+          "title": "Wholesale Terry Towels — 500–600 g/m² | TOLA Textile",
+          "desc": "Wholesale cotton terry towels: face, hand and bath sizes, 500–600 g/m². From 100 pcs, jacquard border and logo embroidery.",
+          "h1": "Wholesale terry towels",
+          "intro": "Dense towels in looped cotton yarn for retailers, spas and hotels — from 100 pcs.",
+          "text": [
+            "We weave towels from looped cotton yarn: 500–600 g/m², quick to absorb and still soft after hundreds of washes. Sizes 30×50, 50×90 and 70×140 cm; colours white, beige, grey, light blue and indigo.",
+            "The minimum order is 100 pcs. We can add a jacquard border, logo embroidery or a label. White hotel towels that withstand washing at 90 °C are in the Hotel textiles section."
+          ]
         }
       }
     },
@@ -62,7 +84,8 @@
       "image": "towels-robe.jpg",
       "name": {
         "ru": "Халаты",
-        "uz": "Xalatlar"
+        "uz": "Xalatlar",
+        "en": "Bathrobes"
       },
       "seo": {
         "uz": {
@@ -84,6 +107,16 @@
             "Шьём халаты из махры плотностью 400 г/м² на 100% хлопке: шалевый воротник, пояс, два кармана и вешалка. Размеры от S до XXL, цвета — белый, серый и индиго.",
             "Минимальный заказ — 50 шт. Для спа-центров и гостиниц вышиваем логотип на груди и упаковываем каждый халат в отдельный пакет. Образец по Ташкенту доставим бесплатно."
           ]
+        },
+        "en": {
+          "title": "Wholesale Terry Bathrobes for Home, Spa, Hotels | TOLA Textile",
+          "desc": "Wholesale cotton terry bathrobes: shawl collar, belt and pockets, sizes S–XXL. From 50 pcs, logo embroidery on the chest.",
+          "h1": "Wholesale bathrobes",
+          "intro": "Terry bathrobes for home, spas and hotels — from 50 pcs, with logo embroidery.",
+          "text": [
+            "We sew bathrobes from 400 g/m² terry in 100% cotton: shawl collar, belt, two pockets and a hanging loop. Sizes S to XXL, colours white, grey and indigo.",
+            "The minimum order is 50 pcs. For spas and hotels we embroider your logo on the chest and pack each robe individually. A sample is delivered free within Tashkent."
+          ]
         }
       }
     },
@@ -91,7 +124,8 @@
       "image": "hotel-1.jpg",
       "name": {
         "ru": "Текстиль для гостиниц",
-        "uz": "Mehmonxonalar uchun tekstil"
+        "uz": "Mehmonxonalar uchun tekstil",
+        "en": "Hotel textiles"
       },
       "seo": {
         "uz": {
@@ -113,6 +147,16 @@
             "Гостиничный текстиль стирают ежедневно, поэтому мы используем перкаль 200 TC и махру плотностью 600 г/м²: выдерживают стирку при 90 °C и хлорное отбеливание, сохраняют форму и белизну. Отшиваем комплекты по размерам ваших матрасов, включая king-size, и маркируем для прачечной.",
             "Для сетевых отелей держим складской запас — дозаказ в том же цвете партии отгружаем за 3–5 дней. Вышивка логотипа, бесплатные образцы, договор и оплата перечислением."
           ]
+        },
+        "en": {
+          "title": "Wholesale Hotel Textiles — HoReCa | TOLA Textile",
+          "desc": "Percale bed linen, 600 g/m² towels and bathrobes for hotels, made for industrial washing at 90 °C. Sewn to your sizes, with logo and repeat-order stock.",
+          "h1": "Hotel textiles",
+          "intro": "Percale bed linen, white towels and bathrobes for industrial laundering — with stock held for repeat orders.",
+          "text": [
+            "Hotel textiles are washed every day, so we use 200 TC percale and 600 g/m² terry: they withstand washing at 90 °C and chlorine bleaching and keep their shape and whiteness. We sew sets to your mattress sizes, including king size, and label them for the laundry.",
+            "For hotel chains we hold stock, so a repeat order in the same dye lot ships in 3–5 days. Logo embroidery, free samples, a supply contract and payment by bank transfer."
+          ]
         }
       }
     },
@@ -120,7 +164,8 @@
       "image": "rolls-1.jpg",
       "name": {
         "ru": "Хлопковые ткани",
-        "uz": "Paxta matolari"
+        "uz": "Paxta matolari",
+        "en": "Cotton fabrics"
       },
       "seo": {
         "uz": {
@@ -142,6 +187,16 @@
             "Ткани из узбекского хлопка: бязь по ГОСТ (ширина 150, 220 и 240 см) и гладкокрашеный сатин (ширина 240 см). Реактивные красители дают стойкость окраски 4–5 баллов, усадка — не более 3%.",
             "Минимальный заказ — 1000 метров. Сатин красим в более чем 40 цветов по карте Pantone; образцы и карту цветов отправим по запросу. Для швейных цехов возможен договор на регулярные поставки."
           ]
+        },
+        "en": {
+          "title": "Wholesale Cotton Fabrics: Calico and Sateen Rolls | TOLA Textile",
+          "desc": "Wholesale cotton fabrics on rolls: bleached and grey calico, piece-dyed sateen, 150–240 cm wide. From 1,000 metres, over 40 Pantone colours.",
+          "h1": "Wholesale cotton fabrics",
+          "intro": "Calico and sateen on rolls for bed linen, workwear and garment factories — from 1,000 metres.",
+          "text": [
+            "Fabrics from Uzbek cotton: GOST calico (150, 220 and 240 cm wide) and piece-dyed sateen (240 cm wide). Reactive dyes give colour fastness of grade 4–5, with shrinkage of no more than 3%.",
+            "The minimum order is 1,000 metres. We dye sateen in more than 40 Pantone colours; samples and a colour card are sent on request. Garment factories can sign a contract for regular supply."
+          ]
         }
       }
     },
@@ -149,7 +204,8 @@
       "image": "knit-1.jpg",
       "name": {
         "ru": "Трикотажное полотно",
-        "uz": "Trikotaj mato"
+        "uz": "Trikotaj mato",
+        "en": "Knitted fabric"
       },
       "seo": {
         "uz": {
@@ -171,6 +227,16 @@
             "Вяжем кулирку (single jersey, 160 г/м²) и трёхнитку с начёсом (320 г/м²) из гребенной (пенье) хлопковой пряжи. Кулирка подходит для футболок, пижам и детской одежды, футер — для худи и спортивных костюмов: плотная лицевая сторона и мягкий начёс с изнанки.",
             "Минимальный заказ — 300 кг. Полотно — трубкой или открытое, красим в выбранный вами цвет. Каждая партия отгружается с сертификатом качества."
           ]
+        },
+        "en": {
+          "title": "Wholesale Knitted Fabric: Jersey and Fleece | TOLA Textile",
+          "desc": "Wholesale cotton knitted fabric: combed single jersey and brushed 3-thread fleece. From 300 kg, tubular or open width, dyed to any colour.",
+          "h1": "Wholesale knitted fabric",
+          "intro": "Single jersey and fleece for T-shirts, hoodies and childrenswear — from 300 kg.",
+          "text": [
+            "We knit single jersey (160 g/m²) and brushed 3-thread fleece (320 g/m²) from combed cotton yarn. Single jersey suits T-shirts, pyjamas and childrenswear; fleece suits hoodies and tracksuits, with a dense face and a soft brushed back.",
+            "The minimum order is 300 kg. The fabric comes tubular or open width, dyed to the colour you choose. Every batch ships with a quality certificate."
+          ]
         }
       }
     },
@@ -178,7 +244,8 @@
       "image": "pillows.jpg",
       "name": {
         "ru": "Подушки и одеяла",
-        "uz": "Yostiq va koʻrpalar"
+        "uz": "Yostiq va koʻrpalar",
+        "en": "Pillows and duvets"
       },
       "seo": {
         "uz": {
@@ -200,6 +267,16 @@
             "Чехлы подушек шьём из плотного хлопкового тика, наполнитель — полое силиконизированное волокно: гипоаллергенное, быстро восстанавливает форму и стирается при 40 °C. Чехол на молнии позволяет регулировать объём наполнителя.",
             "Размеры — 50×70 и 70×70 см, минимальный заказ — 100 шт. Для маркетплейсов упаковываем поштучно со штрихкодом; одеяла шьём под заказ."
           ]
+        },
+        "en": {
+          "title": "Wholesale Pillows — Cotton Ticking, Hypoallergenic | TOLA Textile",
+          "desc": "Wholesale pillows in cotton ticking: hypoallergenic siliconised fibre, zipped cover, washable at 40 °C. 50×70 and 70×70 cm, from 100 pcs.",
+          "h1": "Wholesale pillows and duvets",
+          "intro": "Hypoallergenic pillows in cotton ticking for homes, hotels and marketplaces — from 100 pcs.",
+          "text": [
+            "Pillow covers are sewn from dense cotton ticking and filled with hollow siliconised fibre: hypoallergenic, quick to recover its shape and washable at 40 °C. A zipped cover lets you adjust the amount of filling.",
+            "Sizes are 50×70 and 70×70 cm, with a minimum order of 100 pcs. For marketplaces we pack each pillow individually with a barcode; duvets are made to order."
+          ]
         }
       }
     },
@@ -207,7 +284,8 @@
       "image": "yarn-1.jpg",
       "name": {
         "ru": "Хлопковая пряжа",
-        "uz": "Paxta ipi"
+        "uz": "Paxta ipi",
+        "en": "Cotton yarn"
       },
       "seo": {
         "uz": {
@@ -229,6 +307,16 @@
             "Прядём кардную пряжу Ne 20/1, Ne 30/1 и Ne 40/1 из 100% узбекского хлопка на оборудовании Rieter. Пряжа ровная, прочная, с низкой ворсистостью — подходит для кругловязальных машин и ткацких станков.",
             "Пряжу отгружаем на бобинах по 1,89 кг, уложенных на паллеты. Минимальный заказ — 300 кг; для экспорта оформляем сертификат происхождения СТ-1 и паспорт качества."
           ]
+        },
+        "en": {
+          "title": "Wholesale Cotton Yarn — Carded Ne 20/1–40/1 | TOLA Textile",
+          "desc": "Wholesale carded yarn from Uzbek cotton: Ne 20/1, 30/1 and 40/1 for knitting and weaving, 1.89 kg cones. From 300 kg, ST-1 certificate of origin.",
+          "h1": "Wholesale cotton yarn",
+          "intro": "Carded yarn from Uzbek cotton for knitting and weaving — from 300 kg.",
+          "text": [
+            "We spin carded yarn Ne 20/1, Ne 30/1 and Ne 40/1 from 100% Uzbek cotton on Rieter equipment. The yarn is even and strong with low hairiness, suitable for circular knitting machines and weaving looms.",
+            "Yarn ships on 1.89 kg cones stacked on pallets. The minimum order is 300 kg; for export we issue an ST-1 certificate of origin and a quality certificate."
+          ]
         }
       }
     }
@@ -237,55 +325,64 @@
     "satin": {
       "name": {
         "ru": "Сатин",
-        "uz": "Satin"
+        "uz": "Satin",
+        "en": "Sateen"
       }
     },
     "calico": {
       "name": {
         "ru": "Бязь",
-        "uz": "Byaz"
+        "uz": "Byaz",
+        "en": "Calico"
       }
     },
     "poplin": {
       "name": {
         "ru": "Поплин",
-        "uz": "Poplin"
+        "uz": "Poplin",
+        "en": "Poplin"
       }
     },
     "percale": {
       "name": {
         "ru": "Перкаль",
-        "uz": "Perkal"
+        "uz": "Perkal",
+        "en": "Percale"
       }
     },
     "terry": {
       "name": {
         "ru": "Махра",
-        "uz": "Maxra"
+        "uz": "Maxra",
+        "en": "Terry"
       }
     },
     "jersey": {
       "name": {
         "ru": "Кулирка",
-        "uz": "Kulirka"
+        "uz": "Kulirka",
+        "en": "Single jersey"
       }
     },
     "fleece": {
       "name": {
         "ru": "Футер 3-нитка",
-        "uz": "Futer (3 ipli)"
+        "uz": "Futer (3 ipli)",
+        "en": "3-thread fleece"
       }
     },
     "ticking": {
       "name": {
         "ru": "Тик",
-        "uz": "Tik"
+        "uz": "Tik",
+        "en": "Ticking"
       }
     },
     "yarn": {
       "name": {
         "ru": "Пряжа",
-        "uz": "Ip"
+        "uz": "Ip",
+        "en": "Yarn"
       }
     }
   },
@@ -293,19 +390,22 @@
     "cotton100": {
       "name": {
         "ru": "100% хлопок",
-        "uz": "100% paxta"
+        "uz": "100% paxta",
+        "en": "100% cotton"
       }
     },
     "cotton80poly20": {
       "name": {
         "ru": "80% хлопок, 20% полиэстер",
-        "uz": "80% paxta, 20% poliester"
+        "uz": "80% paxta, 20% poliester",
+        "en": "80% cotton, 20% polyester"
       }
     },
     "cotton50poly50": {
       "name": {
         "ru": "50% хлопок, 50% полиэстер",
-        "uz": "50% paxta, 50% poliester"
+        "uz": "50% paxta, 50% poliester",
+        "en": "50% cotton, 50% polyester"
       }
     }
   },
@@ -314,70 +414,80 @@
       "hex": "#ffffff",
       "name": {
         "ru": "Белый",
-        "uz": "Oq"
+        "uz": "Oq",
+        "en": "White"
       }
     },
     "ivory": {
       "hex": "#f3ead8",
       "name": {
         "ru": "Молочный",
-        "uz": "Sutrang"
+        "uz": "Sutrang",
+        "en": "Ivory"
       }
     },
     "beige": {
       "hex": "#d9c3a5",
       "name": {
         "ru": "Бежевый",
-        "uz": "Bej"
+        "uz": "Bej",
+        "en": "Beige"
       }
     },
     "gray": {
       "hex": "#9aa0a8",
       "name": {
         "ru": "Серый",
-        "uz": "Kulrang"
+        "uz": "Kulrang",
+        "en": "Grey"
       }
     },
     "indigo": {
       "hex": "#2b3a8c",
       "name": {
         "ru": "Индиго",
-        "uz": "Indigo"
+        "uz": "Indigo",
+        "en": "Indigo"
       }
     },
     "blue": {
       "hex": "#7fa7d9",
       "name": {
         "ru": "Голубой",
-        "uz": "Havorang"
+        "uz": "Havorang",
+        "en": "Light blue"
       }
     },
     "red": {
       "hex": "#b8323f",
       "name": {
         "ru": "Гранатовый",
-        "uz": "Anorrang"
+        "uz": "Anorrang",
+        "en": "Pomegranate"
       }
     },
     "green": {
       "hex": "#5f8a6b",
       "name": {
         "ru": "Оливковый",
-        "uz": "Zaytunrang"
+        "uz": "Zaytunrang",
+        "en": "Olive"
       }
     },
     "black": {
       "hex": "#222222",
       "name": {
         "ru": "Чёрный",
-        "uz": "Qora"
+        "uz": "Qora",
+        "en": "Black"
       }
     },
     "print": {
       "hex": "linear-gradient(135deg,#2b3a8c 0 33%,#b8323f 33% 66%,#f3ead8 66%)",
       "name": {
         "ru": "Принт",
-        "uz": "Naqshli"
+        "uz": "Naqshli",
+        "en": "Print"
       }
     }
   },
@@ -385,32 +495,46 @@
     "set": {
       "name": {
         "ru": "комплект",
-        "uz": "toʻplam"
+        "uz": "toʻplam",
+        "en": "set"
       },
       "forms": {
         "ru": [
           "комплект",
           "комплекта",
           "комплектов"
+        ],
+        "en": [
+          "set",
+          "sets"
         ]
       }
     },
     "pcs": {
       "name": {
         "ru": "шт.",
-        "uz": "dona"
+        "uz": "dona",
+        "en": "pcs"
+      },
+      "forms": {
+        "en": [
+          "pc",
+          "pcs"
+        ]
       }
     },
     "m": {
       "name": {
         "ru": "м",
-        "uz": "m"
+        "uz": "m",
+        "en": "m"
       }
     },
     "kg": {
       "name": {
         "ru": "кг",
-        "uz": "kg"
+        "uz": "kg",
+        "en": "kg"
       }
     }
   },
@@ -418,67 +542,78 @@
     "1.5": {
       "name": {
         "uz": "1,5 kishilik",
-        "ru": "1,5-спальный"
+        "ru": "1,5-спальный",
+        "en": "Single"
       }
     },
     "2": {
       "name": {
         "uz": "2 kishilik",
-        "ru": "2-спальный"
+        "ru": "2-спальный",
+        "en": "Double"
       }
     },
     "euro": {
       "name": {
         "uz": "Yevro",
-        "ru": "Евро"
+        "ru": "Евро",
+        "en": "Euro"
       }
     },
     "family": {
       "name": {
         "uz": "Oilaviy",
-        "ru": "Семейный"
+        "ru": "Семейный",
+        "en": "Family"
       }
     },
     "king": {
       "name": {
         "uz": "King size",
-        "ru": "King size"
+        "ru": "King size",
+        "en": "King size"
       }
     },
     "180 open": {
       "name": {
         "uz": "180 sm, ochiq eni",
-        "ru": "180 см, открытое"
+        "ru": "180 см, открытое",
+        "en": "180 cm, open width"
       }
     },
     "185 open": {
       "name": {
         "uz": "185 sm, ochiq eni",
-        "ru": "185 см, открытое"
+        "ru": "185 см, открытое",
+        "en": "185 cm, open width"
       }
     },
     "90 tube": {
       "name": {
         "uz": "90 sm, trubka",
-        "ru": "90 см, чулок"
+        "ru": "90 см, чулок",
+        "en": "90 cm, tubular"
       }
     },
     "150": {
       "name": {
         "uz": "150 sm",
-        "ru": "150 см"
+        "ru": "150 см",
+        "en": "150 cm"
       }
     },
     "220": {
       "name": {
         "uz": "220 sm",
-        "ru": "220 см"
+        "ru": "220 см",
+        "en": "220 cm"
       }
     },
     "240": {
       "name": {
         "uz": "240 sm",
-        "ru": "240 см"
+        "ru": "240 см",
+        "en": "240 cm"
       }
     }
   }
