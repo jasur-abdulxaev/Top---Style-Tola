@@ -107,6 +107,28 @@ test('заявка: валидация и сохранение', async () => {
   assert.equal(lead.name, 'Иван');
 });
 
+test('hamkorlik: kontaktlar, xarita, segmentli soʻrov', async () => {
+  for (const lang of ['uz', 'ru']) {
+    const res = await get(`/${lang}`);
+    const html = await res.text();
+    assert.match(html, /instagram\.com\/tola_textile_demo/);
+    assert.match(html, /mailto:/);
+    assert.match(html, /data-map-load/);
+    assert.match(html, /name="segment" value="horeca"/);
+    assert.match(html, /name="type" value="partner"/);
+    assert.match(res.headers.get('content-security-policy'), /frame-src https:\/\/www\.google\.com/);
+  }
+  const post = (body) => get('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  assert.equal((await post({ type: 'partner', segment: 'horeca', name: 'Dilnoza', phone: '+998901234567', lang: 'uz' })).status, 201);
+  let lead = db.leads.all().at(-1);
+  assert.equal(lead.type, 'partner');
+  assert.equal(lead.segment, 'horeca');
+  assert.equal((await post({ type: 'hack', segment: '<b>', name: 'Ali', phone: '+998901234568' })).status, 201);
+  lead = db.leads.all().at(-1);
+  assert.equal(lead.type, 'request');
+  assert.equal(lead.segment, '');
+});
+
 test('админка: без входа редирект, с паролем — доступ, смена статуса', async () => {
   assert.equal((await get('/admin')).status, 302);
   const bad = await get('/admin/login', { method: 'POST', body: new URLSearchParams({ password: 'x' }) });
@@ -147,7 +169,7 @@ test('скорость: сжатие, адаптивные фото, верси�
   assert.match(html, /srcset="\/img\/w\/[\w-]+-480\.webp 480w/);
   assert.match(html, /href="\/css\/site\.css\?v=[0-9a-f]{8}"/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
-  assert.equal((await get('/fonts/onest-latin-f5814c.woff2')).status, 200);
+  assert.equal((await get('/fonts/manrope-latin-498cf8.woff2')).status, 200);
 });
 
 test('безопасность: CSP с nonce, CSV без формул, X-Forwarded-For не обходит лимит', async () => {

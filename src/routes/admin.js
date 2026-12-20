@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { catalogMeta, formatPrice, translator } from '../i18n.js';
 import { checkPassword, clearSession, isAuthed, requireAdmin, setSession } from '../middleware/auth.js';
 import { rateLimit } from '../middleware/rateLimit.js';
+import { LEAD_TYPES, SEGMENTS } from '../services/lead-meta.js';
 import { setLeadStatus, STATUS_LABELS, STATUSES } from '../services/leads.js';
 import { telegram } from '../services/telegram.js';
 import { db } from '../store.js';
@@ -22,7 +23,7 @@ admin.use((req, res, next) => {
 
 const t = translator('ru');
 const view = (res, name, extra) => res.render(`admin/${name}`, {
-  t, catalogMeta, STATUSES, STATUS_LABELS, fmt: (n) => formatPrice(n, 'ru'),
+  t, catalogMeta, STATUSES, STATUS_LABELS, SEGMENTS, fmt: (n) => formatPrice(n, 'ru'),
   integrations: { telegram: telegram.enabled, telegramToken: Boolean(config.telegram.token), sheets: Boolean(config.sheetsWebhookUrl) },
   ...extra,
 });
@@ -58,14 +59,14 @@ admin.post('/leads/:id/status', async (req, res) => {
 });
 
 admin.get('/leads.csv', (req, res) => {
-  const cols = ['number', 'createdAt', 'status', 'type', 'name', 'phone', 'company', 'product', 'quantity', 'message', 'lang', 'page'];
+  const cols = ['number', 'createdAt', 'status', 'type', 'segment', 'name', 'phone', 'company', 'product', 'quantity', 'message', 'lang', 'page'];
   // Значения, начинающиеся с = + - @, Excel выполняет как формулу — экранируем апострофом
   const cell = (v) => {
     let s = String(v ?? '');
     if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     return `"${s.replace(/"/g, '""')}"`;
   };
-  const csv = [cols.join(';'), ...db.leads.all().map((l) => cols.map((c) => cell(c === 'status' ? STATUS_LABELS[l.status] : l[c])).join(';'))].join('\r\n');
+  const csv = [cols.join(';'), ...db.leads.all().map((l) => cols.map((c) => cell(c === 'status' ? STATUS_LABELS[l.status] : c === 'type' ? LEAD_TYPES[l.type] : c === 'segment' ? SEGMENTS[l.segment] : l[c])).join(';'))].join('\r\n');
   res.attachment('leads.csv').type('text/csv; charset=utf-8').send(`\ufeff${csv}`);
 });
 

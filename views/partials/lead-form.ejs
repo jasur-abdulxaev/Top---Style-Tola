@@ -2,6 +2,14 @@
   <input type="hidden" name="type" value="<%= locals.formType || 'request' %>">
   <input type="hidden" name="lang" value="<%= lang %>">
   <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <% if (locals.segments) { %>
+  <fieldset class="seg">
+    <legend><%= t('partner.segment') %></legend>
+    <div class="seg-list">
+      <% for (const [k, v] of Object.entries(t('partner.segments'))) { %><label class="seg-opt"><input type="radio" name="segment" value="<%= k %>"><span><%= v %></span></label><% } %>
+    </div>
+  </fieldset>
+  <% } %>
   <div class="fields">
     <label><span><%= t('form.name') %> *</span><input id="<%= formId %>-name" name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
     <label><span><%= t('form.phone') %> *</span><input id="<%= formId %>-phone" name="phone" type="tel" required placeholder="+998 __ ___-__-__" maxlength="32" autocomplete="tel"></label>
@@ -12,7 +20,7 @@
     <% } %>
     <label class="wide"><span><%= t('form.message') %></span><textarea id="<%= formId %>-message" name="message" rows="3" maxlength="1000"></textarea></label>
   </div>
-  <button class="btn btn-block" type="submit"><span><%= t('form.submit') %></span></button>
+  <button class="btn btn-block" type="submit"><span><%= locals.submitLabel || t('form.submit') %></span></button>
   <p class="consent"><%= t('form.consent') %> <a href="<%= href('/' + lang + '/privacy') %>"><%= t('privacy.link') %></a></p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>

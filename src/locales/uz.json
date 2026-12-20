@@ -219,7 +219,8 @@
     "email": "Pochta",
     "address": "Manzil",
     "hours": "Ish vaqti",
-    "map": "Xaritada ochish"
+    "map": "Xaritada ochish",
+    "instagram": "Instagram"
   },
   "footer": {
     "rights": "Barcha huquqlar himoyalangan.",
@@ -269,5 +270,25 @@
       }
     ],
     "note": "Namunaviy matn: saytni ishga tushirishdan oldin kompaniya yuristi bilan tekshiring."
+  },
+  "partner": {
+    "label": "Hamkorlik",
+    "title": "Keling, birga ishlaymiz",
+    "text": "Doʻkon, mehmonxona, oʻz brendingiz yoki distribyutsiya uchun sharoitlarni kelishib olamiz. Soʻrov qoldiring: menejer narxlar roʻyxati va namunalar boʻyicha ish vaqtida 15 daqiqada bogʻlanadi.",
+    "formTitle": "Hamkorlik soʻrovi",
+    "formText": "Yoʻnalishni tanlang. Soʻrovingiz menejerning Telegramiga keladi.",
+    "segment": "Hamkorlik yoʻnalishi",
+    "segments": {
+      "retail": "Doʻkon / ulgurji savdo",
+      "horeca": "Mehmonxona / HoReCa",
+      "brand": "Oʻz brendim ostida",
+      "export": "Distribyutsiya / eksport"
+    },
+    "submit": "Soʻrov yuborish",
+    "mapTitle": "Ishlab chiqarish va ofis",
+    "mapLoad": "Xaritani shu yerda koʻrsatish",
+    "mapNote": "Xarita Google Maps orqali yuklanadi.",
+    "mapFrame": "TOLA Textile xaritada",
+    "write": "Yozish"
   }
 }

@@ -192,12 +192,26 @@
     mark();
   }
 
+  // ---------- Xarita: Google Maps faqat bosilganda yuklanadi (tezlik va maxfiylik) ----------
+  for (const m of $$('[data-map]')) {
+    const b = $('[data-map-load]', m);
+    if (!b) continue;
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = m.dataset.src; f.title = m.dataset.title || 'Map';
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.setAttribute('allowfullscreen', '');
+      m.append(f); m.classList.add('loaded');
+    }, { once: true });
+  }
+
   // ---------- Формы заявок → /api/leads → Telegram менеджеру ----------
   const T = window.I18N || {};
   for (const f of $$('[data-lead-form]')) {
     const status = $('.form-status', f);
     const btn = $('button[type=submit]', f);
     const btnLabel = $('span', btn) || btn;
+    const btnText = btnLabel.textContent;
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = f.elements.name; const phone = f.elements.phone;
@@ -230,7 +244,7 @@
       } catch {
         status.textContent = T.error; status.classList.add('err');
       } finally {
-        btn.disabled = false; btnLabel.textContent = T.submit;
+        btn.disabled = false; btnLabel.textContent = btnText;
       }
     });
   }

@@ -7,7 +7,7 @@ export async function appendLeadToSheet(lead) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      id: lead.id, createdAt: lead.createdAt, status: lead.status, type: lead.type,
+      id: lead.id, createdAt: lead.createdAt, status: lead.status, type: lead.type, segment: lead.segment || '',
       name: lead.name, phone: lead.phone, company: lead.company, product: lead.product,
       quantity: lead.quantity, message: lead.message, lang: lead.lang, page: lead.page,
     }),

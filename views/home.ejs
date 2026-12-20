@@ -154,20 +154,56 @@
   </div>
 </section>
 
-<section class="request" id="request">
-  <figure class="request-bg"><%- img('bedding-mood.jpg') %></figure>
-  <div class="wrap request-in">
-    <div class="request-copy" data-reveal>
-      <h2><%= t('form.title') %></h2>
-      <p><%= t('form.text') %></p>
-      <ul class="contact-list">
-        <li><span><%= t('contacts.phone') %></span><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></li>
-        <li><span><%= t('contacts.telegram') %></span><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></li>
-        <li><span><%= t('contacts.hours') %></span><b><%= t('company.hours') %></b></li>
-      </ul>
+<section class="partner" id="request" aria-labelledby="partner-title">
+  <span class="suzani suzani-partner" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="partner-head" data-reveal>
+      <p class="label label-light"><%= t('partner.label') %></p>
+      <h2 id="partner-title"><%= t('partner.title') %></h2>
+      <p><%= t('partner.text') %></p>
     </div>
-    <div class="request-card" data-reveal style="--d:120ms">
-      <%- include('partials/lead-form', { formId: 'home' }) %>
+    <div class="partner-grid">
+      <div class="partner-info">
+        <ul class="p-contacts" data-reveal>
+          <li class="p-wide">
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><small><%= t('contacts.address') %></small><b><%= t('company.address') %></b><span class="p-sub"><%= t('contacts.hours') %>: <%= t('company.hours') %></span></div>
+          </li>
+          <li>
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+            <div><small><%= t('contacts.phone') %></small><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></div>
+          </li>
+          <li>
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div><small><%= t('contacts.email') %></small><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+          </li>
+          <li>
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></span>
+            <div><small><%= t('contacts.telegram') %></small><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></div>
+          </li>
+          <li>
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></span>
+            <div><small><%= t('contacts.instagram') %></small><a href="https://www.instagram.com/<%= site.instagram %>/" rel="noopener">@<%= site.instagram %></a></div>
+          </li>
+        </ul>
+        <div class="p-map" data-reveal style="--d:80ms" data-map data-src="https://www.google.com/maps?q=<%= site.geo.lat %>,<%= site.geo.lng %>&amp;z=15&amp;hl=<%= lang %>&amp;output=embed" data-title="<%= t('partner.mapFrame') %>">
+          <div class="p-map-face">
+            <span class="ikat p-map-ikat" aria-hidden="true"></span>
+            <p class="p-map-title"><%= t('partner.mapTitle') %></p>
+            <p class="p-map-addr"><%= t('company.address') %></p>
+            <div class="p-map-actions">
+              <button class="btn btn-sm btn-gold" type="button" data-map-load><span><%= t('partner.mapLoad') %></span></button>
+              <a class="p-map-link" href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %> ↗</a>
+            </div>
+            <small class="p-map-note"><%= t('partner.mapNote') %></small>
+          </div>
+        </div>
+      </div>
+      <div class="request-card partner-card" data-reveal style="--d:120ms">
+        <h3><%= t('partner.formTitle') %></h3>
+        <p class="partner-card-text"><%= t('partner.formText') %></p>
+        <%- include('partials/lead-form', { formId: 'home', formType: 'partner', segments: true, submitLabel: t('partner.submit') }) %>
+      </div>
     </div>
   </div>
 </section>

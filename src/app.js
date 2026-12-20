@@ -26,6 +26,8 @@ export function createApp() {
       `img-src 'self' data: ${analytics}`.trim(),
       "font-src 'self'",
       `connect-src 'self' ${analytics}`.trim(),
+      // Google Maps — только во фрейме, загружается по клику в блоке «Hamkorlik»
+      "frame-src https://www.google.com",
       "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'",
     ].join('; '));
     if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

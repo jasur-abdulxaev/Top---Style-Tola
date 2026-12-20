@@ -11,8 +11,9 @@
       <dl class="foot-contacts">
         <div><dt><%= t('contacts.phone') %></dt><dd><a href="tel:<%= site.phoneHref %>"><%= site.phone %></a></dd></div>
         <div><dt><%= t('contacts.telegram') %></dt><dd><a href="https://t.me/<%= site.telegram %>" rel="noopener">@<%= site.telegram %></a></dd></div>
+        <div><dt><%= t('contacts.instagram') %></dt><dd><a href="https://www.instagram.com/<%= site.instagram %>/" rel="noopener">@<%= site.instagram %></a></dd></div>
         <div><dt><%= t('contacts.email') %></dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd></div>
-        <div><dt><%= t('contacts.hours') %></dt><dd><%= t('company.hours') %></dd></div>
+        <div class="wide"><dt><%= t('contacts.hours') %></dt><dd><%= t('company.hours') %></dd></div>
         <div class="wide"><dt><%= t('contacts.address') %></dt><dd><%= t('company.address') %> · <a href="https://www.google.com/maps/search/?api=1&query=<%= site.geo.lat %>,<%= site.geo.lng %>" rel="noopener"><%= t('contacts.map') %></a></dd></div>
       </dl>
       <nav class="foot-nav" aria-label="<%= t('nav.catalog') %>">

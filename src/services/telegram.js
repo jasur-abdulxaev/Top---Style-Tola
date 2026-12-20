@@ -1,5 +1,6 @@
 import { config } from '../config.js';
 import { db } from '../store.js';
+import { LEAD_TYPES, SEGMENTS } from './lead-meta.js';
 
 /**
  * Telegram-бот для заявок (без внешних библиотек, Bot API через fetch).
@@ -34,11 +35,12 @@ async function api(method, payload, timeoutMs = 15_000) {
 
 function leadText(lead) {
   const rows = [
-    `<b>Заявка №${lead.number}</b> · ${lead.type === 'wholesale' ? 'оптовый запрос' : 'заявка с сайта'}`,
+    `<b>Заявка №${lead.number}</b> · ${LEAD_TYPES[lead.type] || LEAD_TYPES.request}`,
     `Статус: <b>${STATUS[lead.status]}</b>`,
     '',
     `👤 ${esc(lead.name)}${lead.company ? ` · ${esc(lead.company)}` : ''}`,
     `📞 <a href="tel:${esc(lead.phone.replace(/[^\d+]/g, ''))}">${esc(lead.phone)}</a>`,
+    lead.segment ? `🤝 ${SEGMENTS[lead.segment] || esc(lead.segment)}` : null,
     lead.product ? `📦 ${esc(lead.product)}` : null,
     lead.quantity ? `🔢 ${esc(lead.quantity)}` : null,
     lead.message ? `💬 ${esc(lead.message)}` : null,

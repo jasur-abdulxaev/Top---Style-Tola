@@ -28,10 +28,10 @@
   <tbody>
   <% for (const l of leads) { %>
   <tr>
-    <td data-l="№"><b><%= l.number %></b><br><small><%= l.type === 'wholesale' ? 'опт' : 'заявка' %> · <%= l.lang.toUpperCase() %></small></td>
+    <td data-l="№"><b><%= l.number %></b><br><small><%= { wholesale: 'опт', partner: 'партнёр' }[l.type] || 'заявка' %> · <%= l.lang.toUpperCase() %></small></td>
     <td data-l="Дата"><%= new Date(l.createdAt).toLocaleString('ru-RU', { timeZone: 'Asia/Tashkent', dateStyle: 'short', timeStyle: 'short' }) %></td>
     <td data-l="Клиент"><b><%= l.name %></b><br><a href="tel:<%= l.phone.replace(/[^\d+]/g, '') %>"><%= l.phone %></a><% if (l.company) { %><br><small><%= l.company %></small><% } %></td>
-    <td data-l="Запрос"><% if (l.product) { %><b><%= l.product %></b><br><% } %><% if (l.quantity) { %><%= l.quantity %><br><% } %><small><%= l.message %></small></td>
+    <td data-l="Запрос"><% if (l.segment) { %><span class="a-seg"><%= SEGMENTS[l.segment] %></span><br><% } %><% if (l.product) { %><b><%= l.product %></b><br><% } %><% if (l.quantity) { %><%= l.quantity %><br><% } %><small><%= l.message %></small></td>
     <td data-l="Статус">
       <form method="post" action="/admin/leads/<%= l.id %>/status" class="a-status">
         <select name="status" class="st-<%= l.status %>" data-autosubmit aria-label="Статус заявки <%= l.number %>">

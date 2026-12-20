@@ -2,6 +2,9 @@ import crypto from 'node:crypto';
 import { db } from '../store.js';
 import { appendLeadToSheet } from './sheets.js';
 import { telegram } from './telegram.js';
+import { LEAD_TYPES, SEGMENTS } from './lead-meta.js';
+
+export { LEAD_TYPES, SEGMENTS };
 
 export const STATUSES = ['new', 'accepted', 'in_work', 'closed'];
 export const STATUS_LABELS = { new: 'Новая', accepted: 'Принято', in_work: 'В работе', closed: 'Закрыто' };
@@ -11,7 +14,8 @@ const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ')
 /** Валидация входящей заявки. Возвращает { data } или { error }. */
 export function validateLead(body = {}) {
   const data = {
-    type: body.type === 'wholesale' ? 'wholesale' : 'request',
+    type: Object.hasOwn(LEAD_TYPES, body.type) ? body.type : 'request',
+    segment: Object.hasOwn(SEGMENTS, body.segment) ? body.segment : '',
     name: clean(body.name, 80),
     phone: clean(body.phone, 32),
     company: clean(body.company, 120),
