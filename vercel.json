@@ -4,27 +4,28 @@
   "installCommand": "npm ci --no-audit --no-fund",
   "buildCommand": "NODE_ENV=development npm run export",
   "outputDirectory": "dist",
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/uz", "destination": "/", "permanent": false },
-    { "source": "/:lang(ru|en)", "destination": "/:lang.html", "permanent": false },
-    { "source": "/:lang(uz|ru|en)/catalog", "destination": "/:lang-catalog.html", "permanent": false },
-    { "source": "/:lang(uz|ru|en)/catalog/:category([a-z-]+)", "destination": "/:lang-catalog-:category.html", "permanent": false },
-    { "source": "/:lang(uz|ru|en)/product/:slug([a-z0-9-]+)", "destination": "/:lang-product-:slug.html", "permanent": false },
-    { "source": "/:lang(uz|ru|en)/privacy", "destination": "/:lang-privacy.html", "permanent": false }
-  ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
     },
     {
-      "source": "/(fonts|vendor)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
+      "src": "/(fonts|vendor)/(.*)",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    { "src": "/uz/?", "status": 307, "headers": { "Location": "/" } },
+    { "src": "/(ru|en)/?", "status": 307, "headers": { "Location": "/$1.html" } },
+    { "src": "/(uz|ru|en)/catalog/?", "status": 307, "headers": { "Location": "/$1-catalog.html" } },
+    { "src": "/(uz|ru|en)/catalog/([a-z-]+)/?", "status": 307, "headers": { "Location": "/$1-catalog-$2.html" } },
+    { "src": "/(uz|ru|en)/product/([a-z0-9-]+)/?", "status": 307, "headers": { "Location": "/$1-product-$2.html" } },
+    { "src": "/(uz|ru|en)/privacy/?", "status": 307, "headers": { "Location": "/$1-privacy.html" } },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
 }
