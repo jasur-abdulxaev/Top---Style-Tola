@@ -40,7 +40,7 @@ birinchi marta kutubxonalarni o'rnatadi, serverni ishga tushiradi va brauzerda s
 
 Qo'lda:
 
-1. **Node.js 22 LTS** o'rnating: https://nodejs.org (o'rnatishda hamma narsani standart qoldiring).
+1. **Node.js 26 LTS** (yoki kamida 22) o'rnating: https://nodejs.org (o'rnatishda hamma narsani standart qoldiring).
 2. Loyihani yuklab oling (`git clone https://github.com/jasur-abdulxaev/Top---Style-Tola.git` yoki GitHub'dan ZIP) va loyiha papkasida terminal oching (Windows: papkada bo'sh joyga o'ng tugma → «Открыть в терминале»).
 3. Buyruqlar:
 
@@ -173,5 +173,5 @@ Haqiqiy sayt uchun buyurtmachining o'z mahsulot fotolari bilan almashtiring: fay
 
 ## CI
 
-Har bir push va pull request'da GitHub Actions (`.github/workflows/ci.yml`) testlarni Node 22 va 24 da ishga tushiradi,
+Har bir push va pull request'da GitHub Actions (`.github/workflows/ci.yml`) testlarni Node 22, 24 va 26 da ishga tushiradi,
 statik eksport va Docker obrazi yig'ilishini tekshiradi. Kutubxonalar yangilanishini Dependabot haftasiga bir kuzatadi.

@@ -5,7 +5,7 @@
   "description": "Сайт текстильной компании: каталог с фильтрами, UZ/RU, kun/tun rejimi, SEO + GEO, заявки в Telegram, админ-панель (демо-версия)",
   "type": "module",
   "engines": {
-    "node": ">=20.12"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node src/server.js",

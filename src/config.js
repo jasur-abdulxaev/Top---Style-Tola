@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Node 20.12+: читает .env без внешних зависимостей
+// Node 22+: читает .env без внешних зависимостей
 try { process.loadEnvFile(path.join(root, '.env')); } catch { /* .env не обязателен */ }
 
 const env = process.env;
