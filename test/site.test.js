@@ -246,3 +246,12 @@ test('политика конфиденциальности на трёх язы
   assert.match(sm, /\/uz\/privacy<\/loc>/);
   assert.match(await (await get('/uz')).text(), /og-tola\.jpg/);
 });
+
+test('Express 5: POST без тела не роняет сервер (500)', async () => {
+  const login = await get('/admin/login', { method: 'POST' });
+  assert.ok(login.status < 500, `admin login → ${login.status}`);
+  const lead = await get('/api/leads', { method: 'POST' });
+  assert.ok(lead.status < 500, `api leads → ${lead.status}`);
+  const status = await get('/admin/leads/x/status', { method: 'POST' });
+  assert.ok(status.status < 500, `lead status → ${status.status}`);
+});

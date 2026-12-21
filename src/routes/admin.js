@@ -12,6 +12,8 @@ import { db } from '../store.js';
 
 export const admin = express.Router();
 admin.use(express.urlencoded({ extended: false, limit: '64kb' }));
+// Express 5: без тела запроса req.body === undefined — формы ниже читают поля напрямую
+admin.use((req, res, next) => { req.body ??= {}; next(); });
 
 // Защита от CSRF: POST принимаем только с того же origin (+ cookie SameSite=Strict)
 admin.use((req, res, next) => {
@@ -42,7 +44,7 @@ admin.post('/logout', (req, res) => { clearSession(res); res.redirect('/admin/lo
 admin.use(requireAdmin);
 
 admin.get('/', (req, res) => {
-  const status = STATUSES.includes(req.query.status) ? req.query.status : '';
+  const status = STATUSES.includes(String(req.query.status)) ? req.query.status : '';
   const q = String(req.query.q || '').trim().toLowerCase();
   const all = db.leads.all();
   const leads = all
