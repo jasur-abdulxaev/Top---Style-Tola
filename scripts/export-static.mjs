@@ -29,6 +29,12 @@ for (const [route, file] of routes) {
 }
 await fs.cp(path.join(config.root, 'public'), out, { recursive: true });
 
+// 404.html: хостинги (Vercel, Netlify, GitHub Pages) отдают его на любой несуществующий адрес.
+// Ссылки в экспорте относительные, а 404 открывается на любой глубине — поэтому <base href="/">.
+const nf = await fetch(`${base}/uz/__export-404`, { headers: { 'x-static-export': '1' } });
+if (nf.status !== 404) throw new Error(`404-страница: HTTP ${nf.status}`);
+await fs.writeFile(path.join(out, '404.html'), (await nf.text()).replace('<head>', '<head>\n<base href="/">'));
+
 // Описание для поиска в превью (claude.ai): только для стартовой страницы
 const idx = path.join(out, 'index.html');
 const meta = '<meta name="claude:search" content="Демо-сайт текстильной компании из Узбекистана: оптовый каталог постельного белья, полотенец, тканей и трикотажа с фильтрами по ткани, составу, плотности, размеру и цвету. Три языка (узбекский, русский, английский), светлая и тёмная тема, форма оптовой заявки, блок вопросов и ответов. Премиальный редакционный стиль: Cormorant Garamond и Manrope, тёмно-синий, шёлковое золото, слоновая кость и бордо, крупные фото хлопка, кинематографичные анимации при прокрутке (GSAP); корпоративный B2B-сайт производителя.">';

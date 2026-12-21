@@ -4,6 +4,15 @@
   "installCommand": "npm ci --no-audit --no-fund",
   "buildCommand": "NODE_ENV=development npm run export",
   "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/uz", "destination": "/", "permanent": false },
+    { "source": "/:lang(ru|en)", "destination": "/:lang.html", "permanent": false },
+    { "source": "/:lang(uz|ru|en)/catalog", "destination": "/:lang-catalog.html", "permanent": false },
+    { "source": "/:lang(uz|ru|en)/catalog/:category([a-z-]+)", "destination": "/:lang-catalog-:category.html", "permanent": false },
+    { "source": "/:lang(uz|ru|en)/product/:slug([a-z0-9-]+)", "destination": "/:lang-product-:slug.html", "permanent": false },
+    { "source": "/:lang(uz|ru|en)/privacy", "destination": "/:lang-privacy.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
