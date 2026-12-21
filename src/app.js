@@ -1,3 +1,4 @@
+import { STATUS_CODES } from 'node:http';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import compression from 'compression';
@@ -55,9 +56,13 @@ export function createApp() {
   app.use('/admin', admin);
   app.use(pages);
   app.use(notFound);
-  app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
-    console.error(err);
-    res.status(500).send('Internal Server Error');
+  app.use((err, req, res, next) => {
+    // Ошибки клиента (битый JSON, слишком большое тело, кривой %-код в URL) несут свой 4xx — не превращаем их в 500
+    const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 500;
+    if (status >= 500) console.error(err);
+    if (res.headersSent) return next(err);
+    if (req.path.startsWith('/api/')) return res.status(status).json({ ok: false, error: status < 500 ? 'bad_request' : 'server_error' });
+    res.status(status).type('text/plain').send(STATUS_CODES[status]);
   });
   return app;
 }

@@ -255,3 +255,12 @@ test('Express 5: POST без тела не роняет сервер (500)', asy
   const status = await get('/admin/leads/x/status', { method: 'POST' });
   assert.ok(status.status < 500, `lead status → ${status.status}`);
 });
+
+test('ошибки клиента возвращают 4xx, а не 500', async () => {
+  const badJson = await get('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad' });
+  assert.equal(badJson.status, 400);
+  assert.deepEqual(await badJson.json(), { ok: false, error: 'bad_request' });
+  const huge = await get('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: 'x'.repeat(20_000) }) });
+  assert.equal(huge.status, 413);
+  assert.equal((await get('/%E0%A4%A')).status, 400);
+});
