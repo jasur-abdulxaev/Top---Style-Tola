@@ -1,5 +1,7 @@
 # TOLA Textile — to'qimachilik kompaniyasi sayti (demo-versiya)
 
+[![CI](https://github.com/jasur-abdulxaev/Top---Style-Tola/actions/workflows/ci.yml/badge.svg)](https://github.com/jasur-abdulxaev/Top---Style-Tola/actions/workflows/ci.yml)
+
 Tijoriy taklif (prays-list) bo'yicha sayt: ulgurji katalog, 3 til (oʻzbek, rus, ingliz), kunduzgi/tungi rejim, SEO + AI-qidiruv (GEO), arizalar Telegram-botga, admin-panel.
 Kompaniya nomi, manzil, narxlar va sertifikatlar — **namunaviy ma'lumotlar** (buyurtmachining haqiqiy ma'lumotlari bilan almashtiriladi).
 
@@ -50,7 +52,7 @@ npm install
 npm start
 ```
 
-4. Brauzerda oching: **http://localhost:3000** — sayt (oʻzbekcha `/uz`, ruscha `/ru`, inglizcha `/en`), **http://localhost:3000/admin** — admin-panel (parol: `admin123`).
+4. Brauzerda oching: **http://localhost:3000** — sayt (oʻzbekcha `/uz`, ruscha `/ru`, inglizcha `/en`), **http://localhost:3000/admin** — admin-panel (lokal ishlab chiqish rejimida standart parol `admin123`; production'da ishlamaydi).
 
 Kod o'zgarganda avtomatik qayta yuklash uchun `npm start` o'rniga `npm run dev`.
 
@@ -65,8 +67,8 @@ copy .env.example .env
 
 | Bosqich | Saytda |
 |---|---|
-| **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **2 til: o'zbekcha (asosiy) va ruscha** · **kunduzgi / tungi rejim** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
-| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (uz + ru + en, alternate havolalar bilan) · `/robots.txt` · **8 ta kategoriya sahifasi** (`/uz/catalog/bedding` …): o'z title/description/H1, ikki tilda SEO-matn, ItemList belgilash; eski `?category=` havolalari 301 bilan yo'naltiriladi |
+| **1. Sayt ishlab chiqish** | Brendga mos unikal dizayn, telefon/planshetga moslashuvchan · katalog filtrlari: kategoriya, **mato, tarkib, zichlik, o'lcham, rang** · rasm galereyali mahsulot kartochkalari · ariza va **ulgurji so'rov** formasi · **3 til: o'zbekcha (asosiy), ruscha va inglizcha** · **kunduzgi / tungi rejim** · admin-panel (arizalar + mahsulotlar) · Google Analytics va Yandex.Metrika (`.env` da ID) |
+| **2. SEO** | Har bir sahifada title/description, `hreflang`, canonical, Open Graph · **Schema.org**: Organization/LocalBusiness, Product, FAQPage, BreadcrumbList · `/sitemap.xml` (uz + ru + en, alternate havolalar bilan) · `/robots.txt` · **8 ta kategoriya sahifasi** (`/uz/catalog/bedding` …): o'z title/description/H1, uch tilda SEO-matn, ItemList belgilash; eski `?category=` havolalari 301 bilan yo'naltiriladi |
 | **3. AI-qidiruv (GEO)** | `/llms.txt` — neyrotarmoqlar uchun kompaniya faktlari (ishlab chiqarish, min. buyurtma, muddat, sertifikatlar, mahsulotlar) · robots.txt'da GPTBot, ClaudeBot, PerplexityBot, Google-Extended, YandexBot uchun aniq ruxsat · «Savol — javob» bloki + FAQPage belgilash |
 | **4. Telegram-bot** | Saytdagi har bir ariza darhol menejer/guruhga keladi · **«Принято / В работе / Закрыто»** tugmalari saytdagi statusni o'zgartiradi · **30 daqiqa** javobsiz qolgan ariza haqida eslatma · **kunlik hisobot** (soati `.env` da) · Google-jadvalga yozish (Apps Script webhook) · admin-paneldan CSV eksport |
 
@@ -90,8 +92,8 @@ copy .env.example .env
   ishlab chiqarish bosqichlari boʻylab oltin ip, raqamlar sanalishi, kategoriya rasmlarining parallaksi,
   yuguruvchi qatorning aylantirish tezligiga javobi, asosiy tugmalarning kursorga tortilishi.
   Kutubxona yuklanmasa yoki `prefers-reduced-motion` yoqilgan boʻlsa — oddiy CSS-animatsiyalar / statik koʻrinish.
-- **Hamkorlik boʻlimi (bosh sahifa oxiri):** manzil, telefon, email, Telegram, Instagram, Google Maps (bosilganda
-  yuklanadi — tezlik va maxfiylik uchun) va yoʻnalish tanlanadigan hamkorlik soʻrovi formasi
+- **Hamkorlik boʻlimi (bosh sahifa oxiri):** manzil, telefon, email, Telegram, Instagram, Google Maps (bo'limga
+  yaqinlashganda o'zi yuklanadi — sahifa ochilishini sekinlashtirmaydi) va yoʻnalish tanlanadigan hamkorlik soʻrovi formasi
   (`type: partner`, `segment`: retail / horeca / brand / export) — Telegram, Google-jadval, CSV va admin-panelda koʻrinadi.
 - **Milliy ruh (me'yorida):** atlas/adrasdagi **abr (ikat)** naqshi — bo'lim ajratgichlari va futer chegarasida;
   **suzani** gul-rozetkasi — logotip, favicon, iqtibos bloki va fonda sekin aylanuvchi bezak; **paxta guli** —
@@ -135,7 +137,7 @@ src/
   services/telegram.js     Telegram-bot (tugmalar, eslatma, kunlik hisobot)
   services/sheets.js       Google-jadval
   seo.js                   Schema.org, sitemap, robots, llms.txt
-  locales/{uz,ru}.json     sayt matnlari
+  locales/{uz,ru,en}.json  sayt matnlari
 views/                     EJS shablonlar (server-render — SEO uchun)
 public/                    CSS, JS, rasmlar (public/img)
 data/seed/                 boshlang'ich katalog; ish vaqtida data/*.json yaratiladi
@@ -151,10 +153,12 @@ Haqiqiy sayt uchun buyurtmachining o'z mahsulot fotolari bilan almashtiring: fay
 
 ## Production'ga chiqarishdan oldin
 
-- `.env`: `NODE_ENV=production`, kuchli `ADMIN_PASSWORD` va tasodifiy `SESSION_SECRET` (aks holda server ishga tushmaydi), `SITE_URL=https://domen.uz`.
+- `.env`: `NODE_ENV=production`, kamida 12 belgili `ADMIN_PASSWORD` va kamida 32 belgili tasodifiy `SESSION_SECRET`
+  (`openssl rand -hex 32`), `SITE_URL=https://domen.uz`. Repozitoriy ochiq: koddagi va `.env.example` dagi namunaviy
+  qiymatlar (`admin123`, `change-me` …) hammaga ma'lum, shuning uchun production'da server ularni qabul qilmaydi.
 - Hosting **Node.js**ni qo'llab-quvvatlashi kerak (cPanel'da «Setup Node.js App» yoki VPS + PM2/Docker + Caddy/Nginx, HTTPS). Shared hostingda Node.js bo'lmasa — oldindan tekshiring.
 - Demo'da ma'lumotlar JSON fayllarda (`data/`). Ko'p arizalar va bir nechta menejer uchun — PostgreSQL/SQLite'ga o'tkazish (store interfeysi o'zgarmaydi).
-- Admin-panelga rasm yuklash, SEO-matnlar (10 kategoriya), haqiqiy kontaktlar va xarita koordinatalari (`src/site.js`).
+- Admin-panelga rasm yuklash, kategoriyalar SEO-matnlarini kengaytirish, haqiqiy kontaktlar va xarita koordinatalari (`src/site.js`).
 - Search Console va Yandex.Webmaster'ga `sitemap.xml` ni qo'shish.
 
 ## Buyruqlar
@@ -163,6 +167,11 @@ Haqiqiy sayt uchun buyurtmachining o'z mahsulot fotolari bilan almashtiring: fay
 |---|---|
 | `npm start` | saytni ishga tushirish |
 | `npm run dev` | o'zgarishlarda avtomatik qayta yuklash |
-| `npm test` | testlar (sahifalar, SEO-fayllar, arizalar, admin, Telegram-bot) |
+| `npm test` | testlar (sahifalar, SEO-fayllar, arizalar, admin, Telegram-bot, production sozlamalari) |
 | `npm run images` | rasmlarni qayta yuklash |
 | `npm run export` | statik nusxa `dist/` ga |
+
+## CI
+
+Har bir push va pull request'da GitHub Actions (`.github/workflows/ci.yml`) testlarni Node 22 va 24 da ishga tushiradi,
+statik eksport va Docker obrazi yig'ilishini tekshiradi. Kutubxonalar yangilanishini Dependabot haftasiga bir kuzatadi.

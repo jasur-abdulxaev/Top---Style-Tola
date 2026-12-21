@@ -33,6 +33,21 @@ export const config = {
   timezone: 'Asia/Tashkent',
 };
 
-if (config.isProd && (config.adminPassword === 'admin123' || config.sessionSecret.startsWith('dev-only'))) {
-  throw new Error('В production задайте ADMIN_PASSWORD и SESSION_SECRET в .env');
+// Репозиторий публичный: пароли-заглушки из кода и .env.example известны всем, в production их не пускаем.
+const KNOWN_PLACEHOLDERS = new Set(['admin123', 'change-me', 'dev-only-secret-change-me', 'replace-with-random-64-chars']);
+
+export function productionConfigErrors(c) {
+  const errors = [];
+  if (KNOWN_PLACEHOLDERS.has(c.adminPassword) || c.adminPassword.length < 12) {
+    errors.push('ADMIN_PASSWORD: не короче 12 символов и не значение из примера');
+  }
+  if (KNOWN_PLACEHOLDERS.has(c.sessionSecret) || c.sessionSecret.length < 32) {
+    errors.push('SESSION_SECRET: случайная строка не короче 32 символов (openssl rand -hex 32)');
+  }
+  return errors;
+}
+
+if (config.isProd) {
+  const errors = productionConfigErrors(config);
+  if (errors.length) throw new Error(`Production: исправьте .env —\n  ${errors.join('\n  ')}`);
 }
