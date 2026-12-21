@@ -389,6 +389,7 @@ p{margin:0 0 1em}
 .form-status{margin:12px 0 0;font-weight:500;min-height:1.6em;font-size:15px}
 .form-status.ok{color:#2f9e5e}
 .form-status.err{color:var(--accent)}
+.form-status.note{color:var(--muted, inherit)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:520px){.lead-form .fields{grid-template-columns:1fr}}
 

@@ -208,7 +208,7 @@
     "sending": "Sending…",
     "success": "Thank you! Your request has been received — a manager will contact you within 15 minutes during working hours.",
     "error": "Could not send. Please call us or try again.",
-    "staticNote": "Demo version without a server: the request was not sent. Run the project locally to receive requests in Telegram.",
+    "staticNote": "This is a demo, so the request was not sent. On the live site, requests go straight to the manager in Telegram.",
     "consent": "By clicking the button, you agree to the processing of your personal data.",
     "required": "Please enter your name and phone"
   },

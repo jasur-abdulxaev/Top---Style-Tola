@@ -208,7 +208,7 @@
     "sending": "Yuborilmoqda…",
     "success": "Rahmat! Ariza qabul qilindi — menejer ish vaqtida 15 daqiqa ichida siz bilan bogʻlanadi.",
     "error": "Yuborib boʻlmadi. Bizga qoʻngʻiroq qiling yoki qayta urinib koʻring.",
-    "staticNote": "Serversiz demo-versiya: ariza yuborilmadi. Arizalar Telegramga kelishi uchun loyihani lokal ishga tushiring.",
+    "staticNote": "Bu demo-versiya, shuning uchun ariza yuborilmadi. Ishga tushgan saytda ariza shu zahoti menejerning Telegramiga keladi.",
     "consent": "Tugmani bosish orqali shaxsiy maʼlumotlarni qayta ishlashga rozilik bildirasiz.",
     "required": "Ism va telefonni kiriting"
   },

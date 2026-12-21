@@ -12,7 +12,8 @@ const int = (v, d) => (Number.isFinite(Number.parseInt(v, 10)) ? Number.parseInt
 export const config = {
   root,
   port: int(env.PORT, 3000),
-  siteUrl: (env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  // На Vercel адрес берётся из VERCEL_PROJECT_PRODUCTION_URL: нужен для og:image и canonical в превью ссылок
+  siteUrl: (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')).replace(/\/+$/, ''),
   isProd: env.NODE_ENV === 'production',
   // Число прокси перед приложением (Caddy, Cloudflare). 0 — прямой доступ: X-Forwarded-For не доверяем.
   trustProxy: int(env.TRUST_PROXY, 0),

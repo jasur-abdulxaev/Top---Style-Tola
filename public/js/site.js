@@ -308,7 +308,7 @@
         return;
       }
       if (isStatic) {
-        status.textContent = T.staticNote; status.classList.add('err');
+        status.textContent = T.staticNote; status.classList.add('note');
         return;
       }
       const data = Object.fromEntries(new FormData(f));
